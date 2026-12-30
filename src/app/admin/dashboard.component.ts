@@ -60,9 +60,9 @@ import { ContactMessage } from '../core/models';
             <td>{{ m.created_at | date:'d MMM, HH:mm' }}</td>
             <td>
               <strong>{{ m.name }}</strong>
-              <div style="color: var(--muted); font-size: 0.84rem;">{{ m.organization || '—' }}</div>
+              <div style="color: var(--muted); font-size: 0.84rem;">{{ m.organization || '-' }}</div>
             </td>
-            <td>{{ m.service || '—' }}</td>
+            <td>{{ m.service || '-' }}</td>
             <td>
               <span class="badge" [class.read]="m.is_read" [class.unread]="!m.is_read">
                 {{ m.is_read ? 'Read' : 'New' }}

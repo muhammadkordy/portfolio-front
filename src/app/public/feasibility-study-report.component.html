@@ -1,0 +1,580 @@
+<div class="report-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <div class="print-header">
+    <div class="print-logo">
+      <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="height: 32px; filter: drop-shadow(0px 0px 12px rgba(216,185,120,0.4)); display: block;">
+        <defs>
+          <linearGradient id="mk-gold-print-fs" x1="0" y1="0" x2="80" y2="64">
+            <stop offset="0" stop-color="#E7CF9E"/>
+            <stop offset="1" stop-color="#B8945A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-print-fs)"/>
+        <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-print-fs)"/>
+      </svg>
+    </div>
+    <div>{{ lang.isArabic ? 'محمد كردي، خبير دراسات الجدوى والاستشارات المالية' : 'Mohammed Kordy, Feasibility Study & Financial Advisory Expert' }}</div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="report-header glass">
+    <div class="header-container">
+      <a routerLink="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? '' : 'rotate(180)'"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        {{ lang.isArabic ? 'العودة للمحفظة' : 'Back to Portfolio' }}
+      </a>
+      <div class="header-title">{{ lang.isArabic ? 'دراسة الجدوى الاقتصادية الشاملة' : 'Comprehensive Feasibility Study' }}</div>
+      <div class="header-date">{{ currentYear }} · {{ lang.isArabic ? 'إصدار Q2' : 'Q2 Edition' }}</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="section report-hero">
+    <div class="hero-bg">
+      <div class="orb orb--gold"></div>
+      <div class="orb orb--cool"></div>
+      <div class="grid-bg"></div>
+    </div>
+    <div class="container hero-content" appReveal>
+      <div class="report-eyebrow">{{ lang.isArabic ? 'دراسة جدوى تنفيذية · 2025–2030 · نمذجة مالية متقدمة' : 'Executive Feasibility Study · 2025–2030 · Advanced Financial Modeling' }}</div>
+      <h1 class="report-hero-title">
+        {{ lang.isArabic ? 'دراسـة الجـدوى الاقتصادية' : 'Economic Feasibility Study' }}<br>
+        <span class="gold-text">{{ lang.isArabic ? 'والنمذجة المالية الشاملة' : '& Comprehensive Financial Modeling' }}</span>
+      </h1>
+      <p class="report-hero-desc">
+        {{ lang.isArabic ? 'تحليل مالي معمّق يشمل التدفقات النقدية، IRR، NPV، تحليل الحساسية، تقييم المواقع، وخريطة المخاطر، بسيناريوهات متعددة وتوصيات جاهزة للتنفيذ.' : 'In-depth financial analysis covering cash flows, IRR, NPV, sensitivity analysis, location evaluation, and risk mapping, across multiple scenarios with actionable recommendations.' }}
+      </p>
+
+      <div class="hero-actions">
+        <div class="export-pill">
+          <span class="export-label">{{ lang.isArabic ? 'تصدير الدراسة' : 'Export Study' }}</span>
+          <div class="export-actions">
+            <button class="circle-btn" (click)="exportPdf()" [title]="lang.isArabic ? 'طباعة PDF' : 'Print PDF'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            </button>
+            <button class="circle-btn" (click)="exportHtml()" [title]="lang.isArabic ? 'تصدير HTML' : 'Export HTML'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="void-wrapper" style="margin-top: 0;">
+          <div class="singularity"></div>
+          <button class="event-horizon" (click)="openAi()">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="position: relative; z-index: 3; width: 18px; height: 18px; color: var(--gold); margin-inline-end: 8px;">
+              <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+            </svg>
+            <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</span>
+          </button>
+          <div class="content">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <!-- Social Share Widget -->
+      <div class="share-widget" style="margin-top: 1.5rem; justify-content: center; width: 100%;">
+        <span class="share-label">{{ lang.isArabic ? 'مشاركة الدراسة:' : 'Share Study:' }}</span>
+        <button class="share-btn" (click)="share('linkedin')" [title]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('facebook')" [title]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('whatsapp')" [title]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('mail')" [title]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </button>
+      </div>
+
+      <div class="controls-panel glass">
+        <div class="ctrl-group">
+          <span class="ctrl-label">{{ lang.isArabic ? 'السيناريو' : 'Scenario' }}</span>
+          <div class="segmented-control">
+            <button class="seg-btn" [class.active]="scenario === 'conservative'" (click)="changeScenario('conservative')">{{ lang.isArabic ? 'متحفظ' : 'Conservative' }}</button>
+            <button class="seg-btn" [class.active]="scenario === 'base'" (click)="changeScenario('base')">{{ lang.isArabic ? 'قاعدة' : 'Base' }}</button>
+            <button class="seg-btn" [class.active]="scenario === 'optimistic'" (click)="changeScenario('optimistic')">{{ lang.isArabic ? 'متفائل' : 'Optimistic' }}</button>
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">{{ lang.isArabic ? 'العملة' : 'Currency' }}</span>
+          <div class="segmented-control">
+            <button class="seg-btn" [class.active]="currency === 'EGP'" (click)="changeCurrency('EGP')">EGP</button>
+            <button class="seg-btn" [class.active]="currency === 'USD'" (click)="changeCurrency('USD')">USD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-meta glass">
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'معدل العائد الداخلي (IRR)' : 'Internal Rate of Return (IRR)' }}</span>
+          <span class="meta-value gold-text">{{ currentKpis.irr }}%</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'صافي القيمة الحالية (NPV)' : 'Net Present Value (NPV)' }}</span>
+          <span class="meta-value glow-cool">{{ formatCurrency(currentKpis.npv) }}</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'فترة الاسترداد' : 'Payback Period' }}</span>
+          <span class="meta-value">{{ currentKpis.payback }} {{ lang.isArabic ? 'سنوات' : 'Years' }}</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'مؤشر الربحية (PI)' : 'Profitability Index (PI)' }}</span>
+          <span class="meta-value gold-text">{{ currentKpis.profitabilityIndex }}x</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'نسبة تغطية خدمة الدين (DSCR)' : 'Debt Service Coverage (DSCR)' }}</span>
+          <span class="meta-value glow-cool">{{ currentKpis.dsc }}x</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <section class="report-layout container">
+    <aside class="report-sidebar">
+      <div class="toc-sticky glass">
+        <h4 class="toc-heading">{{ lang.isArabic ? 'فهرس الدراسة' : 'Study Index' }}</h4>
+        <nav class="toc-nav">
+          <a href="#s1" class="toc-link" [class.active]="activeSection==='s1'">{{ lang.isArabic ? '١. الملخص التنفيذي' : '1. Executive Summary' }}</a>
+          <a href="#s2" class="toc-link" [class.active]="activeSection==='s2'">{{ lang.isArabic ? '٢. بطاقة المشروع' : '2. Project Card' }}</a>
+          <a href="#s3" class="toc-link" [class.active]="activeSection==='s3'">{{ lang.isArabic ? '٣. حجم السوق المستهدف' : '3. Target Market Size' }}</a>
+          <a href="#s4" class="toc-link" [class.active]="activeSection==='s4'">{{ lang.isArabic ? '٤. الإيرادات والتدفقات النقدية' : '4. Revenue & Cash Flow' }}</a>
+          <a href="#s5" class="toc-link" [class.active]="activeSection==='s5'">{{ lang.isArabic ? '٥. مقارنة السيناريوهات' : '5. Scenario Comparison' }}</a>
+          <a href="#s6" class="toc-link" [class.active]="activeSection==='s6'">{{ lang.isArabic ? '٦. تحليل الحساسية' : '6. Sensitivity Analysis' }}</a>
+          <a href="#s7" class="toc-link" [class.active]="activeSection==='s7'">{{ lang.isArabic ? '٧. تحليل المواقع' : '7. Site Analysis' }}</a>
+          <a href="#s8" class="toc-link" [class.active]="activeSection==='s8'">{{ lang.isArabic ? '٨. المشهد التنافسي' : '8. Competitive Landscape' }}</a>
+          <a href="#s9" class="toc-link" [class.active]="activeSection==='s9'">{{ lang.isArabic ? '٩. رؤى المستهلك' : '9. Consumer Insights' }}</a>
+          <a href="#s10" class="toc-link" [class.active]="activeSection==='s10'">{{ lang.isArabic ? '١٠. تحليل SWOT' : '10. SWOT Analysis' }}</a>
+          <a href="#s11" class="toc-link" [class.active]="activeSection==='s11'">{{ lang.isArabic ? '١١. المخاطر والتوصيات' : '11. Risks & Recommendations' }}</a>
+          <a href="#s12" class="toc-link" [class.active]="activeSection==='s12'">{{ lang.isArabic ? '١٢. تواصل معي' : '12. Contact Me' }}</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="report-main">
+
+      <!-- S1: Executive Summary -->
+      <div id="s1" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١. الملخص التنفيذي' : '1. Executive Summary' }}</h2>
+        <div class="insight-card glass executive-card">
+          <p *ngIf="lang.isArabic">دراسة الجدوى هذه تحلل مشروع <strong style="color:var(--gold)">{{ reportData.projectInfo.name }}</strong> في قطاع <strong style="color:var(--gold)">{{ reportData.projectInfo.sector }}</strong>. الاستثمار الإجمالي المطلوب يبلغ <strong style="color:var(--gold)">{{ formatCurrency(reportData.projectInfo.investment) }}</strong> على مدار أفق زمني يمتد <strong style="color:var(--gold)">{{ reportData.projectInfo.horizon }}</strong>.</p>
+          <p *ngIf="!lang.isArabic">This feasibility study analyzes the <strong style="color:var(--gold)">{{ reportData.projectInfo.nameEn }}</strong> project in the <strong style="color:var(--gold)">{{ reportData.projectInfo.sectorEn }}</strong> sector. The total required capital investment is <strong style="color:var(--gold)">{{ formatCurrency(reportData.projectInfo.investment) }}</strong> over a planning horizon of <strong style="color:var(--gold)">{{ reportData.projectInfo.horizonEn }}</strong>.</p>
+          
+          <p *ngIf="lang.isArabic" style="margin-top:1rem;">في سيناريو القاعدة، المشروع يحقق IRR يبلغ <strong style="color:#10B981">{{ currentKpis.irr }}%</strong> مع NPV موجبة بـ <strong style="color:#10B981">{{ formatCurrency(currentKpis.npv) }}</strong>، وفترة استرداد <strong style="color:#10B981">{{ currentKpis.payback }} سنوات</strong>. حتى في السيناريو المتحفظ، المشروع يظل مجدياً مالياً مع NPV موجبة، مما يؤكد متانة الفرصة الاستثمارية.</p>
+          <p *ngIf="!lang.isArabic" style="margin-top:1rem;">In the Base scenario, the project yields an IRR of <strong style="color:#10B981">{{ currentKpis.irr }}%</strong> with a positive NPV of <strong style="color:#10B981">{{ formatCurrency(currentKpis.npv) }}</strong> and a payback period of <strong style="color:#10B981">{{ currentKpis.payback }} Years</strong>. Even in the Conservative scenario, the project remains financially viable with a positive NPV, highlighting investment resilience.</p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'الاستثمار الإجمالي' : 'Total Investment' }}</div>
+            <div class="kpi-val">{{ formatCurrency(reportData.projectInfo.investment) }}</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'رأس مال مطلوب' : 'Required Capital' }}</div>
+          </div>
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'معدل العائد (IRR)' : 'Internal Rate of Return (IRR)' }}</div>
+            <div class="kpi-val gold-text">{{ currentKpis.irr }}%</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'سيناريو ' : 'Scenario: ' }}{{ scenario === 'base' ? (lang.isArabic ? 'القاعدة' : 'Base') : scenario === 'optimistic' ? (lang.isArabic ? 'المتفائل' : 'Optimistic') : (lang.isArabic ? 'المتحفظ' : 'Conservative') }}</div>
+            <div class="kpi-trend trend-up">▲ {{ lang.isArabic ? 'أعلى من معدل السوق' : 'Above Market Average' }}</div>
+          </div>
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'صافي القيمة الحالية' : 'Net Present Value' }}</div>
+            <div class="kpi-val gold-text">{{ formatCurrency(currentKpis.npv) }}</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'NPV إيجابية' : 'Positive NPV' }}</div>
+            <div class="kpi-trend trend-up">▲ {{ lang.isArabic ? 'مشروع مجدٍ' : 'Feasible Project' }}</div>
+          </div>
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'فترة الاسترداد' : 'Payback Period' }}</div>
+            <div class="kpi-val">{{ currentKpis.payback }}<span style="font-size:1rem"> {{ lang.isArabic ? 'سنة' : 'Years' }}</span></div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'أقل من متوسط القطاع' : 'Below Sector Average' }}</div>
+          </div>
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'مضاعف العائد (ROI)' : 'Return multiplier (ROI)' }}</div>
+            <div class="kpi-val gold-text">{{ currentKpis.roi }}x</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'على رأس المال المستثمر' : 'On Invested Capital' }}</div>
+          </div>
+          <!-- Additional KPIs -->
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'مؤشر الربحية (PI)' : 'Profitability Index (PI)' }}</div>
+            <div class="kpi-val gold-text">{{ currentKpis.profitabilityIndex }}x</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'نسبة القيمة الحالية للاستثمار' : 'PV to Investment Ratio' }}</div>
+          </div>
+          <div class="kpi-box glass">
+            <div class="kpi-label">{{ lang.isArabic ? 'تغطية خدمة الدين (DSCR)' : 'Debt Service Coverage (DSCR)' }}</div>
+            <div class="kpi-val gold-text">{{ currentKpis.dsc }}x</div>
+            <div class="kpi-unit">{{ lang.isArabic ? 'القدرة على سداد الديون' : 'Debt Repayment Capability' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S2: Project Card -->
+      <div id="s2" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'بطاقة المشروع' : 'Project Card' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٢. بطاقة المشروع' : '2. Project Card' }}</h2>
+        <div class="project-card glass">
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'اسم المشروع' : 'Project Name' }}</span><span class="pc-value">{{ lang.isArabic ? reportData.projectInfo.name : reportData.projectInfo.nameEn }}</span></div>
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'القطاع' : 'Sector' }}</span><span class="pc-value">{{ lang.isArabic ? reportData.projectInfo.sector : reportData.projectInfo.sectorEn }}</span></div>
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'الموقع المقترح' : 'Proposed Location' }}</span><span class="pc-value">{{ lang.isArabic ? reportData.projectInfo.location : reportData.projectInfo.locationEn }}</span></div>
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'الاستثمار الإجمالي' : 'Total Investment' }}</span><span class="pc-value gold-text">{{ formatCurrency(reportData.projectInfo.investment) }}</span></div>
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'الأفق الزمني' : 'Planning Horizon' }}</span><span class="pc-value">{{ lang.isArabic ? reportData.projectInfo.horizon : reportData.projectInfo.horizonEn }}</span></div>
+          <div class="pc-row"><span class="pc-label">{{ lang.isArabic ? 'تاريخ الدراسة' : 'Study Date' }}</span><span class="pc-value">{{ currentYear }}</span></div>
+        </div>
+      </div>
+
+      <!-- S3: Market Size -->
+      <div id="s3" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'حجم السوق' : 'Market Sizing' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٣. حجم السوق المستهدف' : '3. Target Market Sizing' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic ? 'السوق الإجمالي يمثل إجمالي الإنفاق في القطاع، بينما الحصة الواقعية للمشروع في السنة الأولى مُحددة بحذر ضمن 10% من SAM.' : 'TAM represents the absolute total sector expenditure, while our realistic target share for Year 1 is conservatively set at 10% of SAM.' }}
+        </p>
+        <div class="pyramid-container glass">
+          <div class="pyramid-title">{{ lang.isArabic ? 'هرم السوق المتاح' : 'Available Market Pyramid' }}</div>
+          <div class="pyramid-levels">
+            <div class="pyramid-level tam">
+              <span class="pl-label">{{ lang.isArabic ? 'TAM، إجمالي السوق الكلي' : 'TAM، Total Addressable Market' }}</span>
+              <span class="pl-value gold-text">{{ formatCurrency(reportData.marketSize.tam) }}</span>
+            </div>
+            <div class="pyramid-level sam">
+              <span class="pl-label">{{ lang.isArabic ? 'SAM، السوق القابل للخدمة' : 'SAM، Serviceable Addressable Market' }}</span>
+              <span class="pl-value">{{ formatCurrency(reportData.marketSize.sam) }}</span>
+            </div>
+            <div class="pyramid-level som">
+              <span class="pl-label">{{ lang.isArabic ? 'SOM، الهدف الواقعي (سنة ١)' : 'SOM، Serviceable Obtainable Market (Year 1)' }}</span>
+              <span class="pl-value">{{ formatCurrency(reportData.marketSize.som) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4: Revenue & Cash Flow -->
+      <div id="s4" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'النمذجة المالية' : 'Financial Modeling' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٤. الإيرادات والتدفقات النقدية' : '4. Revenue & Cash Flow' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'المشروع يحقق أول تدفق نقدي إيجابي تراكمي في السنة الثالثة من التشغيل. نقطة التعادل تُحقق في السنة الثانية على مستوى EBITDA.' 
+            : 'The project achieves its first positive cumulative cash flow in Year 3. The break-even point is reached in Year 2 on an EBITDA level.' }}
+        </p>
+        <div class="chart-grid">
+          <div class="chart-box glass">
+            <div id="chart-revenue" style="width:100%;height:380px;"></div>
+            <div class="chart-caption">{{ lang.isArabic ? 'الإيرادات السنوية مقابل EBITDA' : 'Annual Revenue vs EBITDA' }}</div>
+          </div>
+          <div class="chart-box glass">
+            <div id="chart-cashflow" style="width:100%;height:380px;"></div>
+            <div class="chart-caption">{{ lang.isArabic ? 'التدفق النقدي التراكمي (الخط الذهبي = نقطة التعادل)' : 'Cumulative Cash Flow (Gold Line = Break-even)' }}</div>
+          </div>
+        </div>
+        <div class="quick-table glass" style="margin-top:2rem;">
+          <div class="qt-header">
+            {{ lang.isArabic ? 'جدول الأرقام المالية السنوية، ' : 'Annual Financial Figures, ' }}
+            {{ scenario === 'base' ? (lang.isArabic ? 'سيناريو القاعدة' : 'Base Scenario') : scenario === 'optimistic' ? (lang.isArabic ? 'السيناريو المتفائل' : 'Optimistic Scenario') : (lang.isArabic ? 'السيناريو المتحفظ' : 'Conservative Scenario') }}
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'السنة' : 'Year' }}</th>
+                <th>{{ lang.isArabic ? 'الإيرادات' : 'Revenue' }}</th>
+                <th>EBITDA</th>
+                <th>{{ lang.isArabic ? 'التدفق النقدي' : 'Cash Flow' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let yr of reportData.financials.years; let i = index">
+                <td>{{ yr }}</td>
+                <td class="gold-text">{{ formatCurrency(currentRevenue[i]) }}</td>
+                <td [class.trend-up]="currentEbitda[i] > 0" [class.trend-down]="currentEbitda[i] < 0">{{ formatCurrency(currentEbitda[i]) }}</td>
+                <td [class.trend-up]="currentCashFlow[i] > 0" [class.trend-down]="currentCashFlow[i] < 0">{{ formatCurrency(currentCashFlow[i]) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- S5: Scenarios -->
+      <div id="s5" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'السيناريوهات' : 'Scenarios' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٥. مقارنة السيناريوهات الثلاثة' : '5. Comparison of the Three Scenarios' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'حتى في السيناريو المتحفظ الذي يفترض نمواً بطيئاً وتكاليف مرتفعة، المشروع يظل مجدياً مع NPV موجبة.' 
+            : 'Even in the conservative scenario assuming slow growth and higher costs, the project remains feasible with a positive NPV.' }}
+        </p>
+        <div class="chart-box glass">
+          <div id="chart-scenarios" style="width:100%;height:420px;"></div>
+          <div class="chart-caption">{{ lang.isArabic ? 'التدفق النقدي التراكمي، مقارنة السيناريوهات' : 'Cumulative Cash Flow, Scenario Comparison' }}</div>
+        </div>
+        <div class="scenarios-compare" style="margin-top:2rem;">
+          <div class="sc-card glass" *ngFor="let sc of ['conservative', 'base', 'optimistic']">
+            <div class="sc-label">{{ sc === 'base' ? (lang.isArabic ? 'القاعدة' : 'Base') : sc === 'optimistic' ? (lang.isArabic ? 'المتفائل' : 'Optimistic') : (lang.isArabic ? 'المتحفظ' : 'Conservative') }}</div>
+            <div class="sc-irr">IRR: <strong [class.gold-text]="sc === 'base'">{{ getKpi(sc).irr }}%</strong></div>
+            <div class="sc-npv">NPV: {{ formatCurrency(getKpi(sc).npv) }}</div>
+            <div class="sc-pb">{{ lang.isArabic ? 'استرداد: ' : 'Payback: ' }}{{ getKpi(sc).payback }} {{ lang.isArabic ? 'سنوات' : 'Years' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S6: Sensitivity -->
+      <div id="s6" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'تحليل الحساسية' : 'Sensitivity Analysis' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٦. تحليل الحساسية' : '6. Sensitivity Analysis' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'تحليل الحساسية يقيس أثر تغيير كل متغير بمقدار 10% على NPV الإجمالية. الأعمدة الخضراء تعني تأثيراً إيجابياً، والحمراء تعني سلبياً.' 
+            : 'Sensitivity analysis measures the impact of changing each key variable by 10% on the total NPV. Green bars indicate positive impact, red indicate negative.' }}
+        </p>
+        <div class="chart-box glass">
+          <div id="chart-sensitivity" style="width:100%;height:380px;"></div>
+          <div class="chart-caption">{{ lang.isArabic ? 'أثر تغيير المتغيرات الرئيسية على NPV' : 'Impact of Key Variables on NPV' }}</div>
+        </div>
+      </div>
+
+      <!-- S7: Location Analysis -->
+      <div id="s7" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'تحليل الموقع' : 'Location Evaluation' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٧. تحليل وتقييم المواقع' : '7. Site Evaluation & Analysis' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'تم تقييم 4 مواقع مرشحة على 4 معايير موزونة. مدينة نصر تحقق أعلى نقاط إجمالية بـ 83/100.' 
+            : 'Four candidate locations were evaluated based on four weighted criteria. Nasr City scores the highest overall at 83/100.' }}
+        </p>
+        <div class="chart-box glass">
+          <div id="chart-location" style="width:100%;height:420px;"></div>
+          <div class="chart-caption">{{ lang.isArabic ? 'مقارنة المواقع الأربعة (رادار متعدد الأبعاد)' : 'Location Comparison (Multi-dimensional Radar Chart)' }}</div>
+        </div>
+        <div class="quick-table glass" style="margin-top:2rem;">
+          <div class="qt-header">{{ lang.isArabic ? 'جدول تقييم المواقع المفصّل' : 'Detailed Site Evaluation Matrix' }}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'الموقع' : 'Location' }}</th>
+                <th>{{ lang.isArabic ? 'حركة المرور' : 'Foot Traffic' }}</th>
+                <th>{{ lang.isArabic ? 'الإيجار' : 'Rent Cost' }}</th>
+                <th>{{ lang.isArabic ? 'المنافسة' : 'Competition' }}</th>
+                <th>{{ lang.isArabic ? 'الوصول' : 'Accessibility' }}</th>
+                <th>{{ lang.isArabic ? 'الإجمالي' : 'Total Score' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let l of reportData.locationScores">
+                <td>{{ lang.isArabic ? l.name : l.nameEn }}</td>
+                <td>{{ l.traffic }}/100</td>
+                <td>{{ l.rent }}/100</td>
+                <td>{{ l.competition }}/100</td>
+                <td>{{ l.accessibility }}/100</td>
+                <td class="gold-text"><strong>{{ l.total }}/100</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- S8: Competition -->
+      <div id="s8" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'المنافسة' : 'Competition' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٨. المشهد التنافسي' : '8. Competitive Landscape' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'السوق مجزأ: 30% من الحصة في يد محلات صغيرة متفرقة، مما يمنح الداخل الجديد المنظم فرصة التوحيد والتمييز.' 
+            : 'The market is fragmented: 30% of share is held by small scattered shops, giving an organized new entrant an excellent consolidation opportunity.' }}
+        </p>
+        <div class="chart-box glass">
+          <div id="chart-competition" style="width:100%;height:380px;"></div>
+          <div class="chart-caption">{{ lang.isArabic ? 'الحصص السوقية للمنافسين الرئيسيين' : 'Market Share of Major Competitors' }}</div>
+        </div>
+      </div>
+
+      <!-- S9: Consumer Insights -->
+      <div id="s9" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'رؤى المستهلك' : 'Consumer Insights' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٩. شخصيات المستهلك الرئيسية' : '9. Key Buyer Personas' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'فهم المستهلك هو العمود الفقري لأي قرار تصميمي أو تسعيري أو تسويقي صحيح.' 
+            : 'Understanding consumer behavior is the backbone of any proper product, pricing, or marketing decision.' }}
+        </p>
+        <div class="persona-grid">
+          <div class="persona-card glass" *ngFor="let p of buyerPersonas">
+            <div class="persona-icon">{{ p.icon }}</div>
+            <h4 class="persona-title">{{ lang.isArabic ? p.title : p.titleEn }}</h4>
+            <p class="persona-desc">{{ lang.isArabic ? p.desc : p.descEn }}</p>
+            <div class="persona-trigger">
+              <span class="trigger-label">{{ lang.isArabic ? 'محفز القرار: ' : 'Decision Trigger: ' }}</span>
+              {{ lang.isArabic ? p.trigger : p.triggerEn }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S10: SWOT -->
+      <div id="s10" class="content-section" appReveal>
+        <div class="section-badge">SWOT</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١٠. تحليل SWOT' : '10. SWOT Analysis' }}</h2>
+        <div class="swot-grid">
+          <div class="swot-card glass swot-s">
+            <div class="swot-header">💪 {{ lang.isArabic ? 'نقاط القوة' : 'Strengths' }}</div>
+            <ul>
+              <li *ngFor="let s of (lang.isArabic ? reportData.swot.strengths : reportData.swot.strengthsEn)">{{ s }}</li>
+            </ul>
+          </div>
+          <div class="swot-card glass swot-w">
+            <div class="swot-header">⚠️ {{ lang.isArabic ? 'نقاط الضعف' : 'Weaknesses' }}</div>
+            <ul>
+              <li *ngFor="let w of (lang.isArabic ? reportData.swot.weaknesses : reportData.swot.weaknessesEn)">{{ w }}</li>
+            </ul>
+          </div>
+          <div class="swot-card glass swot-o">
+            <div class="swot-header">🚀 {{ lang.isArabic ? 'الفرص' : 'Opportunities' }}</div>
+            <ul>
+              <li *ngFor="let o of (lang.isArabic ? reportData.swot.opportunities : reportData.swot.opportunitiesEn)">{{ o }}</li>
+            </ul>
+          </div>
+          <div class="swot-card glass swot-t">
+            <div class="swot-header">🛡️ {{ lang.isArabic ? 'التهديدات' : 'Threats' }}</div>
+            <ul>
+              <li *ngFor="let t of (lang.isArabic ? reportData.swot.threats : reportData.swot.threatsEn)">{{ t }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- S11: Risks & Recommendations -->
+      <div id="s11" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'المخاطر والتوصيات' : 'Risks & Recs' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١١. تقييم المخاطر والتوصيات الاستراتيجية' : '11. Risk Assessment & Strategic Recommendations' }}</h2>
+        <div class="chart-box glass" style="margin-bottom:2rem;">
+          <div id="chart-risk" style="width:100%;height:380px;"></div>
+          <div class="chart-caption">{{ lang.isArabic ? 'خريطة حرارة المخاطر' : 'Risk Heatmap Matrix' }}</div>
+        </div>
+        <div class="quick-table glass" style="margin-bottom:3rem;">
+          <div class="qt-header">{{ lang.isArabic ? 'سجل المخاطر والاستجابة' : 'Risk & Mitigation Registry' }}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'الخطر' : 'Risk Description' }}</th>
+                <th>{{ lang.isArabic ? 'الاحتمالية' : 'Likelihood' }}</th>
+                <th>{{ lang.isArabic ? 'التأثير' : 'Impact' }}</th>
+                <th>{{ lang.isArabic ? 'استراتيجية التخفيف' : 'Mitigation Strategy' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of reportData.risks">
+                <td>{{ lang.isArabic ? r.name : r.nameEn }}</td>
+                <td><span class="risk-badge" [class.risk-high]="r.prob >= 4" [class.risk-med]="r.prob === 3">{{ r.prob }}/5</span></td>
+                <td><span class="risk-badge" [class.risk-high]="r.impact >= 4" [class.risk-med]="r.impact === 3">{{ r.impact }}/5</span></td>
+                <td>{{ lang.isArabic ? r.mitigation : r.mitigationEn }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="recs-grid">
+          <div class="rec-card glass" *ngFor="let r of strategicRecs">
+            <div class="rec-num" [style.color]="r.color">{{ r.num }}</div>
+            <div class="rec-priority" [class.urgent]="r.priority==='عاجل'" [class.important]="r.priority==='مهم'">{{ lang.isArabic ? r.priority : r.priorityEn }}</div>
+            <h3 class="rec-title" [style.border-right-color]="r.color" [style.border-left-color]="lang.isArabic ? 'transparent' : r.color">{{ lang.isArabic ? r.title : r.titleEn }}</h3>
+            <p class="rec-body">{{ lang.isArabic ? r.body : r.bodyEn }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- S12: Contact -->
+      <div id="s12" class="content-section cta-section" appReveal>
+        <div class="cta-card glass interactive-card">
+          <div class="background"></div>
+          <div class="box box1"></div>
+          <div class="box box2"></div>
+          <div class="box box3"></div>
+          <div class="cta-inner">
+            <div class="cta-text-block">
+              <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+              <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this apply to your project?' }}</h2>
+              <p class="cta-desc">
+                {{ lang.isArabic 
+                  ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' 
+                  : 'Let’s discuss how to translate these insights into concrete steps tailored to your specific operations and commercial goals. First consultation is free.' }}
+              </p>
+            </div>
+            <div class="cta-buttons">
+              <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+              </a>
+              <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                {{ lang.isArabic ? 'إيميل' : 'Email' }}
+              </a>
+              <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="report-footer-note">
+          <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات تشغيلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on operational algorithms and verified external data sources.' }}</p>
+          <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Mohammed Kordy. All rights reserved.' }}</p>
+        </div>
+      </div>
+
+    </main>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- رفيقك الذكي، AI COMPANION MODAL -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal-border"></div>
+  <div class="ai-modal glass" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-icon-glow">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+            <defs><linearGradient id="mk-gold-ai" x1="0" y1="0" x2="80" y2="64"><stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/></linearGradient></defs>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai)"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="ai-title">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</h3>
+          <span class="ai-subtitle">{{ lang.isArabic ? 'خبير الجدوى المالية' : 'Financial Feasibility Expert' }}</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" (click)="closeAi()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="ai-body">
+      <div class="chat-container" #chatContainer>
+        <div class="typing-indicator" *ngIf="isTyping"><span></span><span></span><span></span></div>
+        <div *ngFor="let msg of chatMessages" class="chat-message" [class.user-msg]="msg.role==='user'" [class.ai-msg]="msg.role==='ai'">
+          <div class="msg-avatar">
+            <span *ngIf="msg.role==='user'">{{ lang.isArabic ? 'أنت' : 'You' }}</span>
+            <svg *ngIf="msg.role==='ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="currentColor"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div style="white-space:pre-wrap;">{{ msg.content }}</div>
+            <div *ngIf="msg.actions && !isTyping" class="msg-actions">
+              <button *ngFor="let act of msg.actions" class="msg-action-btn" (click)="handleAction(act)">{{ act.label }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-footer">
+      <div class="chat-input-wrapper">
+        <input type="text" [(ngModel)]="chatInput" (keyup.enter)="sendMessage()" [placeholder]="lang.isArabic ? 'اسأل سؤالاً عن الدراسة...' : 'Ask a question about the study...'" [disabled]="isTyping" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+        <button class="chat-send-btn" (click)="sendMessage()" [disabled]="!chatInput.trim() || isTyping" [attr.aria-label]="lang.isArabic ? 'إرسال' : 'Send'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? '' : 'rotate(180)'"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

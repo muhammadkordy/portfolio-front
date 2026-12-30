@@ -1,0 +1,347 @@
+<div class="dashboard-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  
+  <!-- Sidebar Navigation -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-logo" style="height: 32px; filter: drop-shadow(0px 0px 12px rgba(216,185,120,0.4)); display: block;">
+        <defs>
+          <linearGradient id="mk-gold-sidebar" x1="0" y1="0" x2="80" y2="64">
+            <stop offset="0" stop-color="#E7CF9E"/>
+            <stop offset="1" stop-color="#B8945A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-sidebar)"/>
+        <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-sidebar)"/>
+      </svg>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/" class="nav-item back-link" [title]="lang.isArabic ? 'العودة للمحفظة' : 'Back to Portfolio'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div class="nav-divider"></div>
+      <a class="nav-item" [class.active]="currentTab === 'overview'" (click)="setTab('overview')" [title]="lang.isArabic ? 'العائد على المعارض' : 'Exhibition ROI'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      </a>
+      <a class="nav-item" [class.active]="currentTab === 'social'" (click)="setTab('social')" [title]="lang.isArabic ? 'وسائل التواصل الاجتماعي' : 'Social Media'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+      <a class="nav-item" [class.active]="currentTab === 'reports'" (click)="setTab('reports')" [title]="lang.isArabic ? 'التقارير المنشورة' : 'Published Reports'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="dashboard-main">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="header-titles">
+        <h1 class="dash-title">
+          <ng-container *ngIf="currentTab === 'overview'">{{ lang.isArabic ? 'لوحة قياس العائد من المعارض' : 'Exhibition ROI Dashboard' }}</ng-container>
+          <ng-container *ngIf="currentTab === 'social'">{{ lang.isArabic ? 'مركز قيادة وسائل التواصل الاجتماعي' : 'Social Media Command Center' }}</ng-container>
+          <ng-container *ngIf="currentTab === 'reports'">{{ lang.isArabic ? 'التقارير والدراسات المنشورة' : 'Published Intelligence' }}</ng-container>
+        </h1>
+        <p class="dash-subtitle">
+          <ng-container *ngIf="currentTab === 'overview'">{{ lang.isArabic ? 'مؤشرات الأداء المجمعة لبرامج المعارض السنوية (السنة المالية ٢٠٢٥)' : 'Consolidated performance metrics across annual trade programs (FY 2025)' }}</ng-container>
+          <ng-container *ngIf="currentTab === 'social'">{{ lang.isArabic ? 'التفاعل الإجمالي للعلامة التجارية ونمو الجمهور (السنة المالية ٢٠٢٥)' : 'Aggregated brand engagement and audience growth (FY 2025)' }}</ng-container>
+          <ng-container *ngIf="currentTab === 'reports'">{{ lang.isArabic ? 'بوابة الوصول للتقارير والأبحاث المنشورة بالكامل' : 'Gateway to full published reports' }}</ng-container>
+        </p>
+      </div>
+      <div class="header-actions">
+        <span class="status-indicator">
+          <span class="dot pulse"></span>
+          {{ lang.isArabic ? 'البيانات المباشرة نشطة' : 'Live Data Active' }}
+        </span>
+        
+        <div class="void-wrapper" style="margin-top: 0; margin-inline-end: 15px;">
+          <div class="singularity"></div>
+          <button class="event-horizon" (click)="explainReport(lang.isArabic ? 'ar' : 'en')">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="sparkle-icon" style="position: relative; z-index: 3; width: 16px; height: 16px; margin-inline-end: 8px;">
+              <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+            </svg>
+            <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'تحليل بالذكاء الاصطناعي' : 'AI EXPLAIN' }}</span>
+          </button>
+          <div class="content">SYSTEM ONLINE</div>
+        </div>
+
+        <div class="tooltip-container">
+          <button class="button-content">
+            <span class="text">{{ lang.isArabic ? 'تصدير التقرير' : 'Export Report' }}</span>
+            <svg class="share-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+              <path fill="none" d="M0 0h24v24H0z"></path>
+              <path d="M13.576 17.271l-5.11-2.792a5.392 5.392 0 0 1-.847.285 5.064 5.064 0 0 1-5.138-1.503 5.034 5.034 0 0 1-1.353-3.614c.038-1.326.634-2.585 1.636-3.46a5.074 5.074 0 0 1 3.515-1.258 5.08 5.08 0 0 1 4.143 2.146 5.008 5.008 0 0 1 .83 3.42l5.067 2.768a5.558 5.558 0 0 1 2.378-1.632c1.266-.432 2.65-.333 3.843.277a5.105 5.105 0 0 1 2.573 3.167 5.037 5.037 0 0 1-.16 3.858 5.084 5.084 0 0 1-2.91 2.673 5.073 5.073 0 0 1-3.861-.097 5.12 5.12 0 0 1-2.605-2.936z"></path>
+            </svg>
+          </button>
+          <div class="tooltip-content">
+            <div class="social-icons">
+              <!-- PDF Export -->
+              <a href="#" class="social-icon pdf" (click)="exportReport('pdf'); $event.preventDefault()" [title]="lang.isArabic ? 'تصدير كـ PDF' : 'Export to PDF'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </a>
+              <!-- HTML Export -->
+              <a href="#" class="social-icon html" (click)="exportReport('html'); $event.preventDefault()" [title]="lang.isArabic ? 'تصدير كـ HTML' : 'Export to HTML'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Share Widget -->
+    <div class="share-widget" style="margin-top: 1rem; margin-bottom: 1rem;">
+      <span class="share-label">{{ lang.isArabic ? 'مشاركة التقرير:' : 'Share Report:' }}</span>
+      <button class="share-btn" (click)="share('linkedin')" [attr.aria-label]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'" [title]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </button>
+      <button class="share-btn" (click)="share('facebook')" [attr.aria-label]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'" [title]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </button>
+      <button class="share-btn" (click)="share('whatsapp')" [attr.aria-label]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'" [title]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="share-btn" (click)="share('mail')" [attr.aria-label]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'" [title]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <ng-container *ngIf="currentTab === 'overview'">
+      
+      <!-- Executive Summary -->
+      <div class="executive-summary">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="summary-content">
+          <h3 class="summary-title">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</h3>
+          <p class="summary-text" *ngIf="lang.isArabic">
+            للسنة المالية ٢٠٢٥، حققت استثمارات المعارض التجارية عائداً ممتازاً على الاستثمار بلغ <strong>315% (Global ROI)</strong>. على الرغم من الزيادة الطفيفة بنسبة 5% في إجمالي الإنفاق على المعارض (1.2 مليون دولار)، إلا أن تحسين تدفقات العمل لالتقاط العملاء المحتملين أدى إلى تقليل تكلفة العميل (CPL) بنسبة 8% لتصل إلى <strong>247 دولاراً</strong>. وقد أدى إعادة تخصيص الميزانية الاستراتيجية نحو القمم التكنولوجية عالية الأداء إلى زيادة بنسبة 12% على أساس سنوي في توليد الفرص المبيعات المؤهلة.
+          </p>
+          <p class="summary-text" *ngIf="!lang.isArabic">
+            For FY 2025, trade exhibition investments yielded a highly favorable <strong>315% Global ROI</strong>. Despite a slight 5% increase in total exhibition spend ($1.2M), optimized lead capture workflows resulted in an 8% reduction in Cost Per Lead (CPL), dropping it to <strong>$247</strong>. Strategic budget reallocation toward high-performing tech summits has driven a 12% YoY increase in qualified pipeline generation.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card" *ngFor="let kpi of kpis">
+          <div class="kpi-header">
+            <span class="kpi-label">{{ lang.isArabic ? (kpi.labelAr || kpi.label) : kpi.label }}</span>
+            <div class="info-icon-wrap">
+              <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <div class="info-tooltip">{{ lang.isArabic ? (kpi.tooltipAr || kpi.tooltip) : kpi.tooltip }}</div>
+            </div>
+          </div>
+          <div class="kpi-value">{{ kpi.value }}</div>
+          <div class="kpi-trend" [ngClass]="kpi.status">
+            <svg *ngIf="kpi.status === 'success'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <svg *ngIf="kpi.status === 'warning'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            {{ kpi.trend }} {{ lang.isArabic ? 'مقارنة بالعام الماضي' : 'vs Last Year' }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <!-- ROI by Event (Large Bar Chart) -->
+        <div class="chart-card span-2">
+          <div class="chart-header">
+            <h3 class="chart-title">{{ lang.isArabic ? 'العائد على الاستثمار حسب المعرض' : 'ROI by Exhibition' }}</h3>
+            <span class="chart-subtitle">{{ lang.isArabic ? 'الإنفاق مقابل الإيرادات المحققة' : 'Spend vs Attributed Revenue' }}</span>
+          </div>
+          <div class="chart-container" #overviewChart style="height: 380px; width: 100%;"></div>
+        </div>
+
+        <!-- Budget Allocation (Donut Chart) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">{{ lang.isArabic ? 'توزيع الميزانية' : 'Budget Allocation' }}</h3>
+            <span class="chart-subtitle">{{ lang.isArabic ? 'التوزيع حسب الفئة' : 'Distribution by Category' }}</span>
+          </div>
+          <div class="chart-container" #overviewChart style="height: 380px; width: 100%;"></div>
+        </div>
+
+        <!-- Lead Funnel (Area Chart) -->
+        <div class="chart-card span-3">
+          <div class="chart-header">
+            <h3 class="chart-title">{{ lang.isArabic ? 'سرعة توليد العملاء المحتملين' : 'Lead Generation Velocity' }}</h3>
+            <span class="chart-subtitle">{{ lang.isArabic ? 'العملاء المحتملون التراكميون عبر الزمن' : 'Cumulative leads tracked over time' }}</span>
+          </div>
+          <div class="chart-container" #overviewChart style="height: 320px; width: 100%;"></div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- SOCIAL TAB -->
+    <ng-container *ngIf="currentTab === 'social'">
+      <div class="kpi-grid">
+        <div class="kpi-card" *ngFor="let kpi of socialKpis">
+          <div class="kpi-header">
+            <span class="kpi-label">{{ lang.isArabic ? (kpi.labelAr || kpi.label) : kpi.label }}</span>
+            <div class="info-icon-wrap">
+              <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <div class="info-tooltip">{{ lang.isArabic ? (kpi.tooltipAr || kpi.tooltip) : kpi.tooltip }}</div>
+            </div>
+          </div>
+          <div class="kpi-value">{{ kpi.value }}</div>
+          <div class="kpi-trend" [ngClass]="kpi.status">
+            <svg *ngIf="kpi.status === 'success'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <svg *ngIf="kpi.status === 'warning'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            {{ kpi.trend }} {{ lang.isArabic ? 'مقارنة بالشهر الماضي' : 'vs Last Month' }}
+          </div>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">{{ lang.isArabic ? 'الوصول عبر المنصات' : 'Platform Reach' }}</h3>
+            <span class="chart-subtitle">{{ lang.isArabic ? 'توزيع الانطباعات والمشاهدات' : 'Impressions Distribution' }}</span>
+          </div>
+          <div class="chart-container" #socialChart style="height: 380px; width: 100%;"></div>
+        </div>
+        <div class="chart-card span-2">
+          <div class="chart-header">
+            <h3 class="chart-title">{{ lang.isArabic ? 'مسار التفاعل' : 'Engagement Trajectory' }}</h3>
+            <span class="chart-subtitle">{{ lang.isArabic ? 'متوسط معدل التفاعل (%) بمرور الوقت' : 'Avg Engagement Rate (%) over Time' }}</span>
+          </div>
+          <div class="chart-container" #socialChart style="height: 380px; width: 100%;"></div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- REPORTS TAB -->
+    <ng-container *ngIf="currentTab === 'reports'">
+      <div class="reports-grid">
+        <a routerLink="/report/ksa-food-delivery-2025" class="report-link-card">
+          <div class="rl-content">
+            <h3>{{ lang.isArabic ? 'سوق توصيل الطعام بالسعودية 2025' : 'KSA Food Delivery 2025' }}</h3>
+            <p>{{ lang.isArabic ? 'تقرير استخباراتي شامل للسوق يفصل قطاع توصيل الطعام البالغ قيمته ٢٤ مليار ريال.' : 'Comprehensive market intelligence report detailing the SAR 24B ecosystem.' }}</p>
+            <div class="btn-53">
+              <div class="original">{{ lang.isArabic ? 'اقرأ التقرير الكامل ←' : 'READ FULL REPORT &rarr;' }}</div>
+              <div class="letters">
+                <span>R</span><span>E</span><span>A</span><span>D</span><span>&nbsp;</span><span>F</span><span>U</span><span>L</span><span>L</span><span>&nbsp;</span><span>R</span><span>E</span><span>P</span><span>O</span><span>R</span><span>T</span>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a routerLink="/report/egypt-ecommerce-2025" class="report-link-card">
+          <div class="rl-content">
+            <h3>{{ lang.isArabic ? 'التجارة الإلكترونية في مصر 2025' : 'Egypt E-Commerce 2025' }}</h3>
+            <p>{{ lang.isArabic ? 'وثيقة استخباراتية تغطي ثورة تجزئة B2C/B2B الرقمية في مصر.' : 'Master intelligence document covering the B2C/B2B retail revolution in Egypt.' }}</p>
+            <div class="btn-53">
+              <div class="original">{{ lang.isArabic ? 'اقرأ التقرير الكامل ←' : 'READ FULL REPORT &rarr;' }}</div>
+              <div class="letters">
+                <span>R</span><span>E</span><span>A</span><span>D</span><span>&nbsp;</span><span>F</span><span>U</span><span>L</span><span>L</span><span>&nbsp;</span><span>R</span><span>E</span><span>P</span><span>O</span><span>R</span><span>T</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </ng-container>
+
+    <!-- Contact CTA Section -->
+    <div class="cta-section">
+      <div class="cta-card glass interactive-card">
+        <div class="background"></div>
+        <div class="box box1"></div>
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+        <div class="cta-inner">
+          <div class="cta-text-block">
+            <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+            <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this analysis apply to your project?' }}</h2>
+            <p class="cta-desc">{{ lang.isArabic ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' : 'Let\'s discuss how to translate these insights into actionable steps tailored to your operations and commercial goals. First consultation is free.' }}</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+            </a>
+            <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              {{ lang.isArabic ? 'إيميل' : 'Email' }}
+            </a>
+            <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="report-footer-note">
+        <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات داخلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on internal algorithms and verified external data sources.' }}</p>
+        <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Muhammad Kordy. All rights reserved.' }}</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- رفيقك الذكي، AI COMPANION MODAL -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal-border"></div>
+  <div class="ai-modal glass" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-icon-glow">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+            <defs><linearGradient id="mk-gold-ai" x1="0" y1="0" x2="80" y2="64"><stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/></linearGradient></defs>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai)"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="ai-title">{{ lang.isArabic ? 'رفيقك الذكي' : 'MK Intelligence Engine' }}</h3>
+          <span class="ai-subtitle">{{ lang.isArabic ? 'محلل لوحات التحكم' : 'Dashboard Analyst' }}</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" (click)="closeExplanation()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="ai-body">
+      <div class="chat-container">
+        
+        <div *ngFor="let msg of chatMessages; let last = last" class="chat-message" [ngClass]="msg.role === 'ai' ? 'ai-msg' : 'user-msg'">
+          <div class="msg-avatar">
+            <span *ngIf="msg.role === 'user'">{{ lang.isArabic ? 'أنت' : 'You' }}</span>
+            <svg *ngIf="msg.role === 'ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="currentColor"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div style="white-space: pre-line;">{{ msg.content }}</div>
+            
+            <div *ngIf="last && msg.role === 'ai' && !isTyping && msg.actions" class="msg-actions">
+              <button *ngFor="let action of msg.actions" class="msg-action-btn" (click)="chatInput.value = action; chatInput.focus()">
+                {{ action }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="typing-indicator" *ngIf="isTyping">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ai-footer">
+      <div class="chat-input-wrapper">
+        <input #chatInput type="text" 
+               [placeholder]="lang.isArabic ? 'اسأل رفيقك الذكي عن أي شيء في التقرير...' : 'Ask your smart companion anything about the report...'"
+               (keyup.enter)="sendMessage(chatInput)"
+               [disabled]="isTyping">
+        <button class="chat-send-btn" (click)="sendMessage(chatInput)" [disabled]="isTyping">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

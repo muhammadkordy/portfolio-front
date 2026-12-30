@@ -7,6 +7,7 @@ import { Stat } from '../core/models';
 interface DraftStat {
   id?: number;
   label: string;
+  label_ar: string;
   value: string;
   suffix: string;
   order: number;
@@ -31,7 +32,8 @@ interface DraftStat {
     <div class="admin-form-card" *ngIf="newDraft()">
       <h3>New Stat</h3>
       <div class="admin-form-grid">
-        <div class="field"><label>Label</label><input [(ngModel)]="newDraft()!.label" placeholder="e.g. ROI on Exhibitions"></div>
+        <div class="field"><label>Label (English)</label><input [(ngModel)]="newDraft()!.label" placeholder="e.g. ROI on Exhibitions"></div>
+        <div class="field"><label>Label (Arabic)</label><input dir="rtl" [(ngModel)]="newDraft()!.label_ar" placeholder="مثال: العائد على الاستثمار في المعارض"></div>
         <div class="field"><label>Value</label><input [(ngModel)]="newDraft()!.value" placeholder="e.g. 486"></div>
         <div class="field"><label>Suffix</label><input [(ngModel)]="newDraft()!.suffix" placeholder="e.g. % or empty"></div>
         <div class="field"><label>Order</label><input type="number" [(ngModel)]="newDraft()!.order"></div>
@@ -46,7 +48,8 @@ interface DraftStat {
       <thead>
         <tr>
           <th style="width:60px;">#</th>
-          <th>Label</th>
+          <th>Label (English)</th>
+          <th>Label (Arabic)</th>
           <th style="width:120px;">Value</th>
           <th style="width:90px;">Suffix</th>
           <th style="width:80px;">Active</th>
@@ -57,6 +60,7 @@ interface DraftStat {
         <tr *ngFor="let s of stats(); let i = index">
           <td><input type="number" [(ngModel)]="s.order"></td>
           <td><input [(ngModel)]="s.label"></td>
+          <td><input dir="rtl" [(ngModel)]="s.label_ar"></td>
           <td><input [(ngModel)]="s.value"></td>
           <td><input [(ngModel)]="s.suffix"></td>
           <td><input type="checkbox" [checked]="s.active" (change)="s.active = $any($event.target).checked"></td>
@@ -96,7 +100,7 @@ export class StatsManagerComponent implements OnInit {
 
   addNew(): void {
     const maxOrder = Math.max(0, ...this.stats().map((s) => s.order));
-    this.newDraft.set({ label: '', value: '', suffix: '', order: maxOrder + 1, active: true });
+    this.newDraft.set({ label: '', label_ar: '', value: '', suffix: '', order: maxOrder + 1, active: true });
   }
   cancelNew(): void { this.newDraft.set(null); }
 

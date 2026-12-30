@@ -1,0 +1,70 @@
+/* =========================================================
+   تقرير الاستخبارات التنافسية، CSS
+   ========================================================= */
+@import url('./market-research-report.component.css');
+
+/* Player Cards Grid */
+.player-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+.player-card { padding: 1.5rem; border-radius: 16px; display: flex; flex-direction: column; gap: 1rem; }
+.pc-header { display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); border-right: 4px solid var(--gold); padding-right: 1rem; }
+.pc-id { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+.pc-name { font-size: 0.95rem; color: #F8FAFC; font-weight: 600; }
+.pc-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.pc-share { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; margin-right: auto; }
+.pc-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+.pc-stat { padding: 0.5rem; background: rgba(255,255,255,0.03); border-radius: 8px; }
+.pcs-label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; }
+.pcs-val { font-size: 0.88rem; color: #F8FAFC; font-weight: 600; }
+.pc-usp { padding: 0.75rem; background: rgba(16,185,129,0.06); border-radius: 10px; border-right: 3px solid #10B981; }
+.pc-usp-label { font-size: 0.72rem; color: #10B981; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pc-usp-text { font-size: 0.88rem; color: #CBD5E1; line-height: 1.5; }
+.pc-weakness { padding: 0.75rem; background: rgba(239,68,68,0.06); border-radius: 10px; border-right: 3px solid #EF4444; }
+.pc-weakness-label { font-size: 0.72rem; color: #EF4444; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pc-weakness-text { font-size: 0.88rem; color: #CBD5E1; line-height: 1.5; }
+.pc-strategy { font-size: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.02); border-radius: 8px; }
+
+/* Gaps Detail */
+.gaps-detail { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.gap-detail-card { padding: 1.25rem; border-radius: 14px; }
+
+/* Trends table */
+.trends-table { border-radius: 16px; overflow: hidden; }
+
+/* Positioning legend */
+.positioning-legend { }
+
+/* SWOT Grid */
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.swot-card { padding: 1.5rem; border-radius: 16px; }
+.swot-header { font-size: 1rem; font-weight: 700; color: #F8FAFC; margin-bottom: 1rem; }
+.swot-card ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.swot-card li { font-size: 0.88rem; color: var(--muted); padding-right: 1rem; position: relative; line-height: 1.55; }
+.swot-card li::before { content: '◆'; position: absolute; right: 0; font-size: 0.5rem; top: 5px; }
+.swot-s { border-right: 3px solid #10B981; } .swot-s li::before { color: #10B981; }
+.swot-w { border-right: 3px solid #EF4444; } .swot-w li::before { color: #EF4444; }
+.swot-o { border-right: 3px solid #D8B978; } .swot-o li::before { color: #D8B978; }
+.swot-t { border-right: 3px solid #8B5CF6; } .swot-t li::before { color: #8B5CF6; }
+
+/* Risk badges */
+.risk-low { background: rgba(16,185,129,0.15); color: #10B981; }
+
+/* Gaps legend */
+.gap-leg { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+.leg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+/* Insight blocks */
+.insight-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+
+@media (max-width: 1024px) {
+  .player-cards-grid { grid-template-columns: 1fr; }
+  .swot-grid { grid-template-columns: 1fr; }
+  .gaps-detail { grid-template-columns: 1fr; }
+  .insight-blocks { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pc-stats { grid-template-columns: 1fr 1fr; }
+}

@@ -61,7 +61,7 @@ interface Draft {
           <td><input type="number" [(ngModel)]="c.order"></td>
           <td>
             <img *ngIf="c.logo_url" [src]="c.logo_url" alt="" style="max-height:40px; max-width:80px; object-fit:contain;">
-            <span *ngIf="!c.logo_url" style="color:var(--muted); font-size:0.78rem;">—</span>
+            <span *ngIf="!c.logo_url" style="color:var(--muted); font-size:0.78rem;">-</span>
           </td>
           <td><input [(ngModel)]="c.name"></td>
           <td><input [(ngModel)]="c.affiliation_note"></td>

@@ -30,7 +30,7 @@ import { ContactMessage } from '../core/models';
             <strong>{{ m.name }}</strong>
             <span class="time">{{ m.created_at | date:'d MMM, HH:mm' }}</span>
           </div>
-          <div class="inbox-item-org">{{ m.organization || '—' }}</div>
+          <div class="inbox-item-org">{{ m.organization || '-' }}</div>
           <div class="inbox-item-snip">{{ m.message }}</div>
         </button>
       </div>

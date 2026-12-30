@@ -1,0 +1,330 @@
+<div class="report-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <!-- Print Header -->
+  <div class="print-header">
+    <div class="print-logo">
+      <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="height: 32px; filter: drop-shadow(0px 0px 12px rgba(216,185,120,0.4)); display: block;">
+        <defs>
+          <linearGradient id="mk-gold-egypt" x1="0" y1="0" x2="80" y2="64">
+            <stop offset="0" stop-color="#E7CF9E"/>
+            <stop offset="1" stop-color="#B8945A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-egypt)"/>
+        <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-egypt)"/>
+      </svg>
+    </div>
+    <div class="print-contact" style="text-align: right;">
+      <strong style="color: #fff;">{{ lang.isArabic ? 'محمد كردي' : 'Muhammad Kordy' }}</strong><br>
+      {{ lang.isArabic ? 'رئيس قسم أبحاث السوق وذكاء الأعمال' : 'Head of Market Research & BI' }} | linkedin.com/in/mohammed-kordy-
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="report-header glass-panel">
+    <div class="header-container">
+      <a routerLink="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        {{ lang.isArabic ? 'العودة للمحفظة' : 'Back to Portfolio' }}
+      </a>
+      <div class="header-title">{{ lang.isArabic ? 'أبحاث السوق وذكاء الأعمال' : 'Comprehensive Market Intelligence' }}</div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="report-hero" style="padding-top: 140px; padding-bottom: 80px;">
+    <div class="hero-bg">
+      <div class="horizon-stars"></div>
+      <div class="horizon-glow" style="background: radial-gradient(circle at 50% 100%, rgba(216,185,120,0.15) 0%, transparent 70%);"></div>
+      <div class="horizon-dome"></div>
+    </div>
+    
+    <div class="hero-content">
+      <span class="report-tag">{{ lang.isArabic ? 'ملخص تحليلي استراتيجي · 2025' : 'Master Intelligence Document' }}</span>
+      <h1 class="report-title" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">
+        <ng-container *ngIf="lang.isArabic">التجارة الإلكترونية<br/>والتجزئة الرقمية في مصر 2025</ng-container>
+        <ng-container *ngIf="!lang.isArabic">Egypt E-Commerce<br/>& Digital Retail 2025</ng-container>
+      </h1>
+      <p class="report-subtitle" style="font-size: 1.2rem; max-width: 900px; margin: 0 auto 3rem; opacity: 0.9;">
+        {{ lang.isArabic ? 'تحليل معمق وشامل لسوق التجارة الرقمية في مصر، يغطي الدفع اللاحق (BNPL)، سلاسل التوريد المحلية، ورقمنة التجزئة B2B.' : 'An exhaustive, multi-dimensional analysis of the Egypt E-Commerce market value, CAGR, and fintech growth.' }}
+      </p>
+      
+      <div class="hero-actions" style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap;">
+        <button class="cta-btn btn-export pulse-anim" (click)="exportPdf()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          {{ lang.isArabic ? 'تصدير كـ PDF' : 'Export as PDF' }}
+        </button>
+
+        <div class="void-wrapper" style="margin-top: 0;">
+          <div class="singularity"></div>
+          <button class="event-horizon" (click)="openAi()">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="position: relative; z-index: 3; width: 18px; height: 18px; color: var(--gold); margin-inline-end: 8px;">
+              <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+            </svg>
+            <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</span>
+          </button>
+          <div class="content">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <!-- Share Widget -->
+      <div class="share-widget hero-anim delay-4">
+        <span class="share-label">{{ lang.isArabic ? 'مشاركة التقرير:' : 'Share Report:' }}</span>
+        <button class="share-btn" (click)="share('linkedin')" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('facebook')" aria-label="Share on Facebook" title="Share on Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('whatsapp')" aria-label="Share on WhatsApp" title="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('mail')" aria-label="Share via Email" title="Share via Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </button>
+      </div>
+
+      <div class="report-meta" style="margin-top: 4rem; max-width: 1000px;">
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'حجم سوق B2C الإجمالي' : 'Total B2C Market Value' }}</span>
+          <span class="meta-value">$8.2 Billion</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'حجم سوق B2B الإجمالي' : 'Total B2B Market Value' }}</span>
+          <span class="meta-value">$14.5 Billion</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'معدل النمو المركب المتوقع' : 'Projected B2C CAGR' }}</span>
+          <span class="meta-value">22.4% (25-30)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'المتسوقون الرقميون النشطون' : 'Active Digital Shoppers' }}</span>
+          <span class="meta-value">41.5 Million</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'حصة التجارة عبر الجوال (M-Commerce)' : 'Mobile Commerce Share (M-Commerce)' }}</span>
+          <span class="meta-value">74%</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'نسبة الدفع عند الاستلام (COD)' : 'Cash on Delivery (COD) Rate' }}</span>
+          <span class="meta-value">65%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Layout with Sidebar -->
+  <div class="report-layout">
+    <!-- Sidebar TOC -->
+    <aside class="report-sidebar">
+      <div class="toc-sticky" style="max-height: 80vh; overflow-y: auto;">
+        <h4 class="toc-heading">{{ lang.isArabic ? 'جدول المحتويات' : 'Index' }}</h4>
+        <nav class="toc-nav">
+          <a href="#executive-summary" class="toc-link">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</a>
+          <a href="#macro-overview" class="toc-link">{{ lang.isArabic ? '1. الإطار الاقتصادي الكلي' : '1. Macroeconomic Paradigm' }}</a>
+          <a href="#tam-sizing" class="toc-link">{{ lang.isArabic ? '2. حجم السوق الكلي' : '2. Market Sizing (TAM)' }}</a>
+          <a href="#fintech-bnpl" class="toc-link">{{ lang.isArabic ? '3. الدفع اللاحق والتقسيط' : '3. Fintech & The BNPL Engine' }}</a>
+          <a href="#cod-decline" class="toc-link">{{ lang.isArabic ? '4. تراجع الدفع النقدي' : '4. The Fall of COD' }}</a>
+          <a href="#cat-electronics" class="toc-link">{{ lang.isArabic ? '5. قطاع الإلكترونيات' : '5. Sector: Electronics' }}</a>
+          <a href="#cat-fashion" class="toc-link">{{ lang.isArabic ? '6. قطاع الأزياء والملابس' : '6. Sector: Fast Fashion' }}</a>
+          <a href="#cat-qcomm" class="toc-link">{{ lang.isArabic ? '7. قطاع التجارة السريعة' : '7. Sector: Q-Commerce' }}</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Report Copy -->
+    <main class="report-content">
+      
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يمثل قطاع التجارة الإلكترونية في مصر إحدى أسرع الأسواق نمواً في منطقة الشرق الأوسط وشمال إفريقيا، بحجم سوقي يتجاوز 8.2 مليار دولار لقطاع B2C و 14.5 مليار دولار لقطاع B2B. ومع الدعم الحكومي للمدفوعات الرقمية والتحول السريع للشباب نحو الشراء بالتقسيط، أصبح التواجد الرقمي الفعال ميزة تنافسية حاسمة لكافة المشغلين.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Egypt commands one of the most promising digital retail landscapes in the MENA region. Driven by currency stabilization, demographic volume, and a digital payments revolution, the total addressable market has soared. The consumer transition toward installment payment solutions (BNPL) has drastically expanded basket values, while localized logistics solutions are improving delivery success rates across key metropolitan centers.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 1 -->
+      <section id="macro-overview" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '1. الإطار الاقتصادي الكلي' : '1. Macroeconomic Paradigm' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>تؤثر التحديات التضخمية وتذبذب سعر الصرف إيجابياً على تسريع وتيرة الرقمنة. يلجأ المستهلكون المصريون بشكل متزايد للمقارنة الرقمية بين الأسعار والبحث عن العروض، مما يعزز من جاذبية قنوات التجارة الإلكترونية كبديل توفيري موثوق مقارنة بالأسواق التقليدية المفتوحة.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Macroeconomic shifts in Egypt, including recent currency adjustments, have acted as a catalyst for e-commerce adoption. High inflation has sensitized consumers to price dispersion, pushing them to leverage digital channels to compare deals and stretch purchasing power. In this environment, digital platforms are outperforming traditional retail channels due to their superior price transparency and efficient logistics models.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section id="tam-sizing" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '2. حجم السوق الكلي (TAM)' : '2. Market Sizing (TAM)' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>نلاحظ تسارعاً كبيراً في إيرادات التجارة الإلكترونية، حيث يرتفع حجم مبيعات التجزئة الرقمية B2C من 4.5 مليار دولار في 2022 ليصل إلى 8.2 مليار دولار في 2025، مع توقعات بالوصول إلى 14.8 مليار دولار بحلول عام 2028 بمعدل نمو مركب 22.4%.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Total B2C digital commerce revenue in Egypt is experiencing an upward shift, rising from $4.5 Billion in 2022 to $8.2 Billion in 2025. This rapid growth path is expected to continue towards $14.8 Billion by 2028.</p>
+        </div>
+        
+        <!-- ECharts TAM Chart (Replacing old SVG) -->
+        <div class="interactive-chart-panel" appReveal>
+          <h4>{{ lang.isArabic ? 'تفاعلي: مسار إيرادات التجارة الإلكترونية B2C (مليار دولار)' : 'Interactive: B2C E-Commerce Revenue Trajectory (Billion USD)' }}</h4>
+          <div style="width: 100%; height: 320px; position: relative; z-index: 2;" class="interactive-element">
+            <div #tamChart style="width: 100%; height: 100%;"></div>
+          </div>
+          <div class="citation">{{ lang.isArabic ? 'المصدر: خوارزميات تحليل السوق المصري وتوقعات الأداء التجاري 2025.' : 'Source: Egypt Market Analytics & Commercial Growth Forecasts 2025.' }}</div>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section id="fintech-bnpl" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '3. قطاع التكنولوجيا المالية والدفع اللاحق (BNPL)' : '3. Fintech & The BNPL Engine' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يلعب التمويل الاستهلاكي المرن دوراً رئيسياً في السوق المصري. تمثل شركات الـ BNPL المحرك الفعلي لرفع قيمة السلال الشرائية، مما يتيح للمستهلكين شراء المنتجات ذات التكلفة المرتفعة بالتقسيط وبفوائد مرنة لتلبية متطلبات المعيشة المتسارعة.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>The single greatest accelerator of Average Order Value (AOV) in Egypt is embedded consumer finance. With traditional credit card penetration hovering below 5%, Buy Now Pay Later (BNPL) platforms have filled the credit void, allowing consumers to finance high-ticket items easily and drive digital sales growth.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section id="cod-decline" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '4. تراجع الدفع النقدي عند الاستلام' : '4. The Fall of COD' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يتراجع الدفع النقدي تدريجياً لصالح المحافظ الإلكترونية كـ فودافون كاش وبطاقات الدفع المباشر (InstaPay)، مما يساهم في خفض نسب مرتجعات الشحن وتسهيل دورات التدفق النقدي للمتاجر الرقمية وتقليل مخاطر النقل اللوجستي.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Historically, Cash-on-Delivery (COD) was the bottleneck of Egyptian e-commerce, creating high return rates and merchant cash flow friction. Today, mobile wallets (e.g., Vodafone Cash) and the rapid adoption of instant payment networks (InstaPay) are steadily eroding COD reliance, improving digital payment success rates.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section id="cat-electronics" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '5. قطاع الإلكترونيات والأجهزة' : '5. Sector: Electronics' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>تمثل الأجهزة الإلكترونية والهواتف الذكية الحصة الكبرى من مبيعات التجارة الإلكترونية من حيث القيمة، وتستفيد بشكل مباشر من حملات التقسيط التي توفرها المنصات لتعويض التكاليف الرأسمالية المرتفعة للأجهزة.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Consumer electronics and household appliances continue to hold the largest value share of digital transactions. This vertical is highly dependent on installment financing integrations to offset currency-driven price increases on imported technology.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 6 -->
+      <section id="cat-fashion" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '6. قطاع الملابس والأزياء السريعة' : '6. Sector: Fast Fashion' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يتزايد قطاع الأزياء السريعة والملابس الجاهزة بمعدلات استثنائية، مدفوعاً بظاهرة التجارة الاجتماعية عبر تيك توك وإنستغرام، والتوسع في التصنيع المحلي الذي يوفر سرعة استجابة ومرونة عالية لسلاسل التوريد.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Fast fashion is the highest-volume digital vertical, driven by social commerce channels on Instagram and TikTok. Localized manufacturing has allowed digital brands to bypass supply chain bottlenecks and offer competitively priced fashion apparel.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 7 -->
+      <section id="cat-qcomm" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '7. قطاع التجارة السريعة (Q-Commerce)' : '7. Sector: Q-Commerce' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يشهد قطاع التوصيل السريع للمواد الغذائية والمنتجات اليومية طفرة تشغيلية كبرى. تركز الشركات على مراكز التوزيع المصغرة (Dark Stores) والمطابخ السحابية لتلبية تسليم طلبات البقالة والأدوية في غضون 20 دقيقة داخل المدن الكبرى.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>Quick-Commerce platforms are shifting from niche experiments to central retail utilities. The integration of localized dark stores and micro-fulfillment centers enables 20-minute delivery for groceries, household essentials, and pharmaceutical supplies.</p>
+        </div>
+      </section>
+
+      <!-- Contact CTA Section -->
+      <div class="cta-section">
+        <div class="cta-card glass interactive-card">
+          <div class="background"></div>
+          <div class="box box1"></div>
+          <div class="box box2"></div>
+          <div class="box box3"></div>
+          <div class="cta-inner">
+            <div class="cta-text-block">
+              <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+              <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this analysis apply to your project?' }}</h2>
+              <p class="cta-desc">{{ lang.isArabic ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' : 'Let\'s discuss how to translate these insights into actionable steps tailored to your operations and commercial goals. First consultation is free.' }}</p>
+            </div>
+            <div class="cta-buttons">
+              <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+              </a>
+              <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                {{ lang.isArabic ? 'إيميل' : 'Email' }}
+              </a>
+              <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="report-footer-note">
+          <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات داخلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on internal algorithms and verified external data sources.' }}</p>
+          <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Muhammad Kordy. All rights reserved.' }}</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- رفيقك الذكي، AI COMPANION MODAL -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal-border"></div>
+  <div class="ai-modal glass" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-icon-glow">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+            <defs><linearGradient id="mk-gold-ai-rep" x1="0" y1="0" x2="80" y2="64"><stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/></linearGradient></defs>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai-rep)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai-rep)"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="ai-title">{{ lang.isArabic ? 'رفيقك الذكي' : 'MK Intelligence Engine' }}</h3>
+          <span class="ai-subtitle">{{ lang.isArabic ? 'مساعد التقرير الذكي' : 'Report Companion' }}</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" (click)="closeExplanation()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="ai-body">
+      <div class="chat-container">
+        <div *ngFor="let msg of chatMessages; let last = last" class="chat-message" [ngClass]="msg.role === 'ai' ? 'ai-msg' : 'user-msg'">
+          <div class="msg-avatar">
+            <span *ngIf="msg.role === 'user'">{{ lang.isArabic ? 'أنت' : 'You' }}</span>
+            <svg *ngIf="msg.role === 'ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="currentColor"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div style="white-space: pre-line;">{{ msg.content }}</div>
+            <div *ngIf="last && msg.role === 'ai' && !isTyping && msg.actions" class="msg-actions">
+              <button *ngFor="let action of msg.actions" class="msg-action-btn" (click)="chatInput.value = action; chatInput.focus()">
+                {{ action }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="typing-indicator" *ngIf="isTyping">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="ai-footer">
+      <div class="chat-input-wrapper">
+        <input #chatInput type="text" 
+               [placeholder]="lang.isArabic ? 'اسأل رفيقك الذكي عن أي شيء في التقرير...' : 'Ask your smart companion anything about the report...'"
+               (keyup.enter)="sendMessage(chatInput)"
+               [disabled]="isTyping">
+        <button class="chat-send-btn" (click)="sendMessage(chatInput)" [disabled]="isTyping">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

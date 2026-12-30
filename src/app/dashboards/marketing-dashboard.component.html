@@ -1,0 +1,262 @@
+<div class="dashboard-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <a routerLink="/" class="back-btn" [attr.aria-label]="lang.isArabic ? 'العودة' : 'Back'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        {{ lang.isArabic ? 'العودة' : 'Back' }}
+      </a>
+      <div>
+        <h1>{{ lang.isArabic ? 'لوحة أداء التسويق الرقمي' : 'Marketing KPI Dashboard' }}</h1>
+        <p class="subtitle">{{ lang.isArabic ? 'تحليل شامل لأداء حملات التسويق، عائد قنوات الاستثمار، وثقة الجمهور.' : 'Global campaign performance, multi-channel ROI, and audience sentiment.' }}</p>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="void-wrapper" style="margin-top: 0; margin-inline-end: 15px;">
+        <div class="singularity"></div>
+        <button class="event-horizon" (click)="explainReport(lang.isArabic ? 'ar' : 'en')">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="sparkle-icon" style="position: relative; z-index: 3; width: 16px; height: 16px; margin-inline-end: 8px;">
+            <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+          </svg>
+          <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'تحليل بالذكاء الاصطناعي' : 'AI EXPLAIN' }}</span>
+        </button>
+        <div class="content">SYSTEM ONLINE</div>
+      </div>
+
+      <div class="filter-pill" [class.active]="activeQuarter === 'Q1 2025'" (click)="setQuarter('Q1 2025')">{{ lang.isArabic ? 'الربع الأول 2025' : 'Q1 2025' }}</div>
+      <div class="filter-pill" [class.active]="activeQuarter === 'Q4 2024'" (click)="setQuarter('Q4 2024')">{{ lang.isArabic ? 'الربع الرابع 2024' : 'Q4 2024' }}</div>
+    </div>
+  </header>
+
+  <!-- Share Widget -->
+  <div class="share-widget" style="margin-top: 1rem; margin-bottom: 1rem;">
+    <span class="share-label">{{ lang.isArabic ? 'مشاركة التقرير:' : 'Share Report:' }}</span>
+    <button class="share-btn" (click)="share('linkedin')" [attr.aria-label]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'" [title]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </button>
+    <button class="share-btn" (click)="share('facebook')" [attr.aria-label]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'" [title]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </button>
+    <button class="share-btn" (click)="share('whatsapp')" [attr.aria-label]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'" [title]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+    <button class="share-btn" (click)="share('mail')" [attr.aria-label]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'" [title]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </button>
+  </div>
+
+  <!-- Executive Summary -->
+  <div class="executive-summary">
+    <div class="summary-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <div class="summary-content">
+      <h3 class="summary-title">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</h3>
+      <p class="summary-text" *ngIf="activeQuarter === 'Q1 2025' && lang.isArabic">
+        في <strong>الربع الأول 2025</strong> بلغ الإنفاق التسويقي <strong dir="ltr">$1.2M</strong>، وارتفع عدد العملاء المحتملين المؤهلين تسويقيًا (MQLs) بنسبة 15%. نقل الميزانية إلى حملات لينكدإن وميتا عالية النية خفّض تكلفة العميل المحتمل إلى <strong dir="ltr">$45.20</strong>، ووصل الانطباع الإيجابي عن العلامة على وسائل التواصل إلى 84%، وهو أعلى مستوى حتى الآن، بعد إعادة تموضع العلامة مؤخرًا.
+      </p>
+      <p class="summary-text" *ngIf="activeQuarter === 'Q1 2025' && !lang.isArabic">
+        In <strong>Q1 2025</strong>, global marketing spend reached <strong>$1.2M</strong>, driving a 15% increase in MQLs. Our shift towards high-intent LinkedIn and Meta campaigns drastically improved the overall Cost Per Lead to <strong>$45.20</strong>. Social sentiment hit an all-time high of 84%, reflecting the success of the recent brand repositioning efforts.
+      </p>
+      <p class="summary-text" *ngIf="activeQuarter === 'Q4 2024' && lang.isArabic">
+        في <strong>الربع الرابع 2024</strong> استهلكت حملة موسم الأعياد ميزانية <strong dir="ltr">$840K</strong> وحققت معدل تحويل 4.8%. ورغم ارتفاع إنفاق المعارض، جاء معظم العائد من القنوات الرقمية (تحسين محركات البحث وإعلانات جوجل). ونجحنا في الوصول إلى شريحة المدن الثانوية، وهو ما مهّد للتوسع في الربع الأول.
+      </p>
+      <p class="summary-text" *ngIf="activeQuarter === 'Q4 2024' && !lang.isArabic">
+        During <strong>Q4 2024</strong>, the holiday marketing push consumed a <strong>$840K</strong> budget, yielding a solid 4.8% conversion rate. While event spend was high, digital channels (SEO and Google Ads) carried the bulk of the ROI. We successfully captured the tier-2 market segment, laying the groundwork for Q1 scale.
+      </p>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let kpi of currentKpis">
+      <div class="kpi-header">
+        <span class="kpi-label">{{ lang.isArabic ? (kpi.labelAr || kpi.label) : kpi.label }}</span>
+        <div class="info-icon-wrap">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+      </div>
+      <span class="kpi-value">{{ kpi.value }}</span>
+      <span class="kpi-trend" [ngClass]="kpi.isPositive ? 'positive' : 'negative'">
+        <svg *ngIf="kpi.isPositive" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        <svg *ngIf="!kpi.isPositive" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg>
+        {{ lang.isArabic ? (kpi.trendAr || kpi.trend) : kpi.trend }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="charts-grid">
+    <!-- Main Line Chart -->
+    <div class="chart-card span-3">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'الزيارات والتحويل أسبوعيًا' : 'Weekly Traffic & Conversion Velocity' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'أداء القنوات المجانية مقابل المدفوعة' : 'Aggregated organic vs. paid channel performance' }}</span>
+      </div>
+      <div class="chart-container" #trafficChart style="height: 380px;"></div>
+    </div>
+
+    <!-- Combo Chart -->
+    <div class="chart-card span-2">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'الإنفاق مقابل العائد لكل قناة' : 'Spend vs. ROI by Channel' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'كفاءة الميزانية في القنوات الرقمية والميدانية' : 'Budget efficiency across digital and physical touchpoints' }}</span>
+      </div>
+      <div class="chart-container" #roiChart style="height: 350px;"></div>
+    </div>
+
+    <!-- Funnel Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'مسار توليد العملاء المحتملين' : 'Lead Generation Funnel' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'نسب التسرب بين المراحل' : 'Conversion drop-off rates' }}</span>
+      </div>
+      <div class="chart-container" #funnelChart style="height: 350px;"></div>
+    </div>
+
+    <!-- Global Map Chart -->
+    <div class="chart-card span-2">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'الوصول إلى الجمهور حسب الدولة' : 'Global Audience Penetration' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'توزيع العملاء المحتملين المؤهلين على الأسواق المستهدفة' : 'Geographic distribution of MQLs across key target regions' }}</span>
+      </div>
+      <div class="chart-container" #mapChart style="height: 380px;"></div>
+    </div>
+
+    <!-- Sentiment Radar -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'مصفوفة الانطباع عن العلامة' : 'Brand Sentiment Matrix' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'نتائج رصد وسائل التواصل وصورة العلامة في السوق' : 'Social listening and market perception attributes' }}</span>
+      </div>
+      <div class="chart-container" #sentimentChart style="height: 380px;"></div>
+    </div>
+    
+    <!-- Matrix Scatter -->
+    <div class="chart-card span-3">
+      <div class="chart-header">
+        <h3>{{ lang.isArabic ? 'مصفوفة أداء الحملات' : 'Campaign Performance Matrix' }}</h3>
+        <span class="chart-subtitle">{{ lang.isArabic ? 'تكلفة الاستحواذ مقابل معدل التحويل لكل الحملات الجارية' : 'Cost per Acquisition (CPA) vs. Conversion Rate across all live campaigns' }}</span>
+      </div>
+      <div class="chart-container" #scatterChart style="height: 400px;"></div>
+    </div>
+    <!-- Contact CTA Section -->
+    <div class="cta-section">
+      <div class="cta-card glass interactive-card">
+        <div class="background"></div>
+        <div class="box box1"></div>
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+        <div class="cta-inner">
+          <div class="cta-text-block">
+            <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+            <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this analysis apply to your project?' }}</h2>
+            <p class="cta-desc">{{ lang.isArabic ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' : 'Let\'s discuss how to translate these insights into actionable steps tailored to your operations and commercial goals. First consultation is free.' }}</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+            </a>
+            <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              {{ lang.isArabic ? 'إيميل' : 'Email' }}
+            </a>
+            <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="report-footer-note">
+        <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات داخلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on internal algorithms and verified external data sources.' }}</p>
+        <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Muhammad Kordy. All rights reserved.' }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI Explanation Modal -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal">
+    <div class="ai-modal-border"></div>
+    <div class="ai-header">
+      <div class="ai-header-left">
+        <div class="ai-icon-container" style="border: none; background: transparent; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 28px; height: 28px;">
+            <defs>
+              <linearGradient id="mk-gold-ai-md" x1="0" y1="0" x2="80" y2="64">
+                <stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(-1.5, 1.5)">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="#FFFFFF"/>
+              <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="#FFFFFF"/>
+            </g>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai-md)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai-md)"/>
+          </svg>
+        </div>
+        <span class="ai-title">MK Intelligence Engine</span>
+      </div>
+      <div class="ai-header-right">
+        <div class="lang-toggle">
+          <span [class.active]="aiCurrentLanguage === 'en'" (click)="setAiLanguage('en')">English</span>
+          <span class="divider">|</span>
+          <span [class.active]="aiCurrentLanguage === 'ar'" (click)="setAiLanguage('ar')" style="font-family: 'Thmanyah Serif Text', sans-serif; font-size: 1.1rem; line-height: 1;">عربي</span>
+        </div>
+        <button class="ai-close-btn" (click)="closeExplanation()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="ai-body" [dir]="aiCurrentLanguage === 'ar' ? 'rtl' : 'ltr'" [class.arabic-text]="aiCurrentLanguage === 'ar'">
+      <div class="chat-container">
+        <!-- Messages Loop -->
+        <ng-container *ngFor="let msg of chatMessages; let last = last">
+          <div class="chat-message show" [ngClass]="msg.role + '-message'">
+            <div class="avatar" [ngClass]="msg.role + '-avatar'">
+              <span *ngIf="msg.role === 'user'">MK</span>
+              <svg *ngIf="msg.role === 'ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; margin: auto;">
+                <g transform="translate(-1.5, 1.5)"><path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="#FFFFFF"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="#FFFFFF"/></g>
+                <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai-md)"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai-md)"/>
+              </svg>
+            </div>
+            <div class="message-content" [ngClass]="{'ai-card': msg.role === 'ai'}">
+              <div class="typing-text">{{ msg.content }}<span class="cursor" *ngIf="last && msg.role === 'ai' && isTyping">|</span></div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Suggested Question Bubble -->
+        <div class="suggested-questions" *ngIf="chatMessages.length > 0 && chatMessages[chatMessages.length - 1].role === 'ai' && !isTyping" style="display: flex; flex-direction: column; align-items: flex-start; margin-top: 10px;">
+          <button class="suggestion-bubble" (click)="chatInput.value = (aiCurrentLanguage === 'ar' ? 'هل يمكنك توضيح كيف يمكننا توسيع نطاق هذه الاستراتيجية؟' : 'Can you clarify how we can scale this strategy?'); chatInput.focus()">
+            <strong>{{ aiCurrentLanguage === 'ar' ? 'سؤال مقترح:' : 'Suggested:' }}</strong> 
+            {{ aiCurrentLanguage === 'ar' ? '"هل يمكنك توضيح كيف يمكننا توسيع نطاق هذه الاستراتيجية؟"' : '"Can you clarify how we can scale this strategy?"' }}
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Chat Input Area -->
+    <div class="chat-input-area" [dir]="aiCurrentLanguage === 'ar' ? 'rtl' : 'ltr'">
+      <input #chatInput type="text" 
+             [placeholder]="aiCurrentLanguage === 'ar' ? 'اطرح سؤالاً إضافياً...' : 'Ask a follow-up question...'" 
+             (keyup.enter)="sendMessage(chatInput)"
+             [disabled]="isTyping">
+      <button class="send-btn" (click)="sendMessage(chatInput)" [disabled]="isTyping">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

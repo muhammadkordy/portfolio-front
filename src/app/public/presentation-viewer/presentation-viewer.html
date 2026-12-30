@@ -1,0 +1,153 @@
+<div class="pv" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <header class="pv-top">
+    <button class="pv-back" (click)="back()">
+      <span aria-hidden="true">{{ lang.isArabic ? '→' : '←' }}</span> {{ lang.isArabic ? 'عودة للموقع' : 'Back to site' }}
+    </button>
+    <div class="pv-deck">{{ deckTitle }}</div>
+    <div class="pv-count" dir="ltr" *ngIf="deck">{{ idx() + 1 }} / {{ slides.length }}</div>
+  </header>
+
+  <main class="pv-main" *ngIf="deck && slide as s; else notFound" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+    <article class="sl" [class]="'sl sl--' + s.kind" [attr.data-dir]="dir()">
+      @switch (s.kind) {
+
+        @case ('cover') {
+          <div class="cv-bg" aria-hidden="true">
+            <svg viewBox="0 0 600 600"><g fill="none" stroke="currentColor">
+              <circle cx="300" cy="300" r="280" stroke-opacity=".08"/><circle cx="300" cy="300" r="210" stroke-opacity=".12" stroke-dasharray="4 8"/>
+              <circle cx="300" cy="300" r="140" stroke-opacity=".18"/><path d="M40 420 C 180 400, 260 300, 340 260 S 500 120, 560 90" stroke-opacity=".55" stroke-width="2"/>
+            </g><circle cx="560" cy="90" r="7" fill="currentColor"/></svg>
+          </div>
+          <div class="cv-body">
+            <span class="cv-brand">MK · {{ lang.isArabic ? 'أبحاث السوق وذكاء الأعمال' : 'Market research & BI' }}</span>
+            <h1>{{ s.title }}</h1>
+            <p class="cv-sub">{{ s.sub }}</p>
+            <p class="cv-meta">{{ s.meta }}</p>
+          </div>
+        }
+
+        @case ('close') {
+          <div class="cl-body">
+            <span class="cv-brand">MK</span>
+            <h1>{{ s.title }}</h1>
+            <p class="cv-sub">{{ s.sub }}</p>
+            <div class="cl-actions">
+              <a class="pv-btn pv-btn--gold" [href]="bookingUrl" target="_blank" rel="noopener">{{ lang.isArabic ? 'احجز مكالمة مجانية' : 'Book a free call' }}</a>
+              <a class="pv-btn" routerLink="/" fragment="reports">{{ lang.isArabic ? 'شاهد نماذج أخرى' : 'See more samples' }}</a>
+            </div>
+          </div>
+        }
+
+        @default {
+          <div class="sl-head">
+            <span class="sl-section">{{ s.section }}</span>
+            <h2>{{ s.title }}</h2>
+          </div>
+
+          <div class="sl-body">
+            @if (s.kind === 'answer') {
+              <div class="an-grid">
+                @for (p of s.points; track p.big; let i = $index) {
+                  <div class="an-card" [style.--i]="i"><b dir="ltr">{{ p.big }}</b><p>{{ p.text }}</p></div>
+                }
+              </div>
+            }
+
+            @if (s.kind === 'kpis') {
+              <div class="kp-grid">
+                @for (k of s.kpis; track k.label; let i = $index) {
+                  <div class="kp" [style.--i]="i">
+                    <span class="kp-l">{{ k.label }}</span>
+                    <b dir="ltr">{{ k.value }}</b>
+                    @if (k.delta) { <span class="kp-d" [class.good]="k.good === true" [class.bad]="k.good === false">{{ k.delta }}</span> }
+                  </div>
+                }
+              </div>
+            }
+
+            @if (s.kind === 'bars') {
+              <div class="br">
+                <span class="br-unit">{{ s.unit }}</span>
+                @for (b of s.bars; track b.label; let i = $index) {
+                  <div class="br-row" [class.hi]="b.hi" [style.--i]="i">
+                    <span class="br-l">{{ b.label }}</span>
+                    <span class="br-track"><i [style.width.%]="b.value / maxBar(s) * 100"></i></span>
+                    <b dir="ltr">{{ b.display }}</b>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (s.kind === 'matrix' && s.axes) {
+              <div class="mx" dir="ltr">
+                <div class="mx-plot" dir="ltr">
+                  <span class="mx-q q1">{{ s.axes.q[0] }}</span><span class="mx-q q2">{{ s.axes.q[1] }}</span>
+                  <span class="mx-q q3">{{ s.axes.q[2] }}</span><span class="mx-q q4">{{ s.axes.q[3] }}</span>
+                  @for (d of s.dots; track d.label; let i = $index) {
+                    <span class="mx-dot" [class.hi]="d.hi" [style.left.%]="d.x" [style.bottom.%]="d.y" [style.--s.px]="(d.size || 16) * 1.6" [style.--i]="i">
+                      <em>{{ d.label }}</em>
+                    </span>
+                  }
+                </div>
+                <span class="mx-ax mx-y">{{ s.axes.y }}</span>
+                <span class="mx-ax mx-x">{{ s.axes.x }}</span>
+              </div>
+            }
+
+            @if (s.kind === 'roadmap') {
+              <div class="rm">
+                @for (ph of s.phases; track ph.when; let i = $index) {
+                  <div class="rm-ph" [style.--i]="i">
+                    <span class="rm-when">{{ ph.when }}</span>
+                    <b>{{ ph.title }}</b>
+                    <ul>@for (it of ph.items; track it) { <li>{{ it }}</li> }</ul>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (s.kind === 'recs') {
+              <ol class="rc">
+                @for (r of s.recs; track r.title; let i = $index) {
+                  <li [style.--i]="i">
+                    <span class="rc-n" dir="ltr">{{ i + 1 }}</span>
+                    <div class="rc-t"><b>{{ r.title }}</b><p>{{ r.detail }}</p></div>
+                    <span class="rc-tag imp">{{ lang.isArabic ? 'الأثر' : 'Impact' }}: <b>{{ r.impact }}</b></span>
+                    <span class="rc-tag eff">{{ lang.isArabic ? 'الجهد' : 'Effort' }}: <b>{{ r.effort }}</b></span>
+                  </li>
+                }
+              </ol>
+            }
+
+            @if (s.takeaway) {
+              <div class="sl-take"><span>{{ lang.isArabic ? 'ماذا يعني ذلك' : 'So what' }}</span>{{ s.takeaway }}</div>
+            }
+          </div>
+        }
+      }
+
+      <footer class="sl-foot">
+        <span class="sl-src">{{ s.source }}</span>
+        <span class="sl-tracker">
+          @for (sec of sections; track sec) { <i [class.on]="sec === s.section">{{ sec }}</i> }
+        </span>
+        <span class="sl-conf">{{ lang.isArabic ? 'نموذج، الأسماء والأرقام مُعدّلة' : 'Sample، names and figures altered' }}</span>
+      </footer>
+    </article>
+  </main>
+
+  <ng-template #notFound>
+    <div class="pv-nf"><h2>{{ lang.isArabic ? 'لم يتم العثور على العرض' : 'Presentation not found' }}</h2>
+      <button class="pv-btn" (click)="back()">{{ lang.isArabic ? 'العودة' : 'Go back' }}</button></div>
+  </ng-template>
+
+  <nav class="pv-nav" *ngIf="deck">
+    <button class="pv-arrow" (click)="prev()" [disabled]="idx() === 0" [attr.aria-label]="lang.isArabic ? 'السابق' : 'Previous'">‹</button>
+    <div class="pv-thumbs">
+      @for (x of slides; track $index; let i = $index) {
+        <button [class.on]="i === idx()" (click)="go(i)" [attr.aria-label]="(i + 1).toString()"></button>
+      }
+    </div>
+    <button class="pv-arrow" (click)="next()" [disabled]="idx() === slides.length - 1" [attr.aria-label]="lang.isArabic ? 'التالي' : 'Next'">›</button>
+  </nav>
+</div>

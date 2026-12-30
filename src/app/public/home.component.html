@@ -1,3 +1,5 @@
+
+
 <!-- ============= HERO ============= -->
 <section class="hero" id="top">
 
@@ -40,550 +42,374 @@
     <div class="hero-veil"></div>
   </div>
 
-  <!-- ── Corner meta (Parallel Universe editorial style) ── -->
-  <div class="hero-corner hero-corner--tl hero-anim delay-0" aria-hidden="true">
-    <span class="hc-idx">01</span>
-    <span class="hc-sep">/</span>
-    <span class="hc-label">BI Manager · Cairo, Egypt</span>
-  </div>
-  <div class="hero-corner hero-corner--tr hero-anim delay-0" aria-hidden="true">
-    <span class="hc-label">2026</span>
-    <span class="hc-sep">·</span>
-    <span class="hc-label">MK</span>
-  </div>
-
-  <!-- ── Full-width typographic statement ── -->
+  <!-- ── 2-Column Hero Structure ── -->
   <div class="hero-stage">
+    
+    <div class="hero-content">
+      <h1 class="hero-title" [class.ar-calligraphy]="lang.isArabic">
+        <span class="ht-row"><span class="ht-word ht-word--a" [class.ar-write-reveal]="lang.isArabic">{{ 'hero.name1' | translate }}</span></span>
+        <span class="ht-row"><span class="ht-word ht-word--b" [class.ar-write-reveal]="lang.isArabic" [class.ar-write-delay]="lang.isArabic">{{ 'hero.name2' | translate }} {{ 'hero.name3' | translate }}</span></span>
+      </h1>
 
-    <p class="hero-over hero-anim delay-0">Muhammad Kordy Moustafa</p>
+      <p class="hero-promise hero-anim delay-1">{{ 'hero.promise' | translate }}</p>
+      <p class="hero-sub hero-anim delay-2">{{ 'hero.sub' | translate }}</p>
 
-    <h1 class="hero-title">
-      <span class="ht-row"><span class="ht-word ht-word--a">MUHAMMAD</span></span>
-      <span class="ht-row"><span class="ht-word ht-word--b">KORDY</span></span>
-      <span class="ht-row ht-row--c"><span class="ht-word ht-word--c">MOUSTAFA</span></span>
-    </h1>
-
-    <!-- Bottom bar: role + description + CTAs -->
-    <div class="hero-bottom hero-anim delay-4">
-      <div class="hero-bottom-left">
-        <span class="hero-role-pill">
-          <span class="hrp-dot"></span>Manager · Business Intelligence
-        </span>
-        <p class="hero-desc">
-          I build intelligence systems, market studies, and executive-ready reporting that help leadership teams make faster, evidence-based commercial decisions.
-        </p>
+      <div class="hero-ctas hero-anim delay-3">
+        <button type="button" class="btn btn--solid-gold hero-cta-main" (click)="bookCall()">{{ 'hero.ctaCall' | translate }}</button>
+        <button type="button" class="btn btn--ghost-gold" (click)="scrollTo('reports')">{{ 'hero.ctaWork' | translate }}</button>
+        <a class="hero-cv" href="/assets/Muhammad_Kordy_CV.pdf" (click)="downloadCV($event)">{{ 'hero.ctaCv' | translate }}</a>
       </div>
-      <div class="hero-bottom-right">
-        <div class="hero-ctas">
-          <button class="btn btn--primary" (click)="scrollTo('work')">
-            View Selected Work <span class="arr"></span>
-          </button>
-          <button class="btn btn--ghost" (click)="scrollTo('contact')">
-            Contact Me <span class="arr"></span>
-          </button>
+      <button type="button" class="hero-check hero-anim delay-3" (click)="checkOpen.set(true)">
+        <span class="hc-dot" aria-hidden="true"></span>
+        <span>{{ lang.isArabic ? 'مش متأكد تبدأ بإيه؟' : 'Not sure where to start?' }}</span>
+        <b>{{ lang.isArabic ? 'اعرف خطوتك الأولى في 30 ثانية ←' : 'Find your first step in 30 seconds →' }}</b>
+      </button>
+
+
+    </div>
+
+    <!-- Portrait: head breaks out of a gold circle, ring of rotating text, gentle 3D tilt -->
+    <figure class="hero-orbit hero-anim delay-2" (pointermove)="tiltOrbit($event)" (pointerleave)="resetOrbit($event)">
+      <div class="ho-stage">
+        <svg class="ho-ring" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><path id="hoCirclePath" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+          <text direction="ltr"><textPath href="#hoCirclePath" startOffset="0">{{ lang.isArabic
+            ? 'دراسات الجدوى ✦ أبحاث السوق ✦ ذكاء الأعمال ✦ تحليل المنافسين ✦ دراسات الجدوى ✦ أبحاث السوق ✦ ذكاء الأعمال ✦ تحليل المنافسين ✦'
+            : 'FEASIBILITY ✦ MARKET RESEARCH ✦ BUSINESS INTELLIGENCE ✦ POWER BI ✦ COMPETITORS ✦ ' }}</textPath></text>
+        </svg>
+        <div class="ho-disc" aria-hidden="true"></div>
+        <div class="ho-pop">
+          <img src="/assets/hero-cutout.webp" width="720" height="720" fetchpriority="high" decoding="async"
+               [alt]="lang.isArabic ? 'محمد كردي، مستشار أبحاث السوق وذكاء الأعمال' : 'Muhammad Kordy, market research and business intelligence consultant'">
         </div>
-        <blockquote class="hero-quote">
-          Turning data into decisions — for institutions, brands, and growth teams.
-        </blockquote>
+        <div class="ho-chip ho-chip--a"><strong dir="ltr">347</strong><span>{{ lang.isArabic ? 'دراسة وبحث سوق' : 'studies delivered' }}</span></div>
+        <div class="ho-chip ho-chip--b"><strong dir="ltr">26.4%</strong><span>{{ lang.isArabic ? 'متوسط نمو مبيعات العملاء' : 'avg client sales growth' }}</span></div>
       </div>
-    </div>
+      <figcaption class="ho-status"><span class="hp-dot"></span>{{ lang.isArabic ? 'متاح لمشاريع جديدة' : 'Open to new projects' }}</figcaption>
+    </figure>
 
   </div>
 
-  <!-- ── Marquee ── -->
-  <div class="hero-marquee hero-anim delay-6" aria-hidden="true">
-    <div class="hero-marquee-track">
-      <span class="hm-item">Business Intelligence</span><span class="hm-dot"></span>
-      <span class="hm-item">Market Research</span><span class="hm-dot"></span>
-      <span class="hm-item">Commercial Strategy</span><span class="hm-dot"></span>
-      <span class="hm-item">Executive Reporting</span><span class="hm-dot"></span>
-      <span class="hm-item">Feasibility Studies</span><span class="hm-dot"></span>
-      <span class="hm-item">Power BI</span><span class="hm-dot"></span>
-      <span class="hm-item">Exhibition ROI</span><span class="hm-dot"></span>
-      <span class="hm-item">Consumer Insights</span><span class="hm-dot"></span>
-      <!-- duplicate for seamless loop -->
-      <span class="hm-item">Business Intelligence</span><span class="hm-dot"></span>
-      <span class="hm-item">Market Research</span><span class="hm-dot"></span>
-      <span class="hm-item">Commercial Strategy</span><span class="hm-dot"></span>
-      <span class="hm-item">Executive Reporting</span><span class="hm-dot"></span>
-      <span class="hm-item">Feasibility Studies</span><span class="hm-dot"></span>
-      <span class="hm-item">Power BI</span><span class="hm-dot"></span>
-      <span class="hm-item">Exhibition ROI</span><span class="hm-dot"></span>
-      <span class="hm-item">Consumer Insights</span><span class="hm-dot"></span>
-    </div>
-  </div>
+  <!-- HIGH-TECH DOSSIER CARD (replaced by the CV link under the hero buttons) -->
 
   <!-- ── Scroll cue ── -->
   <div class="scroll-cue hero-anim delay-7">
     <div class="scroll-line-wrap">
       <span class="scroll-line-bar"></span>
     </div>
-    <span>Scroll</span>
+    <span>{{ 'hero.scrollCue' | translate }}</span>
   </div>
 
 </section>
 
-<!-- ============= IMPACT IN NUMBERS ============= -->
-<section class="impact-band" id="impact">
+<!-- ── Marquee (Moved below fold) ── -->
+<!-- ============= TRUST WALL: organizations I have worked with ============= -->
+<section class="tw" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
   <div class="container">
-    <div class="impact-header reveal" appReveal>
-      <div class="eyebrow">Impact in Numbers</div>
-      <h2 class="impact-title">Outcomes that inform<br>strategy at every level.</h2>
-    </div>
-  </div>
-
-  <div class="impact-strip">
-    <div class="impact-cell reveal reveal--scale" appReveal
-      *ngFor="let s of displayStats(); let i = index"
-      [attr.data-delay]="(i % 6) + 1">
-      <div class="ic-idx">{{ (i + 1).toString().padStart(2, '0') }}</div>
-      <div class="ic-num">
-        <span appCountUp [target]="parseValue(s.value)" [suffix]="s.suffix || ''">0</span>
+    <div class="tw-frame">
+      <span class="tw-c tw-c--tl"></span><span class="tw-c tw-c--tr"></span><span class="tw-c tw-c--bl"></span><span class="tw-c tw-c--br"></span>
+      <div class="tw-label">
+        <b>{{ lang.isArabic ? 'جهات عملت معها' : 'Organizations I have worked with' }}</b>
+        <span>{{ lang.isArabic ? '347 دراسة · 5 أسواق' : '347 studies · 5 markets' }}</span>
       </div>
-      <div class="ic-label">{{ s.label }}</div>
+      <div class="tw-viewport">
+        <div class="tw-track">
+          <ng-container *ngFor="let round of [0, 1]">
+            <div class="tw-cell" *ngFor="let c of clientLogos" [attr.aria-hidden]="round === 1" [attr.tabindex]="round === 0 ? 0 : -1" [title]="c.name">
+              <div class="tw-logo">
+                <img *ngIf="c.src && !c.failed" [src]="c.src" [alt]="round === 0 ? c.name : ''" [style.height.px]="c.h" loading="eager" decoding="async" (error)="logoFailed(c)">
+                <span *ngIf="!c.src || c.failed" class="tw-name">{{ lang.isArabic && c.name_ar ? c.name_ar : c.name }}</span>
+              </div>
+              <span class="tw-role" *ngIf="c.roleAr">{{ lang.isArabic ? c.roleAr : c.roleEn }}</span>
+            </div>
+          </ng-container>
+        </div>
+      </div>
     </div>
-    <div class="impact-cell stat-skeleton" *ngIf="loadingStats() && displayStats().length === 0"></div>
-  </div>
-
-  <div class="container">
-    <p class="stats-disclaimer reveal" appReveal>
-      Selected figures reflect professional experience and internal reporting workstreams.
-    </p>
   </div>
 </section>
 
+<!-- ============= CHAPTER 01 · THE PROBLEM ============= -->
+<!-- ============= SAUDI MARKET FOCUS ============= -->
+<app-saudi-focus [light]="true" data-ch="1" (bookCall)="scrollTo('contact')"></app-saudi-focus>
+
+<app-next-teaser [next]="2" nextAr="الطريقة" nextEn="The method" qAr="سؤالك موجود هنا؟ إذن كيف أجيب عنه بالأرقام… وليس بالرأي؟" qEn="Found your question? Then how do I answer it with numbers, not opinions?" [light]="true" [attr.data-ch]="1"></app-next-teaser>
+
+<!-- ============= CHAPTER 02 · THE METHOD ============= -->
+<!-- ============= SERVICES (question → deliverables → sample) ============= -->
+<app-services-offer data-ch="2" (request)="requestService($event)"></app-services-offer>
+
+<!-- ============= PROCESS TIMELINE ============= -->
+<app-method data-ch="2"></app-method>
+
+<app-next-teaser [next]="3" nextAr="الدليل" nextEn="The proof" qAr="منهجية جميلة على الورق. لكن هل جرّبها أحد قبلك… وماذا حدث؟" qEn="A neat method on paper. But has anyone used it before you, and what happened?" [light]="true" [attr.data-ch]="2"></app-next-teaser>
+
+<!-- ============= CHAPTER 03 · THE PROOF ============= -->
 <!-- ============= ABOUT ============= -->
-<section class="section about-section" id="about">
-  <div class="about-deco" aria-hidden="true">ABOUT</div>
+<section class="section about-section" id="about" data-ch="3">
+  <div class="about-deco" aria-hidden="true">{{ 'about.eyebrow' | translate | uppercase }}</div>
   <span class="orb orb--cool" style="width:420px;height:420px;top:0%;right:-100px;opacity:.35" aria-hidden="true"></span>
 
   <div class="container">
 
-    <!-- Header -->
-    <div class="about-head reveal" appReveal>
-      <div class="eyebrow">About</div>
-      <h2 class="about-h2">At the intersection of intelligence,<br>strategy, and commercial clarity.</h2>
-    </div>
-
-    <!-- Manifest: data strip -->
-    <div class="about-manifest reveal" appReveal>
-      <div class="am-row"><span class="am-k">Current Role</span><span class="am-dot"></span><span class="am-v">Manager · BI &amp; Market Insights</span></div>
-      <div class="am-row"><span class="am-k">Organisation</span><span class="am-dot"></span><span class="am-v">Egyptian Cotton Hub</span></div>
-      <div class="am-row"><span class="am-k">Focus</span><span class="am-dot"></span><span class="am-v">BI · Market Research · Strategy</span></div>
-      <div class="am-row"><span class="am-k">Location</span><span class="am-dot"></span><span class="am-v">Cairo, Egypt</span></div>
-      <div class="am-row"><span class="am-k">Availability</span><span class="am-dot"></span><span class="am-v am-avail">Open to selected engagements</span></div>
-    </div>
-
-    <!-- Three pillars -->
-    <div class="about-pillars">
-      <div class="ap-card reveal" appReveal data-delay="1">
-        <div class="ap-n">01</div>
-        <div class="ap-label">Who I Am</div>
-        <p class="ap-text">Muhammad Kordy Moustafa operates at the intersection of business intelligence, market research, and commercial strategy. His work supports executive decision-making across corporate teams, portfolio brands, institutional sales, exhibitions, and growth programs.</p>
+    <div class="about-intro">
+      <div class="about-photo-wrap reveal" appReveal>
+        <app-photo-deck [photos]="deckPhotos"></app-photo-deck>
       </div>
-      <div class="ap-card reveal" appReveal data-delay="2">
-        <div class="ap-n">02</div>
-        <div class="ap-label">How I Work</div>
-        <p class="ap-text">He translates fragmented inputs — market data, performance indicators, field feedback, competitive intelligence, and financial signals — into clear narratives, dashboards, and recommendations for leadership teams.</p>
-      </div>
-      <div class="ap-card reveal" appReveal data-delay="3">
-        <div class="ap-n">03</div>
-        <div class="ap-label">What I Cover</div>
-        <p class="ap-text">His experience covers BI reporting, market and consumer insights, feasibility studies, competitive intelligence, executive reporting, and end-to-end exhibitions performance evaluation.</p>
+
+      <div class="about-text">
+        <!-- Header -->
+        <div class="about-head reveal" appReveal>
+          <div class="eyebrow">{{ lang.isArabic ? 'الفصل 03 · الدليل' : 'Chapter 03 · The proof' }}</div>
+          <h2 class="about-h2" [innerHTML]="'about.title' | translate"></h2>
+          <p class="about-lead">{{ 'about.lead' | translate }}</p>
+        </div>
+
+        <!-- Manifest: data strip -->
+        <div class="about-manifest reveal" appReveal>
+          <div class="am-row am-highlight" *ngFor="let item of lang.t('about.manifestItems')">
+            <span class="am-k">{{ item.label }}</span>
+            <span class="am-dot"></span>
+            <span class="am-v" [class.am-avail]="item.value.includes('Available') || item.value.includes('متاح')">{{ item.value }}</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Specialisms: horizontal numbered band -->
-    <div class="about-specialisms">
-      <div class="aspec reveal" appReveal data-delay="1">
-        <span class="aspec-n">01</span>
-        <span class="aspec-t">Power BI ecosystem design and monthly maintenance</span>
+    <!-- Proof in numbers (was its own section), hover a number to replay it -->
+    <div class="ab-stats">
+      <div class="ab-stat reveal" appReveal appScramble tabindex="0" *ngFor="let s of displayStats(); let i = index" [attr.data-delay]="(i % 6) + 1">
+        <span class="ab-stat-n" dir="ltr"><span appCountUp [target]="parseValue(s.value)" [suffix]="s.suffix || ''">0</span></span>
+        <span class="ab-stat-l">{{ statLabel(s) }}</span>
+        <span class="ab-stat-note" *ngIf="statNote(s)">{{ statNote(s) }}</span>
       </div>
-      <div class="aspec reveal" appReveal data-delay="2">
-        <span class="aspec-n">02</span>
-        <span class="aspec-t">Market research, consumer insights, and feasibility assessments</span>
-      </div>
-      <div class="aspec reveal" appReveal data-delay="3">
-        <span class="aspec-n">03</span>
-        <span class="aspec-t">Exhibition strategy, ROI tracking, and post-event analysis</span>
-      </div>
-      <div class="aspec reveal" appReveal data-delay="4">
-        <span class="aspec-n">04</span>
-        <span class="aspec-t">Executive reporting and board-ready intelligence briefs</span>
-      </div>
+    </div>
+
+    <!-- Career in one line (full details in the CV) -->
+    <div class="ab-career reveal" appReveal>
+      <span class="ab-career-k">{{ lang.isArabic ? 'المسار' : 'Career' }}</span>
+      <ol>
+        <li *ngFor="let entry of timeline; let i = index" [class.now]="entry.current">
+          <b>{{ shortCompany(lang.t('experience.items')[i].company) }}</b>
+          <span>{{ lang.t('experience.items')[i].role }}</span>
+        </li>
+      </ol>
+      <a class="ab-cv" href="/assets/Muhammad_Kordy_CV.pdf" (click)="downloadCV($event)">{{ lang.isArabic ? 'السيرة الذاتية كاملة' : 'Full CV' }} ↓</a>
     </div>
 
   </div>
 </section>
 
-<!-- ============= CORE CAPABILITIES (Wibify "Four Disciplines" Style) ============= -->
-<section class="section svc-section" id="services">
-  <!-- Animated green glow background -->
-  <div class="svc-bg" aria-hidden="true">
-    <div class="svc-glow"></div>
-    <div class="svc-glow svc-glow--2"></div>
-  </div>
-  <div class="svc-overlay" aria-hidden="true"></div>
 
-  <div class="container svc-inner">
-    <!-- Section header -->
-    <header class="svc-head reveal" appReveal>
-      <p class="svc-eyebrow">
-        <span class="eyebrow-bar" aria-hidden="true"></span>
-        <span class="eyebrow-tag">[03]</span>Services / What I Do
-      </p>
-      <h2 class="svc-title">Six <em>practices.</em> One professional.</h2>
-    </header>
-
-    <!-- Services grid -->
-    <div class="svc-grid">
-      <article class="svc-card reveal reveal--scale" appReveal
-        *ngFor="let svc of displayCapabilities(); let i = index"
-        [attr.data-delay]="(i % 3) + 1">
-        <span class="svc-card-accent" aria-hidden="true"></span>
-        <span class="svc-card-watermark" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
-
-        <!-- Icon -->
-        <header class="svc-card-head">
-          <div class="svc-card-icon">
-            <app-icon [name]="svc.icon || 'sparkle'" [size]="28"></app-icon>
-          </div>
-        </header>
-
-        <!-- Body -->
-        <div class="svc-card-body">
-          <h3 class="svc-card-title">{{ svc.title }}</h3>
-          <p class="svc-card-desc">{{ svc.description }}</p>
-        </div>
-
-        <!-- Tags -->
-        <div class="svc-card-tags">
-          <span class="svc-tag" *ngFor="let tag of $any(svc).tags">
-            <span class="svc-tag-dot" aria-hidden="true"></span>
-            {{ tag }}
-          </span>
-        </div>
-
-        <!-- Arrow -->
-        <button class="svc-card-arrow" (click)="scrollTo('contact')" aria-label="Request brief">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M3 13L13 3M8 3h5v5"/>
-          </svg>
-        </button>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============= SELECTED WORK (Process / How I Work Style) ============= -->
-<section class="section work-section" id="work">
-  <div class="container">
-    <div class="section-head reveal" appReveal>
-      <p class="svc-eyebrow">
-        <span class="eyebrow-bar" aria-hidden="true"></span>
-        <span class="eyebrow-tag">[04]</span>Selected Work / Process
-      </p>
-      <h2>Programs delivered at institutional scale.</h2>
-      <p class="lead">A focused selection of high-impact engagements. Detailed case material is available under NDA upon request.</p>
-    </div>
-
-    <!-- Process progress bar -->
-    <div class="process-progress reveal" appReveal aria-hidden="true">
-      <div class="process-progress-track"></div>
-      <div class="process-progress-fill"></div>
-    </div>
-
-    <div class="process-list">
-      <div class="process-item reveal"
-        [ngClass]="i % 2 === 0 ? 'reveal--flip' : 'reveal--flip-alt'"
-        appReveal
-        *ngFor="let cs of caseStudies; let i = index; let last = last"
-        [attr.data-delay]="(i % 4) + 1"
-        [class.process-item--alt]="i % 2 !== 0"
-        [class.process-past]="isWorkPast(i)">
-
-        <!-- Image side -->
-        <div class="process-img-wrap">
-          <div class="process-img-inner">
-            <div class="process-img-placeholder" [attr.data-visual]="cs.visual">
-              <div class="process-img-grid" aria-hidden="true"></div>
-              <div class="process-img-icon">
-                <app-icon [name]="(displayCapabilities()[i]?.icon) || 'sparkle'" [size]="48"></app-icon>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Content side -->
-        <div class="process-content">
-          <span class="process-step-num">{{ stepFraction(i, caseStudies.length) }}</span>
-          <h3 class="process-title">{{ cs.title }}</h3>
-          <p class="process-desc">{{ cs.context }}</p>
-          <div class="process-tags">
-            <span class="process-tag" *ngFor="let m of cs.methods.split(' · ')">
-              <span class="process-tag-dot" aria-hidden="true"></span>
-              {{ m }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============= DASHBOARD & REPORT GALLERY ("What I've Built" List Style) ============= -->
-<section class="section gallery-section" id="gallery">
+<section class="section gallery-section" id="reports" data-ch="3">
   <div class="container">
-    <header class="gallery-head reveal" appReveal>
-      <p class="svc-eyebrow">
-        <span class="eyebrow-bar" aria-hidden="true"></span>
-        <span class="eyebrow-tag">[05]</span>Gallery / Intelligence Artifacts
-      </p>
-      <h2 class="gallery-h2">What I've <em>built.</em></h2>
+    <header class="gallery-head premium-gallery-head reveal" appReveal>
+      <p class="premium-eyebrow">{{ 'gallery.eyebrow' | translate }}</p>
+      <h2 class="premium-h2">{{ 'gallery.title' | translate }}</h2>
+      <p class="premium-lead">{{ 'gallery.subtitle' | translate }}</p>
     </header>
 
-    <!-- Filters -->
-    <div class="gallery-filters reveal" appReveal>
-      <button class="filter-btn"
-        *ngFor="let f of galleryFilters"
-        [class.active]="activeFilter() === f.key"
-        (click)="setFilter(f.key)">
-        {{ f.label }}
+    <!-- Showroom: 3D cover-flow of every sample, with the details of the one in front -->
+    <div class="cf-filters" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+      <button class="cf-filter" *ngFor="let f of galleryFilters" [class.active]="activeFilter() === f.key" (click)="setFilter(f.key)">
+        {{ lang.t('gallery.filters.' + f.key) }}
       </button>
     </div>
 
-    <!-- List -->
-    <ul class="gallery-list">
-      <li class="gallery-row reveal" appReveal
-        *ngFor="let item of filteredGalleryItems(); let i = index"
-        [attr.data-delay]="(i % 5) + 1"
-        (mouseenter)="onGalleryMouseEnter(item)"
-        (mouseleave)="onGalleryMouseLeave()"
-        (mousemove)="onGalleryMouseMove($event)"
-        (click)="openGalleryItem(item)"
-        role="button"
-        [attr.aria-label]="'View ' + item.title">
-        <span class="gr-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
-        <h3 class="gr-name">{{ item.title }}</h3>
-        <span class="gr-tag">{{ item.type }}</span>
-        <span class="gr-year">{{ item.year }}</span>
-        <span class="gr-arrow" aria-hidden="true">↗</span>
-      </li>
-    </ul>
-
-    <!-- Cursor-following preview -->
-    <div class="cursor-preview"
-      [class.cursor-preview--visible]="hoveredGalleryItem()"
-      [style.left.px]="galleryPreviewX()"
-      [style.top.px]="galleryPreviewY()"
-      aria-hidden="true">
-      <app-gallery-placeholder [type]="hoveredGalleryItem()?.type || 'dashboard'"></app-gallery-placeholder>
-    </div>
-  </div>
-
-  <!-- Gallery Lightbox Modal -->
-  <div class="lightbox-overlay" *ngIf="selectedGalleryItem()" (click)="closeGalleryItem()" role="dialog" aria-modal="true" [attr.aria-label]="selectedGalleryItem()?.title">
-    <div class="lightbox" (click)="$event.stopPropagation()">
-      <button class="lightbox-close" (click)="closeGalleryItem()" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <line x1="2" y1="2" x2="16" y2="16"/><line x1="16" y1="2" x2="2" y2="16"/>
-        </svg>
-      </button>
-      <div class="lightbox-preview" [attr.data-type]="selectedGalleryItem()?.type">
-        <app-gallery-placeholder [type]="selectedGalleryItem()?.type || 'dashboard'"></app-gallery-placeholder>
+    <div class="cf" *ngIf="featuredGalleryItem() as f" [dir]="lang.isArabic ? 'rtl' : 'ltr'"
+         tabindex="0" (keydown.arrowright)="cfStep(lang.isArabic ? -1 : 1)" (keydown.arrowleft)="cfStep(lang.isArabic ? 1 : -1)"
+         (pointerdown)="cfDown($event)" (pointerup)="cfUp($event)" (pointercancel)="cfDragX = null">
+      <div class="cf-ambient" aria-hidden="true"><img [src]="workThumb(f)" alt=""></div>
+      <div class="cf-stage" dir="ltr">
+        <button type="button" class="cf-card" *ngFor="let item of filteredGalleryItems(); let i = index"
+                [class.is-front]="cfOffset(i) === 0" [attr.data-off]="cfOffset(i)"
+                [style.transform]="cfTransform(i)" [style.z-index]="100 - cfAbs(i)" [style.opacity]="cfAbs(i) > 3 ? 0 : 1"
+                [attr.aria-label]="item.title" [attr.tabindex]="cfOffset(i) === 0 ? 0 : -1"
+                (click)="cfOffset(i) === 0 ? openGalleryItem(item) : featuredGalleryItem.set(item)">
+          <span class="cf-chrome" aria-hidden="true"><i></i><i></i><i></i><em>{{ lang.t('gallery.filters.' + item.type) }}</em></span>
+          <img [src]="workThumb(item)" width="800" height="480" [alt]="item.title" loading="lazy" decoding="async" draggable="false">
+          <span class="cf-shine" aria-hidden="true"></span>
+          <span class="cf-open" *ngIf="cfOffset(i) === 0">{{ lang.isArabic ? 'اضغط لفتح النموذج كاملًا' : 'Click to open the full sample' }}</span>
+        </button>
       </div>
-      <div class="lightbox-body">
-        <div class="lightbox-type-chip">{{ selectedGalleryItem()?.type }}</div>
-        <h3 class="lightbox-title">{{ selectedGalleryItem()?.title }}</h3>
-        <p class="lightbox-desc">{{ selectedGalleryItem()?.description }}</p>
-        <div class="lightbox-tags">
-          <span class="gtag" *ngFor="let tag of selectedGalleryItem()?.tags">{{ tag }}</span>
+
+      <div class="cf-nav">
+        <button type="button" class="cf-arrow" (click)="cfStep(-1)" [attr.aria-label]="lang.isArabic ? 'السابق' : 'Previous'">‹</button>
+        <span class="cf-count" dir="ltr"><b>{{ (cfIndex() + 1).toString().padStart(2, '0') }}</b> / {{ filteredGalleryItems().length.toString().padStart(2, '0') }}</span>
+        <span class="cf-progress"><i [style.width.%]="(cfIndex() + 1) / filteredGalleryItems().length * 100"></i></span>
+        <button type="button" class="cf-arrow" (click)="cfStep(1)" [attr.aria-label]="lang.isArabic ? 'التالي' : 'Next'">›</button>
+      </div>
+
+      <div class="cf-info">
+        <div class="cf-text">
+          <span class="cf-type">{{ lang.t('gallery.filters.' + f.type) }}<ng-container *ngIf="f.year"> · {{ f.year }}</ng-container></span>
+          <p class="cf-q">«{{ workQuestion(f) }}»</p>
+          <h3 class="cf-title">{{ f.title }}</h3>
+          <p class="cf-desc">{{ f.description }}</p>
         </div>
-        <div class="lightbox-meta">
-          <div class="lightbox-meta-row">
-            <span class="lmk">Year</span>
-            <span class="lmv">{{ selectedGalleryItem()?.year }}</span>
+        <div class="cf-side">
+          <div class="cf-kpis" *ngIf="f.coverKpi1 || f.coverKpi2">
+            <div class="cf-kpi" *ngIf="f.coverKpi1"><strong dir="ltr">{{ f.coverKpi1.value }}</strong><span>{{ f.coverKpi1.label }}</span></div>
+            <div class="cf-kpi" *ngIf="f.coverKpi2"><strong dir="ltr">{{ f.coverKpi2.value }}</strong><span>{{ f.coverKpi2.label }}</span></div>
           </div>
-          <div class="lightbox-meta-row">
-            <span class="lmk">Confidentiality</span>
-            <span class="lmv conf-note">{{ selectedGalleryItem()?.confidentiality }}</span>
+          <div class="cf-actions">
+            <button type="button" class="btn btn--solid-gold" (click)="openGalleryItem(f)">{{ lang.isArabic ? 'افتح النموذج' : 'Open the sample' }}</button>
+            <button type="button" class="btn btn--ghost-gold cf-peek" (click)="openQuick(f)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              {{ lang.isArabic ? 'نظرة سريعة' : 'Quick look' }}
+            </button>
+            <button type="button" class="btn btn--ghost-gold" (click)="requestLike(f)">{{ lang.isArabic ? 'أريد عملًا مثله' : 'I want one like this' }}</button>
           </div>
+          <p class="cf-note">{{ lang.isArabic ? 'الأسماء والأرقام مُعدّلة لحماية بيانات العملاء.' : 'Names and figures are altered to protect client data.' }}</p>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- ============= INDUSTRIES & BUSINESS DOMAINS ============= -->
-<section class="section industries-section" id="industries">
+
+<!-- ============= CLIENT VOICES (real testimonials from the admin panel) ============= -->
+<app-client-voices class="cv-joined" data-ch="3" (reference)="askReference()"></app-client-voices>
+
+<!-- ============= FREE GUIDE: the real pages, on paper ============= -->
+<section class="section gd" data-ch="3" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
   <div class="container">
-    <div class="section-head reveal" appReveal>
-      <div class="eyebrow">Industries & Business Domains</div>
-      <h2>Sectors and disciplines where intelligence work has been applied.</h2>
-    </div>
-    <div class="industries-grid reveal" appReveal data-delay="1">
-      <span class="industry-pill" *ngFor="let ind of industries">{{ ind }}</span>
-    </div>
-  </div>
-</section>
+    <div class="gd-paper reveal" appReveal>
 
-<!-- ============= TOOLS & METHODS ============= -->
-<section class="section tools-section" id="tools">
-  <div class="container tools-layout">
-    <div class="tools-col reveal reveal--left" appReveal>
-      <div class="eyebrow">Tools</div>
-      <ul class="tools-list">
-        <li class="tool-item" *ngFor="let t of tools">
-          <span class="tool-mark"></span>
-          <span>{{ t }}</span>
-        </li>
-      </ul>
-    </div>
-    <div class="tools-divider"></div>
-    <div class="tools-col reveal reveal--right" appReveal data-delay="1">
-      <div class="eyebrow">Methods & Approaches</div>
-      <div class="methods-grid">
-        <span class="method-pill" *ngFor="let m of methods">{{ m }}</span>
+      <!-- The three real pages of the guide, fanned out; hover spreads them -->
+      <div class="gd-pages" aria-hidden="true">
+        <img class="gd-pg gd-pg--3" src="/assets/guide-p3.webp" alt="" loading="lazy" width="720" height="1018">
+        <img class="gd-pg gd-pg--2" src="/assets/guide-p2.webp" alt="" loading="lazy" width="720" height="1018">
+        <img class="gd-pg gd-pg--1" src="/assets/guide-p1.webp" alt="" loading="lazy" width="720" height="1018">
+        <span class="gd-clip"></span>
+        <span class="gd-stamp">{{ lang.isArabic ? 'مجاني' : 'Free' }}</span>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============= EXPERIENCE TIMELINE ============= -->
-<section class="section experience-section" id="experience">
-  <div class="container">
-    <div class="section-head reveal" appReveal>
-      <div class="eyebrow">Experience</div>
-      <h2>A focused career building intelligence capabilities.</h2>
-    </div>
-    <div class="exp-list">
-      <div class="exp-item reveal reveal--left" appReveal
-        *ngFor="let entry of timeline; let i = index"
-        [attr.data-delay]="i + 1"
-        [class.exp-current]="entry.current">
-        <div class="exp-index">{{ (i + 1).toString().padStart(2, '0') }}</div>
-        <div class="exp-body">
-          <div class="exp-row-top">
-            <span class="exp-company">{{ entry.company }}</span>
-            <span class="exp-badge" *ngIf="entry.current">NOW</span>
-            <span class="exp-period" *ngIf="!entry.current">{{ entry.period }}</span>
+      <div class="gd-copy">
+        <span class="gd-kicker">{{ lang.isArabic ? 'دليل مجاني · 3 صفحات · بالعربية' : 'Free guide · 3 pages · in Arabic' }}</span>
+        <h2 class="gd-title">{{ lang.isArabic ? 'قبل أن تطلب دراسة، اعرف ماذا ستستلم بالضبط.' : 'Before you order a study, see exactly what you will receive.' }}</h2>
+        <p class="gd-sub">{{ lang.isArabic
+          ? 'الصفحات التي تراها هنا هي الدليل نفسه: ستة أجزاء في كل تقرير، وما الذي يضيفه كل جزء إلى قرارك.'
+          : 'The pages you see here are the guide itself: the six parts of every report, and what each one adds to your decision.' }}</p>
+
+        <ol class="gd-toc">
+          <li *ngFor="let it of lang.t('leadMagnet.items'); let i = index">
+            <span class="gd-toc-t">{{ it }}</span><span class="gd-dots"></span><span class="gd-toc-p" dir="ltr">{{ lang.isArabic ? 'ص' : 'p.' }} {{ i < 3 ? 2 : 3 }}</span>
+          </li>
+        </ol>
+
+        <form class="gd-form" (submit)="downloadLeadMagnet($event, emailInput, honeypotInput)">
+          <label class="sr-only" for="gd-email">{{ 'leadMagnet.placeholder' | translate }}</label>
+          <div class="gd-field">
+            <input id="gd-email" #emailInput type="email" dir="ltr" [placeholder]="lang.isArabic ? 'name@company.com' : 'name@company.com'" required [disabled]="isSubmittingLead" autocomplete="email">
+            <button type="submit" [disabled]="isSubmittingLead">
+              {{ isSubmittingLead ? (lang.isArabic ? 'جارٍ الإرسال…' : 'Sending…') : (lang.isArabic ? 'أرسل لي الدليل' : 'Send me the guide') }}
+              <span aria-hidden="true">{{ lang.isArabic ? '←' : '→' }}</span>
+            </button>
           </div>
-          <div class="exp-role">{{ entry.role }}</div>
-          <p class="exp-desc">{{ entry.description }}</p>
-        </div>
+          <input #honeypotInput type="text" name="website_url" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;height:0;width:0;pointer-events:none;" autocomplete="off">
+          <label class="gd-consent">
+            <input type="checkbox" name="lead_consent" required>
+            <span>
+              {{ lang.isArabic ? 'أوافق على استخدام بريدي لإرسال الدليل وفق' : 'I agree to my email being used to send the guide, as described in the' }}
+              <a routerLink="/privacy" target="_blank">{{ lang.isArabic ? 'سياسة الخصوصية' : 'privacy policy' }}</a>.
+              {{ lang.isArabic ? 'بلا رسائل دعائية.' : 'No marketing emails.' }}
+            </span>
+          </label>
+        </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============= CERTIFICATIONS ============= -->
-<section class="section certs-section" id="certifications">
+<app-next-teaser [next]="4" nextAr="السعر" nextEn="The price" qAr="والآن السؤال الذي تفكر فيه منذ البداية: كم يكلّف هذا؟" qEn="And now the question you have had since the start: what does it cost?" [attr.data-ch]="3"></app-next-teaser>
+
+<!-- ============= CHAPTER 04 · THE PRICE ============= -->
+<!-- ============= PRICING (equation + request builder) ============= -->
+<app-pricing-builder data-ch="4" (quote)="onQuote($event)"></app-pricing-builder>
+
+<!-- ============= FAQ SECTION ============= -->
+<section class="section faq-section cyber-section faq--joined" id="faq" data-ch="4" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
   <div class="container">
-    <div class="section-head reveal" appReveal>
-      <div class="eyebrow">Certifications & Training</div>
-      <h2>Formal recognition across intelligence and strategy disciplines.</h2>
-    </div>
-    <div class="certs-list">
-      <div class="cert-step glass reveal step-reveal" appReveal
-        *ngFor="let cert of certifications; let i = index"
-        [attr.data-delay]="(i % 6) + 1">
-        <div class="cs-num">{{ (i + 1).toString().padStart(2, '0') }}</div>
-        <div class="cs-body">
-          <div class="cs-title">{{ cert.title }}</div>
-          <div class="cs-issuer" *ngIf="cert.issuer">
-            <span class="cs-issuer-tag">{{ cert.issuer }}</span>
-          </div>
-        </div>
-        <div class="cs-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </div>
+
+    <div class="cyber-head reveal" appReveal>
+      <div class="cyber-eyebrow" style="font-family: var(--font-head); font-size: 0.9rem; letter-spacing: 0.2em; font-weight: 600; color: var(--gold); text-transform: uppercase;">
+        {{ 'faq.eyebrow' | translate }}
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============= CONTACT ============= -->
-<section class="section contact-section" id="contact">
-  <span class="orb orb--cool" style="width:480px;height:480px;top:-100px;right:-160px;opacity:.4" aria-hidden="true"></span>
-  <div class="container contact-grid">
-
-    <div class="contact-left reveal reveal--left" appReveal>
-      <div class="eyebrow">Contact</div>
-      <h2 class="contact-title">
-        Engage with a partner who treats <em class="serif">your data</em> as institutional capital.
+      <h2 class="cyber-title" style="font-family: var(--font-head); font-weight: 400; color: #FFF; font-size: 2.4rem;">
+        {{ 'faq.title' | translate }}
       </h2>
-      <p class="contact-lead">
-        For institutions, brands, consulting teams, and growth leaders. Available for selected research, intelligence, reporting, and strategy engagements.
-      </p>
-      <div class="contact-channels">
-        <a href="mailto:muhammadkordy98&#64;gmail.com" class="channel">
-          <span class="channel-k">Email</span>
-          <span class="channel-v">muhammadkordy98&#64;gmail.com</span>
-        </a>
-        <a href="tel:+201000969003" class="channel">
-          <span class="channel-k">Phone</span>
-          <span class="channel-v">+20 100 096 9003</span>
-        </a>
-        <a href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener" class="channel">
-          <span class="channel-k">LinkedIn</span>
-          <span class="channel-v">/in/mohammed-kordy-</span>
-        </a>
-        <a href="https://github.com/muhammadkordy" target="_blank" rel="noopener" class="channel">
-          <span class="channel-k">GitHub</span>
-          <span class="channel-v">github.com/muhammadkordy</span>
-        </a>
+    </div>
+
+    <div class="faq-list reveal" appReveal data-delay="1" itemscope itemtype="https://schema.org/FAQPage">
+      <div class="faq-item" *ngFor="let item of lang.t('faq.items'); let i = index"
+           [class.open]="activeFaqIndex === i"
+           (click)="toggleFaq(i)"
+           itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+
+        <div class="faq-question">
+          <h3 class="fq-text" itemprop="name">{{ item.q }}</h3>
+          <div class="faq-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">{{ item.a }}</p>
+        </div>
+
       </div>
     </div>
 
-    <div class="contact-right glass reveal reveal--right" appReveal data-delay="1">
-      <form #f="ngForm" (ngSubmit)="submit(f)" class="contact-form" *ngIf="!submitted(); else thanks" novalidate>
-        <div class="field">
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" [(ngModel)]="form.name" required maxlength="150" autocomplete="name" />
-          <div class="err" *ngIf="fieldErr('name')">{{ fieldErr('name') }}</div>
-        </div>
-        <div class="field">
-          <label for="cf-org">Organization</label>
-          <input id="cf-org" name="organization" [(ngModel)]="form.organization" maxlength="200" autocomplete="organization" />
-          <div class="err" *ngIf="fieldErr('organization')">{{ fieldErr('organization') }}</div>
-        </div>
-        <div class="field">
-          <label for="cf-email">Email</label>
-          <input id="cf-email" type="email" name="email" [(ngModel)]="form.email" maxlength="200" autocomplete="email" />
-          <div class="err" *ngIf="fieldErr('email')">{{ fieldErr('email') }}</div>
-        </div>
-        <div class="field">
-          <label for="cf-service">Service of Interest</label>
-          <select id="cf-service" name="service" [(ngModel)]="form.service">
-            <option value="" disabled selected>Select an engagement type</option>
-            <option *ngFor="let s of serviceOptions" [value]="s">{{ s }}</option>
-          </select>
-          <div class="err" *ngIf="fieldErr('service')">{{ fieldErr('service') }}</div>
-        </div>
-        <div class="field field-wide">
-          <label for="cf-msg">Message</label>
-          <textarea id="cf-msg" name="message" [(ngModel)]="form.message" required minlength="10" maxlength="5000" rows="4"></textarea>
-          <div class="err" *ngIf="fieldErr('message')">{{ fieldErr('message') }}</div>
-        </div>
-        <div class="form-foot field-wide">
-          <button type="submit" class="btn btn--primary" [disabled]="submitting()">
-            <span>{{ submitting() ? 'Submitting…' : 'Send Enquiry' }}</span>
-            <span class="arr"></span>
-          </button>
-          <span class="form-note">Submissions are confidential and reviewed personally.</span>
-        </div>
-        <div class="server-err field-wide" *ngIf="serverError()">{{ serverError() }}</div>
-      </form>
-      <ng-template #thanks>
-        <div class="thanks">
-          <div class="thanks-mark">✓</div>
-          <h3>Enquiry received.</h3>
-          <p>Thank you. Your message has been delivered. Expect a personal response within one business day.</p>
-        </div>
-      </ng-template>
+    <!-- FAQ CTA -->
+    <div class="faq-cta reveal" appReveal data-delay="2">
+      <p class="faq-cta-text">{{ lang.isArabic ? 'سؤال آخر في ذهنك؟ تواصل مباشرة.' : 'Another question in mind? Reach out directly.' }}</p>
+      <button class="btn btn--outline-gold" (click)="scrollTo('contact')">
+        {{ lang.isArabic ? 'اسألني الآن' : 'Ask Me Now' }} <span class="arr"></span>
+      </button>
     </div>
 
   </div>
 </section>
+
+<app-next-teaser [next]="5" nextAr="ابدأ" nextEn="Start" qAr="بقيت خطوة واحدة بينك وبين الإجابة." qEn="One step left between you and the answer." [attr.data-ch]="4"></app-next-teaser>
+
+<!-- ============= CHAPTER 05 · START ============= -->
+<!-- ============= CONTACT (PREMIUM INQUIRY) ============= -->
+<app-contact data-ch="5" (contactSuccess)="showToast($event, 'success')" (contactError)="showToast($event, 'error')"></app-contact>
+
+
+<app-chapter-rail></app-chapter-rail>
+
+<!-- ============= QUICK LOOK: a sample in a window over the page ============= -->
+<div class="ql" *ngIf="quickLook() as q" (click)="closeQuick()" (keydown.escape)="closeQuick()" [dir]="lang.isArabic ? 'rtl' : 'ltr'" role="dialog" aria-modal="true" [attr.aria-label]="q.title">
+  <div class="ql-win" (click)="$event.stopPropagation()">
+    <div class="ql-bar">
+      <span class="ql-dots"><i></i><i></i><i></i></span>
+      <b>{{ q.title }}</b>
+      <button type="button" class="ql-open" (click)="closeQuick(); openGalleryItem(q)">{{ lang.isArabic ? 'افتح كاملًا' : 'Open full page' }}</button>
+      <button type="button" class="ql-x" (click)="closeQuick()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">✕</button>
+    </div>
+    <div class="ql-body">
+      <div class="ql-loading" *ngIf="!quickLoaded()"><span></span>{{ lang.isArabic ? 'جارٍ فتح النموذج…' : 'Opening the sample…' }}</div>
+      <iframe *ngIf="quickUrl() as u" [src]="u" (load)="quickLoaded.set(true)" title="preview" loading="eager"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ============= TOAST NOTIFICATION ============= -->
+<div class="toast-container" [class.toast-visible]="toast()?.visible" [class.toast-error]="toast()?.type === 'error'" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <div class="toast-content" *ngIf="toast()">
+    <app-icon [name]="toast()?.type === 'success' ? 'check-circle' : 'alert-circle'" class="toast-icon"></app-icon>
+    <span class="toast-message">{{ toast()?.message }}</span>
+  </div>
+</div>
+
+@if (checkOpen()) {
+  <app-quick-check (closed)="checkOpen.set(false)"></app-quick-check>
+}

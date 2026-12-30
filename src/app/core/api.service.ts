@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import { Observable, of } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   Client,
@@ -8,18 +9,22 @@ import {
   Project,
   Service,
   Stat,
-} from './models';
+  MarketPulse, Testimonial } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private http = inject(HttpClient);
   private base = environment.apiUrl;
+  /** A relative base (local dev through the proxy) cannot be reached while rendering on the server. */
+  private skipOnServer = isPlatformServer(inject(PLATFORM_ID)) && this.base.startsWith('/');
 
   /* ---------- Public ---------- */
-  getStats():    Observable<Stat[]>    { return this.http.get<Stat[]>(`${this.base}/stats`); }
-  getServices(): Observable<Service[]> { return this.http.get<Service[]>(`${this.base}/services`); }
-  getProjects(): Observable<Project[]> { return this.http.get<Project[]>(`${this.base}/projects`); }
-  getClients():  Observable<Client[]>  { return this.http.get<Client[]>(`${this.base}/clients`); }
+  getStats():    Observable<Stat[]>    { return this.skipOnServer ? of([]) : this.http.get<Stat[]>(`${this.base}/stats`); }
+  getServices(): Observable<Service[]> { return this.skipOnServer ? of([]) : this.http.get<Service[]>(`${this.base}/services`); }
+  getProjects(): Observable<Project[]> { return this.skipOnServer ? of([]) : this.http.get<Project[]>(`${this.base}/projects`); }
+  getMarketPulse(): Observable<MarketPulse | null> { return this.skipOnServer ? of(null) : this.http.get<MarketPulse | null>(`${this.base}/market-pulse`); }
+  getTestimonials(): Observable<Testimonial[]> { return this.skipOnServer ? of([]) : this.http.get<Testimonial[]>(`${this.base}/testimonials`); }
+  getClients():  Observable<Client[]>  { return this.skipOnServer ? of([]) : this.http.get<Client[]>(`${this.base}/clients`); }
 
   submitContact(payload: {
     name: string;
@@ -35,6 +40,13 @@ export class ApiService {
   }
 
   /* ---------- Admin: Stats ---------- */
+  adminListPulses(): Observable<MarketPulse[]> { return this.http.get<MarketPulse[]>(`${this.base}/admin/market-pulses`); }
+  adminCreatePulse(b: Partial<MarketPulse>): Observable<MarketPulse> { return this.http.post<MarketPulse>(`${this.base}/admin/market-pulses`, b); }
+  adminUpdatePulse(id: number, b: Partial<MarketPulse>): Observable<MarketPulse> { return this.http.put<MarketPulse>(`${this.base}/admin/market-pulses/${id}`, b); }
+  adminDeletePulse(id: number): Observable<unknown> { return this.http.delete(`${this.base}/admin/market-pulses/${id}`); }
+  adminPulseScript(id: number): Observable<MarketPulse> { return this.http.post<MarketPulse>(`${this.base}/admin/market-pulses/${id}/script`, {}); }
+  adminPulseAudio(id: number): Observable<MarketPulse> { return this.http.post<MarketPulse>(`${this.base}/admin/market-pulses/${id}/audio`, {}); }
+  adminPulseRemoveAudio(id: number): Observable<MarketPulse> { return this.http.delete<MarketPulse>(`${this.base}/admin/market-pulses/${id}/audio`); }
   adminListStats():  Observable<Stat[]>  { return this.http.get<Stat[]>(`${this.base}/admin/stats`); }
   adminCreateStat(b: Partial<Stat>):  Observable<Stat> { return this.http.post<Stat>(`${this.base}/admin/stats`, b); }
   adminUpdateStat(id: number, b: Partial<Stat>):  Observable<Stat> { return this.http.put<Stat>(`${this.base}/admin/stats/${id}`, b); }
@@ -61,6 +73,15 @@ export class ApiService {
     return this.http.post<Client>(`${this.base}/admin/clients/${id}`, form);
   }
   adminDeleteClient(id: number): Observable<unknown> { return this.http.delete(`${this.base}/admin/clients/${id}`); }
+
+  /* ---------- Admin: Testimonials ---------- */
+  adminListTestimonials(): Observable<Testimonial[]> { return this.http.get<Testimonial[]>(`${this.base}/admin/testimonials`); }
+  adminCreateTestimonial(form: FormData): Observable<Testimonial> { return this.http.post<Testimonial>(`${this.base}/admin/testimonials`, form); }
+  adminUpdateTestimonial(id: number, form: FormData): Observable<Testimonial> {
+    form.append('_method', 'PUT');
+    return this.http.post<Testimonial>(`${this.base}/admin/testimonials/${id}`, form);
+  }
+  adminDeleteTestimonial(id: number): Observable<unknown> { return this.http.delete(`${this.base}/admin/testimonials/${id}`); }
 
   /* ---------- Admin: Messages ---------- */
   adminListMessages():    Observable<ContactMessage[]> { return this.http.get<ContactMessage[]>(`${this.base}/admin/messages`); }

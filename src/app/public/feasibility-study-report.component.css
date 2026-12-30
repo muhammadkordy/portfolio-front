@@ -1,0 +1,35 @@
+/* =========================================================
+   دراسة الجدوى، CSS يرث من النظام المشترك
+   ========================================================= */
+@import url('./market-research-report.component.css');
+
+/* Project Card */
+.project-card { padding: 0; border-radius: 16px; overflow: hidden; }
+.pc-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.pc-row:last-child { border-bottom: none; }
+.pc-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.pc-value { font-size: 0.95rem; color: #F8FAFC; font-weight: 600; }
+
+/* Scenarios compare */
+.scenarios-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.sc-card { padding: 1.5rem; border-radius: 14px; text-align: center; }
+.sc-label { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.sc-irr { font-size: 1.1rem; color: #F8FAFC; margin-bottom: 0.35rem; }
+.sc-npv, .sc-pb { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+/* SWOT Grid */
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.swot-card { padding: 1.5rem; border-radius: 16px; }
+.swot-header { font-size: 1rem; font-weight: 700; color: #F8FAFC; margin-bottom: 1rem; }
+.swot-card ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.swot-card li { font-size: 0.88rem; color: var(--muted); padding-right: 1rem; position: relative; line-height: 1.5; }
+.swot-card li::before { content: '◆'; position: absolute; right: 0; font-size: 0.5rem; top: 5px; }
+.swot-s { border-right: 3px solid #10B981; } .swot-s li::before { color: #10B981; }
+.swot-w { border-right: 3px solid #EF4444; } .swot-w li::before { color: #EF4444; }
+.swot-o { border-right: 3px solid #D8B978; } .swot-o li::before { color: #D8B978; }
+.swot-t { border-right: 3px solid #8B5CF6; } .swot-t li::before { color: #8B5CF6; }
+
+@media (max-width: 640px) {
+  .scenarios-compare { grid-template-columns: 1fr; }
+  .swot-grid { grid-template-columns: 1fr; }
+}

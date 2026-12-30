@@ -1,0 +1,248 @@
+<!-- ============= CONTACT (PREMIUM INQUIRY) ============= -->
+<section class="section contact-section cyber-section" id="contact">
+  
+  <!-- Premium Connection Background Pattern -->
+  <div class="contact-bg-pattern" aria-hidden="true">
+    <svg class="contact-bg-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="contact-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+          <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(216, 185, 120, 0.05)" stroke-width="1"/>
+          <circle cx="50" cy="0" r="1.5" fill="rgba(216, 185, 120, 0.2)"/>
+        </pattern>
+        <radialGradient id="contact-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(216, 185, 120, 0.08)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#contact-grid)" />
+      
+      <!-- Glowing focal points -->
+      <circle cx="750" cy="300" r="300" fill="url(#contact-glow)" />
+      <circle cx="250" cy="300" r="250" fill="url(#contact-glow)" />
+
+      <!-- Network connecting nodes representing business consulting -->
+      <g stroke="rgba(216, 185, 120, 0.12)" stroke-width="1">
+        <line x1="100" y1="100" x2="250" y2="200" />
+        <line x1="250" y1="200" x2="200" y2="400" />
+        <line x1="200" y1="400" x2="400" y2="450" />
+        <line x1="400" y1="450" x2="550" y2="300" />
+        <line x1="550" y1="300" x2="700" y2="350" />
+        
+        <!-- Target connection pathways to invite user to consult -->
+        <line x1="550" y1="300" x2="750" y2="150" stroke="rgba(216, 185, 120, 0.25)" stroke-dasharray="6,4" />
+        <line x1="400" y1="450" x2="750" y2="450" stroke="rgba(216, 185, 120, 0.25)" stroke-dasharray="6,4" />
+      </g>
+
+      <circle cx="100" cy="100" r="4" fill="rgba(216, 185, 120, 0.4)" />
+      <circle cx="250" cy="200" r="6" fill="var(--gold)" />
+      <circle cx="200" cy="400" r="4" fill="rgba(216, 185, 120, 0.4)" />
+      <circle cx="400" cy="450" r="7" fill="var(--gold)" />
+      <circle cx="550" cy="300" r="5" fill="rgba(216, 185, 120, 0.6)" />
+      <circle cx="700" cy="350" r="4" fill="rgba(216, 185, 120, 0.4)" />
+    </svg>
+  </div>
+
+  <div class="container contact-grid">
+    <div class="contact-left">
+      <div class="cyber-eyebrow" style="font-family: var(--font-head); font-size: 0.9rem; letter-spacing: 0.2em; font-weight: 600; color: var(--gold); text-transform: uppercase;">{{ 'contact.eyebrow' | translate | uppercase }}</div>
+      <h2 class="contact-title" style="font-family: var(--font-head); font-weight: 400; color: #FFF; font-size: 2.5rem; line-height: 1.2; margin-bottom: 14px;">
+        {{ 'contact.title' | translate }}
+      </h2>
+      <p style="color: rgba(214,226,240,.72); line-height: 1.85; font-size: 1.05rem; margin: 0 0 36px; max-width: 46ch;">{{ 'contact.subtitle' | translate }}</p>
+      <div class="premium-channels">
+        <a href="mailto:muhammadkordy98@gmail.com" class="p-channel">
+          <div class="pc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <div class="pc-content">
+            <span class="pc-key">{{ lang.isArabic ? 'البريد الإلكتروني' : 'EMAIL' }}</span>
+            <span class="pc-val" dir="ltr">muhammadkordy98@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+201000969003" class="p-channel">
+          <div class="pc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div class="pc-content">
+            <span class="pc-key">{{ lang.isArabic ? 'الهاتف' : 'PHONE' }}</span>
+            <span class="pc-val" dir="ltr">+20 100 096 9003</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener" class="p-channel">
+          <div class="pc-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </div>
+          <div class="pc-content">
+            <span class="pc-key">{{ lang.isArabic ? 'لينكدإن' : 'LINKEDIN' }}</span>
+            <span class="pc-val" dir="ltr">linkedin.com/in/mohammed-kordy-</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="premium-form-wrapper">
+        <!-- HUD Corners -->
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+
+        <div class="pf-header">
+          <span>{{ lang.isArabic ? 'جلسة تشخيصية استشارية' : 'CONSULTATIVE DIAGNOSTICS' }}</span>
+          <div class="step-badge-wrap" *ngIf="!submitted()">
+            <span class="sb-lbl">{{ lang.isArabic ? 'الخطوة' : 'STEP' }}</span>
+            <span class="sb-curr">0{{ currentStep() }}</span>
+            <span class="sb-div">{{ lang.isArabic ? 'من' : 'of' }}</span>
+            <span class="sb-tot">03</span>
+          </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="diagnostic-progress" *ngIf="!submitted()">
+          <div class="progress-bar-fill" [style.width.%]="(currentStep() - 1) * 50"></div>
+        </div>
+
+        <form #f="ngForm" (ngSubmit)="submit(f)" class="premium-form" *ngIf="!submitted(); else thanks" novalidate>
+          <!-- Honeypot: bots fill this, humans don't -->
+          <input type="text" name="website_url" [(ngModel)]="honeypot" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;height:0;width:0;pointer-events:none;" autocomplete="off">
+          
+          <!-- STEP 1: CHOOSE BOTTLENECK/CHALLENGE -->
+          <div class="diagnostic-step-panel" *ngIf="currentStep() === 1">
+            <h3 class="step-question">
+              {{ lang.isArabic ? 'ما هو التحدي الأكبر الذي تواجهه شركتك حالياً؟' : 'What is your company\'s biggest bottleneck currently?' }}
+            </h3>
+            
+            <div class="diagnostic-options-grid">
+              <button type="button" class="diag-option-btn" [class.selected]="selectedChallenge() === 'Budget Overruns & Cost Tracking'" (click)="selectChallenge('Budget Overruns & Cost Tracking')">
+                <span class="opt-letter">A</span>
+                <span class="opt-text">{{ lang.isArabic ? 'تجاوز في الميزانيات والنفقات التشغيلية' : 'Budget Overruns & Cost Tracking' }}</span>
+              </button>
+
+              <button type="button" class="diag-option-btn" [class.selected]="selectedChallenge() === 'Market & Competitor Ambiguity'" (click)="selectChallenge('Market & Competitor Ambiguity')">
+                <span class="opt-letter">B</span>
+                <span class="opt-text">{{ lang.isArabic ? 'غموض في تحليل السوق والمنافسين' : 'Market & Competitor Ambiguity' }}</span>
+              </button>
+
+              <button type="button" class="diag-option-btn" [class.selected]="selectedChallenge() === 'Need BI Dashboards & KPIs'" (click)="selectChallenge('Need BI Dashboards & KPIs')">
+                <span class="opt-letter">C</span>
+                <span class="opt-text">{{ lang.isArabic ? 'حاجة ماسة لبناء لوحات مؤشرات BI والـ KPI' : 'Need BI Dashboards & KPIs' }}</span>
+              </button>
+
+              <button type="button" class="diag-option-btn" [class.selected]="selectedChallenge() === 'Other / Custom Advisory'" (click)="selectChallenge('Other / Custom Advisory')">
+                <span class="opt-letter">D</span>
+                <span class="opt-text">{{ lang.isArabic ? 'تحدي آخر / استشارة استراتيجية مخصصة' : 'Other / Custom Advisory' }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: DYNAMIC DETAILS -->
+          <div class="diagnostic-step-panel" *ngIf="currentStep() === 2">
+            <h3 class="step-question">
+              {{ lang.isArabic ? getStep2Data().questionAr : getStep2Data().questionEn }}
+            </h3>
+
+            <div class="diagnostic-options-grid">
+              <button type="button" *ngFor="let opt of getStep2Data().options" 
+                      class="diag-option-btn" 
+                      [class.selected]="selectedStep2Option() === opt.value" 
+                      (click)="selectStep2Option(opt.value)">
+                <span class="opt-letter">{{ opt.label }}</span>
+                <span class="opt-text">{{ lang.isArabic ? opt.textAr : opt.textEn }}</span>
+              </button>
+            </div>
+
+            <div class="step-navigation-actions">
+              <button type="button" class="diag-back-btn" (click)="prevStep()">
+                <span>{{ lang.isArabic ? 'السابق' : 'BACK' }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: CONTACT INFORMATION -->
+          <div class="diagnostic-step-panel" *ngIf="currentStep() === 3">
+            <h3 class="step-question">
+              {{ lang.isArabic ? 'كيف يمكنني التواصل معك مباشرةً لنناقش معاً هذا التشخيص المبدئي؟' : 'How can I contact you directly to discuss this initial diagnostics together?' }}
+            </h3>
+
+            <div class="pf-step3-grid">
+              <div class="pf-field">
+                <label>{{ 'contact.nameLabel' | translate | uppercase }}</label>
+                <input name="name" [(ngModel)]="form.name" required autocomplete="name" [placeholder]="'contact.namePlaceholder' | translate" />
+              </div>
+              
+              <div class="pf-field">
+                <label>{{ 'contact.orgLabel' | translate | uppercase }}</label>
+                <input name="organization" [(ngModel)]="form.organization" autocomplete="organization" [placeholder]="'contact.orgPlaceholder' | translate" />
+              </div>
+
+              <div class="pf-field">
+                <label>{{ 'contact.emailLabel' | translate | uppercase }}</label>
+                <input type="email" name="email" [(ngModel)]="form.email" autocomplete="email" [placeholder]="'contact.emailPlaceholder' | translate" />
+              </div>
+
+              <div class="pf-field">
+                <label>{{ 'contact.serviceLabel' | translate | uppercase }}</label>
+                <select name="service" [(ngModel)]="form.service">
+                  <option value="" disabled selected>{{ 'contact.servicePlaceholder' | translate }}</option>
+                  <option *ngFor="let s of serviceOptions; let i = index" [value]="s" class="dark-option">{{ lang.t('contact.serviceOptions')[i] || s }}</option>
+                </select>
+              </div>
+
+              <div class="pf-field field-wide">
+                <label>{{ 'contact.messageLabel' | translate | uppercase }}</label>
+                <textarea name="message" [(ngModel)]="form.message" required minlength="3" rows="3" [placeholder]="'contact.messagePlaceholder' | translate"></textarea>
+              </div>
+            </div>
+
+            <label class="pf-consent">
+              <input type="checkbox" name="consent" [(ngModel)]="form.consent" required />
+              <span>
+                {{ lang.isArabic ? 'أوافق على استخدام بياناتي للرد على طلبي وفق' : 'I agree to my data being used to answer my request, as described in the' }}
+                <a routerLink="/privacy" target="_blank">{{ lang.isArabic ? 'سياسة الخصوصية' : 'privacy policy' }}</a>.
+              </span>
+            </label>
+
+            <div class="pf-foot field-wide step-navigation-actions">
+              <button type="button" class="diag-back-btn" (click)="prevStep()">
+                <span>{{ lang.isArabic ? 'السابق' : 'BACK' }}</span>
+              </button>
+              
+              <button type="submit" class="premium-btn premium-btn--send" [disabled]="submitting()">
+                <span>{{ submitting() ? ('contact.submitting' | translate | uppercase) : ('contact.submitBtn' | translate | uppercase) }}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="server-err field-wide" *ngIf="serverError()">{{ serverError() }}</div>
+          </div>
+        </form>
+
+        <ng-template #thanks>
+          <div class="premium-thanks">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <h3>{{ 'contact.successTitle' | translate }}</h3>
+            <p>{{ 'contact.successMsg' | translate }}</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>
+
+

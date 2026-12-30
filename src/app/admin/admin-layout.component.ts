@@ -24,6 +24,8 @@ import { AuthService } from '../core/auth.service';
           <a routerLink="/admin/services" routerLinkActive="active">Services</a>
           <a routerLink="/admin/projects" routerLinkActive="active">Selected Work</a>
           <a routerLink="/admin/clients" routerLinkActive="active">Clients</a>
+          <a routerLink="/admin/testimonials" routerLinkActive="active">Client Testimonials</a>
+          <a routerLink="/admin/market-pulse" routerLinkActive="active">Saudi Market Pulse</a>
         </nav>
         <div class="admin-side-foot">
           <div class="user-name">{{ auth.user()?.name || 'Administrator' }}</div>

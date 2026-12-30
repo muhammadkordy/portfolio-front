@@ -1,0 +1,438 @@
+<div class="report-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <!-- Print Header -->
+  <div class="print-header">
+      <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="height: 32px; filter: drop-shadow(0px 0px 12px rgba(216,185,120,0.4)); display: block;">
+        <defs>
+          <linearGradient id="mk-gold-print-rep" x1="0" y1="0" x2="80" y2="64">
+            <stop offset="0" stop-color="#E7CF9E"/>
+            <stop offset="1" stop-color="#B8945A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-print-rep)"/>
+        <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-print-rep)"/>
+      </svg>
+    <div class="print-contact" style="text-align: right;">
+      <strong style="color: #fff;">{{ lang.isArabic ? 'محمد كردي' : 'Muhammad Kordy' }}</strong><br>
+      {{ lang.isArabic ? 'رئيس قسم أبحاث السوق وذكاء الأعمال' : 'Head of Market Research & BI' }} | linkedin.com/in/mohammed-kordy-
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="report-header glass-panel">
+    <div class="header-container">
+      <a routerLink="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        {{ lang.isArabic ? 'العودة للمحفظة' : 'Back to Portfolio' }}
+      </a>
+      <div class="header-title">{{ lang.isArabic ? 'أبحاث السوق وذكاء الأعمال' : 'Market Intelligence' }}</div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="report-hero">
+    <div class="hero-bg">
+      <div class="horizon-stars"></div>
+      <div class="horizon-glow"></div>
+      <div class="horizon-dome"></div>
+    </div>
+    
+    <div class="hero-content">
+      <span class="report-tag">{{ lang.isArabic ? 'وثيقة ذكاء أعمال تنفيذية' : 'Executive Intelligence Brief' }}</span>
+      <h1 class="report-title">
+        <ng-container *ngIf="lang.isArabic">سوق توصيل الطلبات<br/>في المملكة العربية السعودية</ng-container>
+        <ng-container *ngIf="!lang.isArabic">KSA Food Delivery<br/>Market Analysis</ng-container>
+      </h1>
+      <p class="report-subtitle">
+        {{ lang.isArabic ? 'تقييم السوق الاستراتيجي، سلوك المستهلك، ودراسة الجدوى (2024–2025)' : 'Strategic Market Assessment, Consumer Behavior, and Feasibility (2024–2025)' }}
+      </p>
+      
+      <div class="hero-actions" style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap;">
+        <button class="cta-btn btn-export pulse-anim" (click)="exportPdf()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          {{ lang.isArabic ? 'تصدير كـ PDF' : 'Export as PDF' }}
+        </button>
+
+        <div class="void-wrapper" style="margin-top: 0;">
+          <div class="singularity"></div>
+          <button class="event-horizon" (click)="openAi()">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="position: relative; z-index: 3; width: 18px; height: 18px; color: var(--gold); margin-inline-end: 8px;">
+              <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+            </svg>
+            <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</span>
+          </button>
+          <div class="content">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <!-- Share Widget -->
+      <div class="share-widget hero-anim delay-4">
+        <span class="share-label">{{ lang.isArabic ? 'مشاركة التقرير:' : 'Share Report:' }}</span>
+        <button class="share-btn" (click)="share('linkedin')" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('facebook')" aria-label="Share on Facebook" title="Share on Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('whatsapp')" aria-label="Share on WhatsApp" title="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('mail')" aria-label="Share via Email" title="Share via Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </button>
+      </div>
+
+      <div class="report-meta">
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'حجم السوق الإجمالي' : 'Total Addressable Market' }}</span>
+          <span class="meta-value">{{ lang.isArabic ? '24.3 مليار ريال' : 'SAR 24.3 Billion' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'معدل النمو المتوقع' : 'Projected CAGR' }}</span>
+          <span class="meta-value">14.2% (2025-2030)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'الركائز الأساسية' : 'Core Verticals' }}</span>
+          <span class="meta-value">{{ lang.isArabic ? 'المطابخ السحابية، التجارة السريعة، المنصات' : 'Aggregators, Q-Commerce, Cloud Kitchens' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'متوسط قيمة الطلب (AOV)' : 'Avg Order Value (AOV)' }}</span>
+          <span class="meta-value">{{ lang.isArabic ? '62.5 ريال' : 'SAR 62.5' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'المستخدمون النشطون' : 'Active Users' }}</span>
+          <span class="meta-value">{{ lang.isArabic ? '12.8 مليون' : '12.8 Million' }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Layout with Sidebar -->
+  <div class="report-layout">
+    <!-- Sidebar TOC -->
+    <aside class="report-sidebar">
+      <div class="toc-sticky">
+        <h4 class="toc-heading">{{ lang.isArabic ? 'جدول المحتويات' : 'Table of Contents' }}</h4>
+        <nav class="toc-nav">
+          <a href="#executive-summary" class="toc-link">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</a>
+          <a href="#macro-overview" class="toc-link">{{ lang.isArabic ? '1. الدوافع الاقتصادية' : '1. Macroeconomic Drivers' }}</a>
+          <a href="#tam-sizing" class="toc-link">{{ lang.isArabic ? '2. حجم السوق الكلي' : '2. TAM Sizing' }}</a>
+          <a href="#investment-hotspots" class="toc-link">{{ lang.isArabic ? '3. بؤر الاستثمار الجغرافية' : '3. Prime Investment Hotspots' }}</a>
+          <a href="#market-share" class="toc-link">{{ lang.isArabic ? '4. الحصص السوقية للمنافسين' : '4. Competitive Landscape' }}</a>
+          <a href="#unit-economics" class="toc-link">{{ lang.isArabic ? '5. اقتصاديات الخدمة' : '5. Unit Economics Deep-Dive' }}</a>
+          <a href="#cloud-kitchens" class="toc-link">{{ lang.isArabic ? '6. المطابخ السحابية والـ Q-Commerce' : '6. Cloud Kitchens & Q-Commerce' }}</a>
+          <a href="#strategic-playbook" class="toc-link">{{ lang.isArabic ? '7. دليل العمليات الاستراتيجية' : '7. Strategic Growth Playbook' }}</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Report Copy -->
+    <main class="report-content">
+      
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يشهد سوق توصيل الطعام والتجارة السريعة (Q-Commerce) في المملكة العربية السعودية تحولاً هائلاً كجزء من رؤية 2030. مع وصول الحجم الإجمالي إلى 24.3 مليار ريال، يتجه التركيز الآن من الاستحواذ العنيف على المستهلكين إلى تحسين اقتصاديات الخدمة والكفاءة التشغيلية المتقدمة.</p>
+          <p>تتمحور فرص النمو القادمة حول التحول إلى نماذج المطابخ السحابية المشتركة، وتفعيل استراتيجيات الطلب المباشر (D2C) لخفض العمولات التي تفرضها المنصات الكبرى والتي تأكل هوامش ربح المشغلين المحليين بشكل مستمر.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>The Saudi Arabian food delivery and Quick-Commerce (Q-Commerce) market is undergoing a structural transition. Guided by the digital transformation goals of Vision 2030 and fueled by high smartphone penetration, the sector has transitioned from an era of hyper-subsidized user acquisition to a mature, margin-focused ecosystem. Total GMV reached SAR 24.3 Billion in FY 2024, yet operator profitability remains elusive.</p>
+          <p>This report deconstructs the market dynamics, analyzes KSA investment hotspots, benchmarks the leading players (HungerStation, Jahez, Mrsool, Ninja), and offers a tactical playbook for F&B operators and investors seeking to capture market share without destroying unit economics.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 1 -->
+      <section id="macro-overview" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '1. الدوافع الاقتصادية الكلية' : '1. Macroeconomic Drivers' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>تعزز التركيبة السكانية الفتية في المملكة (حيث تقل أعمار 60% من السكان عن 35 عاماً) والنمو القوي في الناتج المحلي الإجمالي غير النفطي من نمو قطاع التوصيل الرقمي. ويدعم هذا التوجه الاعتماد الكثيف للتقنيات والمدفوعات الإلكترونية التي أصبحت تشكل الأغلبية العظمى من المعاملات التجارية.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>The macroeconomic environment in the Kingdom of Saudi Arabia (KSA) acts as a high-velocity tailwind for on-demand platforms. A youthful demographic profile (60% of the population is under the age of 35) combined with rapid urbanization has created a digitally native consumer base with high disposable income. KSA's non-oil GDP grew by 4.8% in 2024, reflecting resilient consumer spending despite global inflationary pressures.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section id="tam-sizing" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '2. تقدير حجم السوق (TAM)' : '2. TAM Sizing' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>بينما تظهر الرياض وجدة علامات مبكرة على التشبع في توصيل الوجبات الساخنة، فإن السوق الكلي يواصل التوسع عبر قنوات التجارة السريعة (Q-Commerce) كالبقالة والسلع الصيدلانية، والتي تنمو بمعدل سنوي مركب قدره 22.4%.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>While Riyadh and Jeddah show signs of early saturation in the hot-food category, the Total Addressable Market (TAM) continues to expand via vertical integration and geographic sprawl. The market size has reached SAR 24.3 Billion in 2025, with a strong CAGR projection towards 2028 and 2030.</p>
+        </div>
+        
+        <!-- ECharts TAM Chart (Replacing old SVG) -->
+        <div class="interactive-chart-panel" appReveal>
+          <h4>{{ lang.isArabic ? 'تفاعلي: مسار إيرادات توصيل الطعام والـ Q-Commerce (مليار ريال)' : 'Interactive: Online Food & Q-Commerce Revenue (Billion SAR)' }}</h4>
+          <div style="width: 100%; height: 320px; position: relative; z-index: 2;" class="interactive-element">
+            <div #tamChart style="width: 100%; height: 100%;"></div>
+          </div>
+          <div class="citation">{{ lang.isArabic ? 'المصدر: تقديرات السوق وتوقعات RedSeer الاستشارية 2024.' : 'Source: RedSeer Consulting Market Estimation 2024.' }}</div>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section id="investment-hotspots" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '3. بؤر الاستثمار الجغرافية' : '3. Prime Investment Hotspots' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>تعتبر الرياض وجدة والدمام المراكز الرئيسية للطلب الرقمي، ولكن المدن ثنائية الأهمية مثل مكة والمدينة والقصيم والخبر تمثل فرصاً واعدة للغاية بفضل انخفاض تكاليف التشغيل وتكلفة الاستحواذ على العملاء (CAC) مقارنة بالعواصم الكبرى.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>While Riyadh serves as the epicenter of F&B innovation, secondary cities represent highly lucrative, untapped markets with lower customer acquisition costs (CAC) and less aggregator saturation.</p>
+        </div>
+        
+        <div class="hotspot-grid" appReveal>
+          <div class="hotspot-card">
+            <div class="hotspot-header">
+              <h3>{{ lang.isArabic ? 'الرياض' : 'Riyadh' }}</h3>
+              <span class="status-badge mature">{{ lang.isArabic ? 'ناضج' : 'Mature' }}</span>
+            </div>
+            <p>{{ lang.isArabic ? 'ساحة التنافس الأساسية. كثافة عالية في الطلبات وأعلى متوسط قيمة سلة (AOV) في المملكة، ولكن التنافس يضغط الهوامش.' : 'The primary battleground. High order density and highest average order value (AOV) in the Kingdom, but intense competition compresses margins.' }}</p>
+            <div class="hotspot-metrics">
+              <span><strong>{{ lang.isArabic ? 'متوسط السلة:' : 'AOV:' }}</strong> SAR 95</span>
+              <span><strong>{{ lang.isArabic ? 'معدل النمو:' : 'Growth:' }}</strong> 8.2%</span>
+            </div>
+          </div>
+          
+          <div class="hotspot-card">
+            <div class="hotspot-header">
+              <h3>{{ lang.isArabic ? 'المنطقة الشرقية' : 'Eastern Province' }}</h3>
+              <span class="status-badge high-growth">{{ lang.isArabic ? 'نمو مرتفع' : 'High Growth' }}</span>
+            </div>
+            <p>{{ lang.isArabic ? 'تضم الدمام والخبر والظهران. قاعدة مستهلكين ذات دخل مرتفع وتفضيل للعلامات التجارية الراقية ومطابخ الأطعمة المتخصصة.' : 'Encompassing Dammam, Khobar, and Dhahran. Highly affluent consumer base with a strong affinity for premium brands and niche cuisines.' }}</p>
+            <div class="hotspot-metrics">
+              <span><strong>{{ lang.isArabic ? 'متوسط السلة:' : 'AOV:' }}</strong> SAR 88</span>
+              <span><strong>{{ lang.isArabic ? 'معدل النمو:' : 'Growth:' }}</strong> 14.5%</span>
+            </div>
+          </div>
+
+          <div class="hotspot-card">
+            <div class="hotspot-header">
+              <h3>{{ lang.isArabic ? 'جدة' : 'Jeddah' }}</h3>
+              <span class="status-badge stable">{{ lang.isArabic ? 'مستقر' : 'Stable' }}</span>
+            </div>
+            <p>{{ lang.isArabic ? 'مركز سياحي وتجاري قوي. تفضيل كبير للأطعمة الشعبية والوجبات العائلية الكبيرة مع حساسية متوسطة للأسعار.' : 'Strong tourist and commercial hub. Heavy preference for local traditional food and large family meals with moderate price sensitivity.' }}</p>
+            <div class="hotspot-metrics">
+              <span><strong>{{ lang.isArabic ? 'متوسط السلة:' : 'AOV:' }}</strong> SAR 78</span>
+              <span><strong>{{ lang.isArabic ? 'معدل النمو:' : 'Growth:' }}</strong> 9.8%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section id="market-share" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '4. المشهد التنافسي والحصص السوقية' : '4. Competitive Landscape & Market Share' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يسيطر على السوق لاعبون محليون رئيسيون كـ HungerStation و Jahez بحصة سوقية تزيد عن 69% مجتمعين، مما يجبر المنصات الصاعدة على الابتكار في القيمة المضافة وخفض التكاليف التشغيلية للأسطول.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>The Saudi market is a battleground dominated by a localized duopoly, with aggressive challengers attempting to carve out specialized niches.</p>
+        </div>
+
+        <div class="interactive-chart-panel" appReveal>
+          <h4>{{ lang.isArabic ? 'تفاعلي: الحصة السوقية المقدرة حسب حجم البضائع (GMV)' : 'Interactive: Estimated Market Share by GMV (Q1 2025)' }}</h4>
+          
+          <div class="share-list">
+            <div class="share-item interactive-element">
+              <div class="power-tooltip">
+                <span class="tooltip-title">{{ lang.isArabic ? 'تحليلات HungerStation' : 'HungerStation Intelligence' }}</span>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'المشغل:' : 'Operator:' }}</span> <span>Delivery Hero</span></div>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'الميزة التنافسية:' : 'Moat:' }}</span> <span>{{ lang.isArabic ? 'أعلى كثافة أسطول وتغطية' : 'Highest Fleet Density' }}</span></div>
+              </div>
+              <div class="share-left">
+                <div class="logo-box" style="background: #ffcc00; color: #000;">H</div>
+                HungerStation
+              </div>
+              <div class="share-right"><span [appCountUp]="'41'">0</span>%</div>
+            </div>
+            
+            <div class="share-item interactive-element">
+              <div class="power-tooltip">
+                <span class="tooltip-title">{{ lang.isArabic ? 'تحليلات Jahez' : 'Jahez Intelligence' }}</span>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'المصدر:' : 'Origin:' }}</span> <span>{{ lang.isArabic ? 'محلي وطني' : 'Homegrown KSA' }}</span></div>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'الميزة التنافسية:' : 'Moat:' }}</span> <span>{{ lang.isArabic ? 'احتكار فئة العملاء A/B' : 'A/B Segment Monopoly' }}</span></div>
+              </div>
+              <div class="share-left">
+                <div class="logo-box" style="background: #ff0000; color: #fff;">J</div>
+                Jahez
+              </div>
+              <div class="share-right"><span [appCountUp]="'28'">0</span>%</div>
+            </div>
+            
+            <div class="share-item interactive-element">
+              <div class="power-tooltip">
+                <span class="tooltip-title">{{ lang.isArabic ? 'تحليلات Ninja' : 'Ninja / Talabat Intelligence' }}</span>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'الاستراتيجية:' : 'Strategy:' }}</span> <span>{{ lang.isArabic ? 'التجارة السريعة فائقة السرعة' : 'Hyperlocal Q-commerce' }}</span></div>
+              </div>
+              <div class="share-left">
+                <div class="logo-box" style="background: #ff6600; color: #fff;">N</div>
+                Ninja / Talabat
+              </div>
+              <div class="share-right"><span [appCountUp]="'17'">0</span>%</div>
+            </div>
+            
+            <div class="share-item interactive-element">
+              <div class="power-tooltip">
+                <span class="tooltip-title">{{ lang.isArabic ? 'تحليلات مرسول' : 'Mrsool Intelligence' }}</span>
+                <div class="tooltip-row"><span>{{ lang.isArabic ? 'النموذج:' : 'Model:' }}</span> <span>{{ lang.isArabic ? 'طلب مباشر ومزايدة C2C' : 'C2C & B2B Bidding' }}</span></div>
+              </div>
+              <div class="share-left">
+                <div class="logo-box" style="background: #00cc66; color: #fff;">M</div>
+                Mrsool
+              </div>
+              <div class="share-right"><span [appCountUp]="'14'">0</span>%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section id="unit-economics" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '5. تحليل اقتصاديات الخدمة' : '5. Unit Economics Deep-Dive' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>تواجه المطاعم ضغطاً شديداً في هوامش الربح بسبب عمولات المنصات التي تتراوح بين 22% إلى 30% من قيمة السلة. الحل الأمثل يكمن في الاعتماد على المطبخ السحابي لتحسين تكاليف التشغيل وبناء قنوات توصيل مباشرة D2C.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>For F&B operators, the unit economics of aggregator delivery are increasingly strained. Standard commission rates range from 22% to 30% (plus VAT). Furthermore, platforms heavily penalize restaurants that do not participate in marketing campaigns.</p>
+        </div>
+        
+        <div class="alert-box alert-warning">
+          <h3>{{ lang.isArabic ? 'ضغط هوامش الربح' : 'The Margin Squeeze' }}</h3>
+          <p>
+            {{ lang.isArabic ? 
+              'مع قيام المنصات بفرض حسومات إضافية، يضطر أصحاب المطاعم لتقديم خصومات تتراوح بين 15-20% للحصول على مساحات ترويجية مميزة داخل التطبيقات، مما يدفع بالتكلفة الإجمالية للبيع لأكثر من 40% من قيمة السلة.' : 
+              'With platforms subsidizing the delivery cost for subscribers, restaurants are frequently pressured into offering 15-20% discounts to feature on the "Subscription Carousels," pushing the blended Customer Acquisition Cost (CAC) + Commission to nearly 40% of the basket value.' 
+            }}
+          </p>
+        </div>
+      </section>
+
+      <!-- Chapter 6 -->
+      <section id="cloud-kitchens" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '6. المطابخ السحابية والـ Q-Commerce' : '6. Cloud Kitchens & Q-Commerce' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <p>يمثل نموذج المطبخ السحابي المشترك القفزة التالية في الكفاءة. من خلال خفض تكلفة رأس المال (CAPEX) بنسبة 70% وتوحيد المشتريات اللوجستية، يمكن للمطاعم تحويل تكاليف التوصيل من عبء إلى ميزة تنافسية.</p>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <p>The Shared Cloud Kitchen model represents the next major efficiency leap. By slashing storefront CAPEX by 70% and optimizing logistics networks, restaurants can survive the platform commission squeeze.</p>
+        </div>
+      </section>
+
+      <!-- Chapter 7 -->
+      <section id="strategic-playbook" class="content-section" appReveal>
+        <h2>{{ lang.isArabic ? '7. دليل العمليات الاستراتيجية' : '7. Strategic Growth Playbook' }}</h2>
+        <div *ngIf="lang.isArabic" class="ar-content">
+          <ul>
+            <li><strong>تحفيز الطلب المباشر D2C:</strong> استخدام منصات التوصيل كأداة استحواذ فقط، وتوجيه الطلبات المتكررة لخدمات الواتساب الخاصة بالمطعم لتجنب العمولات.</li>
+            <li><strong>المطابخ السحابية التوسعية:</strong> التوسع في مدن النمو السريع كالهفوف والدمام دون اللجوء لبناء فروع مادية ضخمة في البداية.</li>
+            <li><strong>تكامل الخدمات التجارية السريعة:</strong> تنويع قوائم المطاعم لتشمل منتجات البقالة والمنتجات سريعة الاستهلاك لرفع قيمة السلة.</li>
+          </ul>
+        </div>
+        <div *ngIf="!lang.isArabic" class="en-content">
+          <ul>
+            <li><strong>D2C Migration:</strong> Move repeat customers to direct WhatsApp or proprietary app ordering platforms to avoid recurring 30% aggregator commissions.</li>
+            <li><strong>Affiliate Cloud Kitchens:</strong> Expand to tier-2 cities using low-CAPEX shared kitchen spaces before committing to premium retail spaces.</li>
+            <li><strong>Q-Commerce Integration:</strong> Partner with hyper-local delivery services to extend operating hours and serve secondary product lines.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact CTA Section -->
+      <div class="cta-section">
+        <div class="cta-card glass interactive-card">
+          <div class="background"></div>
+          <div class="box box1"></div>
+          <div class="box box2"></div>
+          <div class="box box3"></div>
+          <div class="cta-inner">
+            <div class="cta-text-block">
+              <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+              <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this analysis apply to your project?' }}</h2>
+              <p class="cta-desc">{{ lang.isArabic ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' : 'Let\'s discuss how to translate these insights into actionable steps tailored to your operations and commercial goals. First consultation is free.' }}</p>
+            </div>
+            <div class="cta-buttons">
+              <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+              </a>
+              <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                {{ lang.isArabic ? 'إيميل' : 'Email' }}
+              </a>
+              <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="report-footer-note">
+          <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات داخلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on internal algorithms and verified external data sources.' }}</p>
+          <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Muhammad Kordy. All rights reserved.' }}</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- رفيقك الذكي، AI COMPANION MODAL -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal-border"></div>
+  <div class="ai-modal glass" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-icon-glow">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+            <defs><linearGradient id="mk-gold-ai-rep" x1="0" y1="0" x2="80" y2="64"><stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/></linearGradient></defs>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai-rep)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai-rep)"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="ai-title">{{ lang.isArabic ? 'رفيقك الذكي' : 'MK Intelligence Engine' }}</h3>
+          <span class="ai-subtitle">{{ lang.isArabic ? 'مساعد التقرير الذكي' : 'Report Companion' }}</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" (click)="closeExplanation()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="ai-body">
+      <div class="chat-container">
+        <div *ngFor="let msg of chatMessages; let last = last" class="chat-message" [ngClass]="msg.role === 'ai' ? 'ai-msg' : 'user-msg'">
+          <div class="msg-avatar">
+            <span *ngIf="msg.role === 'user'">{{ lang.isArabic ? 'أنت' : 'You' }}</span>
+            <svg *ngIf="msg.role === 'ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="currentColor"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div style="white-space: pre-line;">{{ msg.content }}</div>
+            <div *ngIf="last && msg.role === 'ai' && !isTyping && msg.actions" class="msg-actions">
+              <button *ngFor="let action of msg.actions" class="msg-action-btn" (click)="chatInput.value = action; chatInput.focus()">
+                {{ action }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="typing-indicator" *ngIf="isTyping">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="ai-footer">
+      <div class="chat-input-wrapper">
+        <input #chatInput type="text" 
+               [placeholder]="lang.isArabic ? 'اسأل رفيقك الذكي عن أي شيء في التقرير...' : 'Ask your smart companion anything about the report...'"
+               (keyup.enter)="sendMessage(chatInput)"
+               [disabled]="isTyping">
+        <button class="chat-send-btn" (click)="sendMessage(chatInput)" [disabled]="isTyping">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

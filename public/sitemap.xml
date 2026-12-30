@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://muhammed-kordy.runasp.net/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/insights</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/feasibility-study-saudi-arabia</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/market-research-saudi-arabia</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/competitor-analysis</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/go-to-market-plan</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/power-bi-dashboards</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/services/business-plan-and-budget</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/report/feasibility-study</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/report/market-research</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/report/competitive-intelligence</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/report/go-to-market</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/report/ksa-food-delivery-2025</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/feasibility</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/market-pulse</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://muhammed-kordy.runasp.net/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <!-- NEW-ARTICLE-URL (the monthly task adds each new article above this line) -->
+  <url><loc>https://muhammed-kordy.runasp.net/insights/saudi-market-pulse-december-2026</loc><lastmod>2026-12-30</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>

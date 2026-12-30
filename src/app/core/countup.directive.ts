@@ -26,6 +26,7 @@ export class CountUpDirective implements AfterViewInit, OnDestroy {
   private started = false;
 
   ngAfterViewInit(): void {
+    if (typeof requestAnimationFrame === 'undefined') return; // server-side render
     if (typeof IntersectionObserver === 'undefined') {
       this.run();
       return;

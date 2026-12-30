@@ -1,10 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { NgSwitch, NgSwitchCase, NgSwitchDefault, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-gallery-placeholder',
   standalone: true,
-  imports: [NgSwitch, NgSwitchCase, NgSwitchDefault],
+  imports: [NgSwitch, NgSwitchCase, NgSwitchDefault, NgIf],
   template: `
     <div class="ph" [ngSwitch]="type">
 
@@ -59,7 +59,40 @@ import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
       <!-- REPORT -->
       <ng-container *ngSwitchCase="'report'">
-        <svg viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg" class="ph-svg">
+        
+        <!-- EGYPT CUSTOM COVER (ID 13) -->
+        <svg *ngIf="key === 13" viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg" class="ph-svg">
+          <rect width="340" height="176" fill="#0A0C10"/>
+          <!-- Egypt flag accent -->
+          <rect x="0" y="0" width="340" height="4" fill="#CE1126"/>
+          <rect x="0" y="4" width="340" height="4" fill="#FFFFFF"/>
+          <rect x="0" y="8" width="340" height="4" fill="#000000"/>
+          
+          <rect x="30" y="40" width="280" height="100" rx="4" fill="none" stroke="#C8A96E" stroke-opacity="0.2"/>
+          <text x="170" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="4">EGYPT</text>
+          <text x="170" y="90" text-anchor="middle" font-family="serif" font-size="14" fill="#C8A96E" font-style="italic">E-Commerce &amp; Online Shopping</text>
+          <line x1="130" y1="105" x2="210" y2="105" stroke="#C8A96E" stroke-opacity="0.5"/>
+          <text x="170" y="125" text-anchor="middle" font-family="monospace" font-size="8" fill="#FFFFFF" fill-opacity="0.5" letter-spacing="2">MARKET REPORT 2025</text>
+        </svg>
+
+        <!-- KSA CUSTOM COVER (ID 14) -->
+        <svg *ngIf="key === 14" viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg" class="ph-svg">
+          <rect width="340" height="176" fill="#031C13"/>
+          <!-- KSA Green Accent -->
+          <rect x="0" y="0" width="340" height="6" fill="#006C35"/>
+          <rect x="0" y="170" width="340" height="6" fill="#006C35"/>
+          
+          <path d="M0,0 L120,176 L0,176 Z" fill="#006C35" fill-opacity="0.05"/>
+          <path d="M340,0 L220,176 L340,176 Z" fill="#C8A96E" fill-opacity="0.05"/>
+          
+          <text x="170" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="2">KINGDOM OF SAUDI ARABIA</text>
+          <text x="170" y="90" text-anchor="middle" font-family="serif" font-size="18" fill="#C8A96E">Food Delivery Ecosystem</text>
+          <text x="170" y="115" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#FFFFFF" fill-opacity="0.6" letter-spacing="3">STRATEGIC ANALYSIS 2025</text>
+          <rect x="155" y="130" width="30" height="2" fill="#006C35"/>
+        </svg>
+
+        <!-- GENERIC REPORT (Default) -->
+        <svg *ngIf="key !== 13 && key !== 14" viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg" class="ph-svg">
           <rect width="340" height="176" fill="#F7F5F0"/>
           <!-- header band -->
           <rect width="340" height="32" fill="#0E1B35"/>
@@ -248,10 +281,11 @@ import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
   `,
   styles: [`
     :host { display: block; width: 100%; height: 100%; }
-    .ph { width: 100%; height: 100%; }
-    .ph-svg { display: block; width: 100%; height: 100%; }
+    .ph { width: 100%; height: 100%; overflow: hidden; background: #0E1B35; }
+    .ph-svg { width: 100%; height: 100%; display: block; }
   `],
 })
 export class GalleryPlaceholderComponent {
-  @Input() type: string = 'dashboard';
+  @Input() type!: 'dashboard' | 'report' | 'presentation' | 'budget' | 'strategy' | string;
+  @Input() key?: number;
 }

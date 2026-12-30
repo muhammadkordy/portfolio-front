@@ -1,0 +1,628 @@
+<div class="report-wrapper" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+
+  <!-- Print Header -->
+  <div class="print-header">
+    <div class="print-logo">
+      <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="height: 32px; filter: drop-shadow(0px 0px 12px rgba(216,185,120,0.4)); display: block;">
+        <defs>
+          <linearGradient id="mk-gold-print-gtm" x1="0" y1="0" x2="80" y2="64">
+            <stop offset="0" stop-color="#E7CF9E"/>
+            <stop offset="1" stop-color="#B8945A"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-print-gtm)"/>
+        <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-print-gtm)"/>
+      </svg>
+    </div>
+    <div class="print-contact">
+      {{ lang.isArabic ? 'محمد كردي، مدير ذكاء الأعمال ورؤى السوق' : 'Mohammed Kordy, Business Intelligence & Market Insights Manager' }}<br>
+      muhammadkordy98@gmail.com | linkedin.com/in/mohammed-kordy-
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- STICKY HEADER -->
+  <!-- ═══════════════════════════════════════ -->
+  <header class="report-header glass">
+    <div class="header-container">
+      <a routerLink="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? '' : 'rotate(180)'"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        {{ lang.isArabic ? 'العودة للمحفظة' : 'Back to Portfolio' }}
+      </a>
+      <div class="header-title">{{ lang.isArabic ? 'استراتيجية الدخول للسوق (Go-to-Market)' : 'Go-to-Market Strategy (GTM)' }}</div>
+      <div class="header-date">{{ currentYear }} · {{ lang.isArabic ? 'استراتيجية تنفيذية' : 'Executive Strategy' }}</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- 1. HERO SECTION -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="section report-hero">
+    <div class="hero-bg">
+      <div class="orb orb--gold"></div>
+      <div class="orb orb--cool"></div>
+      <div class="grid-bg"></div>
+    </div>
+    <div class="container hero-content" appReveal>
+      <div class="report-eyebrow">{{ lang.isArabic ? 'خطة استراتيجية · الدخول والتوسع في الأسواق' : 'Strategic Plan · Market Entry & Expansion' }}</div>
+      <h1 class="report-hero-title">
+        {{ lang.isArabic ? 'استراتيجية الدخول للسوق' : 'Go-to-Market Strategy' }}<br>
+        <span class="gold-text">{{ lang.isArabic ? 'الخطة التشغيلية (Go-to-Market)' : 'GTM Operational Playbook' }}</span>
+      </h1>
+      <p class="report-hero-desc">
+        {{ lang.isArabic ? 'خارطة طريق شاملة لتحديد أولويات التوسع الجغرافي، واختيار قنوات التوزيع الأمثل، وبناء تموضع قوي للعلامة التجارية لضمان دخول ناجح وسريع للسوق.' : 'A comprehensive roadmap for prioritizing geographic expansion, selecting optimal distribution channels, and building a strong brand positioning to ensure a successful and rapid market entry.' }}
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="hero-actions">
+        <div class="export-pill">
+          <span class="export-label">{{ lang.isArabic ? 'تصدير التقرير' : 'Export Report' }}</span>
+          <div class="export-actions">
+            <button class="circle-btn" (click)="exportPdf()" [title]="lang.isArabic ? 'طباعة PDF' : 'Print PDF'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line></svg>
+            </button>
+            <button class="circle-btn" (click)="exportHtml()" [title]="lang.isArabic ? 'تصدير HTML' : 'Export HTML'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="void-wrapper" style="margin-top: 0;">
+          <div class="singularity"></div>
+          <button class="event-horizon" (click)="openAi()">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="position: relative; z-index: 3; width: 18px; height: 18px; color: var(--gold); margin-inline-end: 8px;">
+              <path d="M9 2c-.1 2.4-.6 4-1.6 5-1 .9-2.6 1.4-5 1.5.1 2.4.6 4 1.6 5 1 .9 2.6 1.4 5 1.5.1-2.4.6-4 1.6-5 1-.9 2.6-1.4 5-1.5-.1-2.4-.6-4-1.6-5-1-.9-2.6-1.4-5-1.5zM17 12c0 1.2-.3 2-1 2.5-.7.5-1.7.7-3 .8.1 1.2.3 2 1 2.5.7.5 1.7.7 3 .8.1-1.2.3-2 1-2.5.7-.5 1.7-.7 3-.8-.1-1.2-.3-2-1-2.5-.7-.5-1.7-.7-3-.8z"/>
+            </svg>
+            <span style="position: relative; z-index: 3;">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</span>
+          </button>
+          <div class="content">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <!-- Share Widget -->
+      <div class="share-widget" style="margin-top: 1.5rem; justify-content: center; width: 100%;">
+        <span class="share-label">{{ lang.isArabic ? 'مشاركة التقرير:' : 'Share Report:' }}</span>
+        <button class="share-btn" (click)="share('linkedin')" [title]="lang.isArabic ? 'مشاركة على لينكد إن' : 'Share on LinkedIn'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('facebook')" [title]="lang.isArabic ? 'مشاركة على فيسبوك' : 'Share on Facebook'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('whatsapp')" [title]="lang.isArabic ? 'مشاركة عبر واتساب' : 'Share on WhatsApp'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button class="share-btn" (click)="share('mail')" [title]="lang.isArabic ? 'مشاركة عبر البريد الإلكتروني' : 'Share via Email'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </button>
+      </div>
+
+      <!-- Controls Panel -->
+      <div class="controls-panel glass" appReveal data-delay="1">
+        <div class="ctrl-group">
+          <span class="ctrl-label">{{ lang.isArabic ? 'السيناريو' : 'Scenario' }}</span>
+          <div class="segmented-control">
+            <button class="seg-btn" [class.active]="scenario === 'conservative'" (click)="changeScenario('conservative')">{{ lang.isArabic ? 'متحفظ' : 'Conservative' }}</button>
+            <button class="seg-btn" [class.active]="scenario === 'base'" (click)="changeScenario('base')">{{ lang.isArabic ? 'قاعدة' : 'Base' }}</button>
+            <button class="seg-btn" [class.active]="scenario === 'optimistic'" (click)="changeScenario('optimistic')">{{ lang.isArabic ? 'متفائل' : 'Optimistic' }}</button>
+          </div>
+        </div>
+        <div class="ctrl-divider"></div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">{{ lang.isArabic ? 'العملة' : 'Currency' }}</span>
+          <div class="segmented-control">
+            <button class="seg-btn" [class.active]="currency === 'USD'" (click)="changeCurrency('USD')">USD</button>
+            <button class="seg-btn" [class.active]="currency === 'EGP'" (click)="changeCurrency('EGP')">EGP</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero KPIs -->
+      <div class="report-meta glass" appReveal data-delay="2">
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'حجم السوق الحالي' : 'Current Market Size' }}</span>
+          <span class="meta-value gold-text">{{ formatCurrency(4.2) }}</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'معدل النمو السنوي' : 'Annual Growth Rate' }}</span>
+          <span class="meta-value glow-cool">{{ currentCagr }}</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="meta-item">
+          <span class="meta-label">{{ lang.isArabic ? 'أسرع قطاع نمواً' : 'Fastest Growing Segment' }}</span>
+          <span class="meta-value">{{ lang.isArabic ? 'الشركات الصغيرة (24%)' : 'SMEs (24%)' }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MAIN LAYOUT: SIDEBAR + CONTENT -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="report-layout container">
+
+    <!-- Sticky Sidebar TOC -->
+    <aside class="report-sidebar">
+      <div class="toc-sticky glass">
+        <h4 class="toc-heading">{{ lang.isArabic ? 'فهرس التقرير' : 'Report Index' }}</h4>
+        <nav class="toc-nav">
+          <a href="#s1" class="toc-link" [class.active]="activeSection === 's1'">{{ lang.isArabic ? '١. الملخص التنفيذي' : '1. Executive Summary' }}</a>
+          <a href="#s2" class="toc-link" [class.active]="activeSection === 's2'">{{ lang.isArabic ? '٢. البيئة الكلية' : '2. Macro Environment' }}</a>
+          <a href="#s3" class="toc-link" [class.active]="activeSection === 's3'">{{ lang.isArabic ? '٣. حجم السوق والتوقعات' : '3. Market Sizing & Forecast' }}</a>
+          <a href="#s4" class="toc-link" [class.active]="activeSection === 's4'">{{ lang.isArabic ? '٤. تحليل القطاعات' : '4. Sector Analysis' }}</a>
+          <a href="#s5" class="toc-link" [class.active]="activeSection === 's5'">{{ lang.isArabic ? '٥. محركات الطلب' : '5. Demand Drivers' }}</a>
+          <a href="#s6" class="toc-link" [class.active]="activeSection === 's6'">{{ lang.isArabic ? '٦. المشهد التنافسي' : '6. Competitive Landscape' }}</a>
+          <a href="#s7" class="toc-link" [class.active]="activeSection === 's7'">{{ lang.isArabic ? '٧. رؤى المستهلك' : '7. Consumer Insights' }}</a>
+          <a href="#s8" class="toc-link" [class.active]="activeSection === 's8'">{{ lang.isArabic ? '٨. قنوات التوزيع' : '8. Distribution Channels' }}</a>
+          <a href="#s9" class="toc-link" [class.active]="activeSection === 's9'">{{ lang.isArabic ? '٩. خريطة الفرص' : '9. Opportunity Map' }}</a>
+          <a href="#s10" class="toc-link" [class.active]="activeSection === 's10'">{{ lang.isArabic ? '١٠. تقييم المخاطر' : '10. Risk Assessment' }}</a>
+          <a href="#s11" class="toc-link" [class.active]="activeSection === 's11'">{{ lang.isArabic ? '١١. التوصيات الاستراتيجية' : '11. Strategic Recommendations' }}</a>
+          <a href="#s12" class="toc-link" [class.active]="activeSection === 's12'">{{ lang.isArabic ? '١٢. تواصل معي' : '12. Contact Me' }}</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="report-main">
+
+      <!-- ─── S1: EXECUTIVE SUMMARY ─────────────────── -->
+      <div id="s1" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'الملخص التنفيذي' : 'Executive Summary' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١. الملخص التنفيذي ومؤشرات الأداء' : '1. Executive Summary & KPIs' }}</h2>
+
+        <div class="insight-card glass executive-card">
+          <p *ngIf="lang.isArabic">يمر سوق حلول تحليلات الأعمال والمشتريات الرقمية بمرحلة تحول استراتيجية حرجة، من مرحلة الاعتماد المبكر من قبل الشركات الكبرى، إلى مرحلة الانتشار الواسع المدفوع بقطاع الشركات الصغيرة والمتوسطة. هذا التحول تُغذّيه أربعة محركات رئيسية: التحول الرقمي الحكومي، ونمو التجارة الإلكترونية، وتطور البنية التحتية للبيانات، وضغوط التنافسية المتصاعدة على تحسين كفاءة العمليات.</p>
+          <p *ngIf="!lang.isArabic">The market for business analytics and digital procurement solutions is undergoing a critical strategic shift-from early adoption by large enterprises to mainstream dispersion driven by the SME sector. This transition is fueled by four key drivers: government digitalization, e-commerce growth, data infrastructure evolution, and escalating competitive pressure to optimize operational efficiency.</p>
+          
+          <p *ngIf="lang.isArabic" style="margin-top: 1rem;">بلغ إجمالي حجم السوق المتاح <strong style="color: var(--gold)">{{ formatCurrency(4.2) }}</strong> في عام 2026، مع توقع أن يتضاعف تقريباً ليصل إلى <strong style="color: var(--gold)">{{ formatCurrency(currentForecastSize) }}</strong> بحلول عام 2030 في سيناريو القاعدة. الشركات الصغيرة والمتوسطة تنمو بوتيرة <strong style="color: #10B981;">24% سنوياً</strong>، أي 2.7 ضعف وتيرة الشركات الكبرى، مما يجعلها الفرصة الذهبية التي لا يمكن تجاهلها.</p>
+          <p *ngIf="!lang.isArabic" style="margin-top: 1rem;">The total addressable market (TAM) reached <strong style="color: var(--gold)">{{ formatCurrency(4.2) }}</strong> in 2026, and is projected to nearly double to <strong style="color: var(--gold)">{{ formatCurrency(currentForecastSize) }}</strong> by 2030 in the Base scenario. SMEs are growing at a rate of <strong style="color: #10B981;">24% annually</strong>-2.7 times the growth rate of large enterprises-making it an unmissable golden opportunity.</p>
+        </div>
+
+        <!-- 5 KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-box glass" *ngFor="let s of summaryHighlights">
+            <div class="kpi-label">{{ lang.isArabic ? s.label : s.labelEn }}</div>
+            <div class="kpi-val">{{ s.value }}</div>
+            <div class="kpi-unit">{{ lang.isArabic ? s.unit : s.unitEn }}</div>
+            <div class="kpi-trend" [class.trend-up]="s.pos">▲ {{ lang.isArabic ? s.trend : s.trendEn }}</div>
+          </div>
+        </div>
+
+        <!-- Quick wins table -->
+        <div class="quick-table glass" style="margin-top: 2rem;">
+          <div class="qt-header">{{ lang.isArabic ? 'أبرز النتائج في 30 ثانية' : 'Key Findings in 30 Seconds' }}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'المؤشر' : 'Metric' }}</th>
+                <th>{{ lang.isArabic ? 'القيمة' : 'Value' }}</th>
+                <th>{{ lang.isArabic ? 'الدلالة' : 'Significance' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ lang.isArabic ? 'إجمالي السوق المتاح (TAM)' : 'Total Addressable Market (TAM)' }}</td>
+                <td class="gold-text">{{ formatCurrency(4.2) }}</td>
+                <td>{{ lang.isArabic ? 'الفرصة الإجمالية أمامك' : 'Total market potential' }}</td>
+              </tr>
+              <tr>
+                <td>{{ lang.isArabic ? 'السوق القابل للخدمة (SAM)' : 'Serviceable Addressable Market (SAM)' }}</td>
+                <td class="gold-text">{{ formatCurrency(2.1) }}</td>
+                <td>{{ lang.isArabic ? 'ما يمكن الوصول إليه فعلياً' : 'What we can realistically serve' }}</td>
+              </tr>
+              <tr>
+                <td>{{ lang.isArabic ? 'السوق المستهدف (SOM)' : 'Serviceable Obtainable Market (SOM)' }}</td>
+                <td class="gold-text">{{ formatCurrency(0.4) }}</td>
+                <td>{{ lang.isArabic ? 'الهدف الواقعي للسنة الأولى' : 'Target for first-year penetration' }}</td>
+              </tr>
+              <tr>
+                <td>{{ lang.isArabic ? 'القطاع الأعلى نمواً' : 'Fastest Growing Segment' }}</td>
+                <td>{{ lang.isArabic ? 'الشركات الصغيرة' : 'SMEs' }}</td>
+                <td>{{ lang.isArabic ? '24% سنوياً، فجوة غير مشبعة' : '24% CAGR, untapped niche' }}</td>
+              </tr>
+              <tr>
+                <td>{{ lang.isArabic ? 'أقل المناطق تنافساً' : 'Least Competitive Regions' }}</td>
+                <td>{{ lang.isArabic ? 'المحافظات الصغيرة' : 'Secondary Governorates' }}</td>
+                <td>{{ lang.isArabic ? 'نقص خدمات يتجاوز 35%' : 'Service gap exceeding 35%' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── S2: MACRO ENVIRONMENT ──────────────────── -->
+      <div id="s2" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'البيئة الكلية' : 'Macro Environment' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٢. البيئة الاقتصادية الكلية' : '2. Macroeconomic Environment' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'البيئة الاقتصادية الكلية تدعم بقوة التوسع الرقمي في قطاع الأعمال، مع تراجع تدريجي في التضخم وتسارع ملحوظ في معدلات التحول الرقمي. تسجيلات الأعمال الجديدة ارتفعت 16% خلال العام الماضي، مما يوسع مباشرة السوق المتاح.' 
+            : 'The macroeconomic environment strongly supports digital expansion in the business sector, with a gradual decline in inflation and a marked acceleration in digital transformation. New business registrations rose by 16% last year, directly expanding the addressable market.' }}
+        </p>
+        <div class="chart-box glass"><div id="chart-macro" style="width: 100%; height: 420px;"></div></div>
+
+        <!-- PESTLE Table -->
+        <div class="pestle-grid" style="margin-top: 2rem;">
+          <h3 class="subsection-title">{{ lang.isArabic ? 'مصفوفة تحليل PESTLE' : 'PESTLE Analysis Matrix' }}</h3>
+          <div class="pestle-cards">
+            <div class="pestle-card glass" *ngFor="let p of reportData.pestle">
+              <div class="pestle-factor">{{ lang.isArabic ? p.factor : p.factorEn }}</div>
+              <div class="pestle-desc">{{ lang.isArabic ? p.desc : p.descEn }}</div>
+              <div class="pestle-footer">
+                <span class="pestle-impact" [class.positive]="p.impact.includes('إيجابي')" [class.negative]="p.impact.includes('مقيِّد')">
+                  {{ lang.isArabic ? p.impact : p.impactEn }}
+                </span>
+                <span class="pestle-time">{{ lang.isArabic ? p.time : p.timeEn }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── S3: MARKET SIZE & FORECAST ────────────── -->
+      <div id="s3" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'حجم السوق' : 'Market Size' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٣. حجم السوق والتوقعات' : '3. Market Sizing & Forecast' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'حجم السوق الأساسي يبلغ ' + formatCurrency(4.2) + '. خلال السنوات الخمس القادمة، يُتوقع أن يتضاعف تقريباً في ظل سيناريو القاعدة مدفوعاً بالتحول الرقمي الإلزامي والتوسع في قطاع الشركات الصغيرة والمتوسطة.'
+            : 'The base market size is ' + formatCurrency(4.2) + '. Over the next five years, it is projected to nearly double under the Base scenario, driven by mandatory digital migration and high SME segment growth.' }}
+        </p>
+
+        <!-- TAM/SAM/SOM -->
+        <div class="pyramid-container glass" style="margin-bottom: 2rem;">
+          <div class="pyramid-title">{{ lang.isArabic ? 'هرم السوق المتاح' : 'Addressable Market Pyramid' }}</div>
+          <div class="pyramid-levels">
+            <div class="pyramid-level tam">
+              <span class="pl-label">{{ lang.isArabic ? 'TAM، إجمالي السوق المتاح' : 'TAM، Total Addressable Market' }}</span>
+              <span class="pl-value gold-text">{{ formatCurrency(4.2) }}</span>
+            </div>
+            <div class="pyramid-level sam">
+              <span class="pl-label">{{ lang.isArabic ? 'SAM، السوق القابل للخدمة' : 'SAM، Serviceable Addressable Market' }}</span>
+              <span class="pl-value">{{ formatCurrency(2.1) }}</span>
+            </div>
+            <div class="pyramid-level som">
+              <span class="pl-label">{{ lang.isArabic ? 'SOM، الهدف الواقعي' : 'SOM، Serviceable Obtainable Market' }}</span>
+              <span class="pl-value">{{ formatCurrency(0.42) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-box glass"><div id="chart-historical" style="width: 100%; height: 350px;"></div><div class="chart-caption">{{ lang.isArabic ? 'البيانات التاريخية 2020–2025' : 'Historical Data 2020–2025' }}</div></div>
+          <div class="chart-box glass"><div id="chart-forecast" style="width: 100%; height: 350px;"></div><div class="chart-caption">{{ lang.isArabic ? 'التوقعات 2025–2030' : 'Forecast 2025–2030' }}</div></div>
+        </div>
+        <div class="chart-box glass" style="margin-top: 1.5rem;"><div id="chart-scenarios" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'مقارنة السيناريوهات الثلاثة' : 'Comparison of Three Growth Scenarios' }}</div></div>
+
+        <!-- Year by year table -->
+        <div class="quick-table glass" style="margin-top: 2rem;">
+          <div class="qt-header">{{ lang.isArabic ? 'الأرقام عاماً بعام، سيناريو القاعدة' : 'Year-by-Year Growth Table, Base Scenario' }}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'السنة' : 'Year' }}</th>
+                <th>{{ lang.isArabic ? 'حجم السوق' : 'Market Size' }}</th>
+                <th>{{ lang.isArabic ? 'النمو' : 'Growth' }}</th>
+                <th>{{ lang.isArabic ? 'الملاحظة' : 'Key Event' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2025</td><td class="gold-text">{{ formatCurrency(4.2) }}</td><td class="trend-up">-</td><td>{{ lang.isArabic ? 'نقطة الانطلاق' : 'Baseline starting point' }}</td></tr>
+              <tr><td>2026</td><td class="gold-text">{{ formatCurrency(5.1) }}</td><td class="trend-up">+21%</td><td>{{ lang.isArabic ? 'اختراق SME يتسارع' : 'Accelerated SME adoption' }}</td></tr>
+              <tr><td>2027</td><td class="gold-text">{{ formatCurrency(6.2) }}</td><td class="trend-up">+22%</td><td>{{ lang.isArabic ? 'التوسع الجغرافي' : 'Geographic expansion' }}</td></tr>
+              <tr><td>2028</td><td class="gold-text">{{ formatCurrency(7.5) }}</td><td class="trend-up">+21%</td><td>{{ lang.isArabic ? 'تبني الذكاء الاصطناعي' : 'Broad AI integration' }}</td></tr>
+              <tr><td>2029</td><td class="gold-text">{{ formatCurrency(9.1) }}</td><td class="trend-up">+21%</td><td>{{ lang.isArabic ? 'استحواذات وشراكات' : 'Strategic consolidations & M&A' }}</td></tr>
+              <tr><td>2030</td><td class="gold-text">{{ formatCurrency(11.0) }}</td><td class="trend-up">+21%</td><td>{{ lang.isArabic ? 'نضج السوق' : 'Market maturity and stabilization' }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── S4: SEGMENTATION ───────────────────────── -->
+      <div id="s4" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'القطاعات' : 'Segments' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٤. تحليل قطاعات السوق' : '4. Market Segment Analysis' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'الشركات الكبرى تحتل 52% من العائدات، لكن الشركات الصغيرة والمتوسطة تنمو بوتيرة تفوق الكبرى 2.7 مرة. هذا يعني أن الوزن الاستراتيجي آخذ في الانتقال بشكل واضح.' 
+            : 'Large enterprises account for 52% of revenues, but SMEs are growing 2.7 times faster. This signals a decisive shift in strategic weight towards the mid-market.' }}
+        </p>
+        <div class="chart-grid">
+          <div class="chart-box glass"><div id="chart-segment-donut" style="width: 100%; height: 380px;"></div><div class="chart-caption">{{ lang.isArabic ? 'الحصة السوقية حسب النوع' : 'Market Share by Sector Type' }}</div></div>
+          <div class="chart-box glass"><div id="chart-segment-growth" style="width: 100%; height: 380px;"></div><div class="chart-caption">{{ lang.isArabic ? 'معدل النمو السنوي' : 'Annualized Growth Rate' }}</div></div>
+        </div>
+        <div class="chart-box glass" style="margin-top: 1.5rem;"><div id="chart-product-category" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'حجم ونمو الفئات المنتجية' : 'Product Category Size & Growth' }}</div></div>
+      </div>
+
+      <!-- ─── S5: DEMAND DRIVERS ─────────────────────── -->
+      <div id="s5" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'محركات الطلب' : 'Demand Drivers' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٥. محركات الطلب الرئيسية' : '5. Key Demand Drivers' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'التحول الرقمي الحكومي يتصدر المحركات بتأثير استثنائي يبلغ 96 من 100، يليه نمو التجارة الإلكترونية. هذه المحركات تخلق طلباً هيكلياً مستداماً لا طلباً موسمياً.' 
+            : 'Government digital modernization leads all drivers with a critical score of 96 out of 100, followed by e-commerce expansion. These drivers foster structural, long-term demand rather than cyclical trends.' }}
+        </p>
+        <div class="chart-box glass"><div id="chart-demand-drivers" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'درجة تأثير كل محرك على قرار الشراء (0–100)' : 'Impact score of each driver on purchase decisions (0–100)' }}</div></div>
+
+        <!-- Insight cards -->
+        <div class="insight-blocks">
+          <div class="insight-card glass" *ngFor="let d of reportData.demandDrivers.slice(0,4)">
+            <div class="ic-score" [style.background]="'rgba(216,185,120,0.1)'">{{ d.impact }}</div>
+            <div class="ic-body">
+              <h4>{{ lang.isArabic ? d.name : d.nameEn }}</h4>
+              <div class="ic-bar"><div class="ic-fill" [style.width.%]="d.impact"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── S6: COMPETITIVE LANDSCAPE ──────────────── -->
+      <div id="s6" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'المشهد التنافسي' : 'Competition' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٦. المشهد التنافسي' : '6. Competitive Landscape' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'السوق مقسم بين منصات عالمية كبرى والشركات المحلية والشركات الناشئة المتخصصة. المنصات العالمية تستحوذ على الحصة الأكبر، لكن الشركات المحلية المتخصصة تنمو بمعدل 38% سنوياً.' 
+            : 'The market is distributed between global platforms, local market leaders, and specialized startups. While global players command major share, specialized startups are growing at 38% annually.' }}
+        </p>
+
+        <div class="chart-grid">
+          <div class="chart-box glass"><div id="chart-competitor-scatter" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'خريطة التموضع التنافسي (الحصة × النمو)' : 'Competitor Positioning Map (Market Share vs. Growth)' }}</div></div>
+          <div class="chart-box glass"><div id="chart-competitor-radar" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'مقارنة قدرات المنافسين (رادار خماسي)' : 'Competitor Capability Analysis (5-Axis Radar)' }}</div></div>
+        </div>
+      </div>
+
+      <!-- ─── S7: CONSUMER INSIGHTS ──────────────────── -->
+      <div id="s7" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'رؤى المستهلك' : 'Consumer Insights' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٧. رؤى المستهلك وسلوك الشراء' : '7. Consumer Insights & Buying Behavior' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'السعر والتكلفة الإجمالية للملكية هما العامل الأهم للمستهلك بـ 88 درجة، يليهما سهولة التكامل والدعم المحلي. تزايد الاعتماد على القنوات الرقمية أونلاين بمعدل نمو متواصل.' 
+            : 'Pricing and total cost of ownership are the most critical factors for consumers at 88 points, followed by integration simplicity and local support. Online digital channels are growing continuously.' }}
+        </p>
+
+        <div class="chart-grid" style="margin-bottom: 2rem;">
+          <div class="chart-box glass"><div id="chart-consumer-decision" style="width: 100%; height: 380px;"></div><div class="chart-caption">{{ lang.isArabic ? 'ترتيب عوامل اتخاذ قرار الشراء' : 'Key Purchase Decision Factors Rank' }}</div></div>
+          <div class="chart-box glass"><div id="chart-consumer-behavior" style="width: 100%; height: 380px;"></div><div class="chart-caption">{{ lang.isArabic ? 'تطور السلوك الشرائي (أوفلاين × أونلاين)' : 'Buying Behavior Split Trend (Offline vs. Online)' }}</div></div>
+        </div>
+
+        <h3 class="subsection-title" style="margin-top: 2rem;">{{ lang.isArabic ? 'شخصيات المشتري الرئيسية' : 'Key Buyer Personas' }}</h3>
+        <div class="personas-grid">
+          <div class="persona-card glass" *ngFor="let p of buyerPersonas">
+            <div class="persona-header">
+              <span class="persona-icon">{{ p.icon }}</span>
+              <div>
+                <h4 class="persona-title">{{ lang.isArabic ? p.title : p.titleEn }}</h4>
+                <span class="persona-tag">{{ lang.isArabic ? 'مستهدف' : 'Target' }}</span>
+              </div>
+            </div>
+            <p class="persona-desc">{{ lang.isArabic ? p.desc : p.descEn }}</p>
+            <div style="margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.05);">
+              <span style="font-size:0.75rem;color:var(--gold);font-weight:600;display:block;margin-bottom:2px;">{{ lang.isArabic ? 'دافع الشراء الرئيسي:' : 'Core Purchase Trigger:' }}</span>
+              <span style="font-size:0.8rem;color:#E2E8F0;">{{ lang.isArabic ? p.trigger : p.triggerEn }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── S8: DISTRIBUTION channels ──────────────── -->
+      <div id="s8" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'قنوات التوزيع' : 'Channels' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٨. قنوات التوزيع والتوجهات الرقمية' : '8. Distribution Channels & Digital Shifts' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'المبيعات المباشرة تحتفظ بالحصة الأكبر بـ 38%، لكن قنوات الأسواق الرقمية السحابية تنمو بأسرع وتيرة بـ 38% سنوياً، تليها شبكات المبيعات غير المباشرة وشركاء الأنظمة.' 
+            : 'Direct sales retain the largest volume at 38%, but cloud marketplaces are expanding rapidly at 38% CAGR, followed closely by system integrators and indirect channels.' }}
+        </p>
+        <div class="chart-box glass"><div id="chart-channels" style="width: 100%; height: 400px;"></div><div class="chart-caption">{{ lang.isArabic ? 'مقارنة حجم ونمو قنوات التوزيع' : 'Comparison of Distribution Channel Volumes and Growth' }}</div></div>
+      </div>
+
+      <!-- ─── S9: OPPORTUNITY MAP ────────────────────── -->
+      <div id="s9" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'خريطة الفرص' : 'Opportunities' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '٩. خريطة جاذبية الفرص' : '9. Opportunity Attractiveness Mapping' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'تحديد أولويات التوسع والاستثمار بناءً على حجم الفرصة الجاذبة ومستوى شدة المنافسة. فرصة برمجيات الشركات الصغيرة والمتوسطة السحابية تمثل أفضل جدوى.' 
+            : 'Prioritizing expansion and investment based on opportunity size and competitive density. SME cloud software presents the highest market viability.' }}
+        </p>
+        <div class="chart-box glass" style="margin-bottom: 2rem;"><div id="chart-opportunity" style="width: 100%; height: 420px;"></div><div class="chart-caption">{{ lang.isArabic ? 'مصفوفة الفرص: مستوى التنافس (محور أفقي) × الجاذبية (محور رأسي)' : 'Opportunity Matrix: Competition Level (X) vs. Attractiveness (Y)' }}</div></div>
+
+        <h3 class="subsection-title">{{ lang.isArabic ? 'أفضل 5 فرص استراتيجية' : 'Top 5 Strategic Opportunities' }}</h3>
+        <div class="opp-list">
+          <div class="opp-item glass" *ngFor="let o of reportData.opportunities; let i = index">
+            <div class="opp-num">{{ i + 1 }}</div>
+            <div class="opp-body">
+              <div class="opp-name">{{ lang.isArabic ? o.name : o.nameEn }}</div>
+              <div class="opp-coords">{{ lang.isArabic ? 'تنافسية:' : 'Competition:' }} {{ o.x }} | {{ lang.isArabic ? 'جاذبية:' : 'Attractiveness:' }} {{ o.y }}</div>
+            </div>
+            <div class="opp-score">{{ o.size }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── S10: RISK ASSESSMENT ───────────────────── -->
+      <div id="s10" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'تقييم المخاطر' : 'Risk Assessment' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١٠. تقييم المخاطر والتخفيف' : '10. Risk Assessment & Mitigation' }}</h2>
+        <p class="section-text">
+          {{ lang.isArabic 
+            ? 'تحليل المخاطر المحتملة وتأثيرها على استراتيجية الدخول، مع وضع آليات واضحة للحد من الآثار السلبية وضمان استمرارية التشغيل بكفاءة.' 
+            : 'Analyzing potential risks and their impact on entry strategy, with clear mitigation mechanisms to protect growth plans and operational stability.' }}
+        </p>
+        <div class="chart-box glass" style="margin-bottom: 2rem;"><div id="chart-risk" style="width: 100%; height: 420px;"></div><div class="chart-caption">{{ lang.isArabic ? 'مصفوفة المخاطر: الاحتمالية (أفقي) × التأثير (رأسي)' : 'Risk Matrix: Probability (X) vs. Impact (Y)' }}</div></div>
+
+        <!-- Risks Table -->
+        <div class="quick-table glass">
+          <div class="qt-header">{{ lang.isArabic ? 'سجل المخاطر التفصيلي' : 'Comprehensive Risk Log' }}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>{{ lang.isArabic ? 'الخطر' : 'Risk' }}</th>
+                <th>{{ lang.isArabic ? 'الاحتمالية' : 'Prob' }}</th>
+                <th>{{ lang.isArabic ? 'التأثير' : 'Impact' }}</th>
+                <th>{{ lang.isArabic ? 'استراتيجية التخفيف' : 'Mitigation Strategy' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of reportData.risks">
+                <td>{{ lang.isArabic ? r.name : r.nameEn }}</td>
+                <td><span class="risk-badge" [class.risk-high]="r.prob >= 4" [class.risk-med]="r.prob === 3">{{ r.prob }}/5</span></td>
+                <td><span class="risk-badge" [class.risk-high]="r.impact >= 4" [class.risk-med]="r.impact === 3">{{ r.impact }}/5</span></td>
+                <td>{{ lang.isArabic ? r.mitigation : r.mitigationEn }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── S11: STRATEGIC RECOMMENDATIONS ─────────── -->
+      <div id="s11" class="content-section" appReveal>
+        <div class="section-badge">{{ lang.isArabic ? 'التوصيات' : 'Recommendations' }}</div>
+        <h2 class="section-title">{{ lang.isArabic ? '١١. التوصيات الاستراتيجية' : '11. Strategic Recommendations' }}</h2>
+
+        <div class="recs-grid" style="margin-bottom: 2.5rem;">
+          <div class="rec-card glass" *ngFor="let r of strategicRecs">
+            <div class="rec-num" [style.color]="r.color">{{ r.num }}</div>
+            <div class="rec-priority" [class.urgent]="r.priority === 'عاجل' || r.priorityEn === 'Urgent'">{{ lang.isArabic ? r.priority : r.priorityEn }}</div>
+            <h3 class="rec-title" [style.border-right-color]="r.color" [style.border-left-color]="!lang.isArabic ? r.color : ''" [style.border-left-style]="!lang.isArabic ? 'solid' : ''" [style.border-left-width]="!lang.isArabic ? '4px' : ''">
+              {{ lang.isArabic ? r.title : r.titleEn }}
+            </h3>
+            <p class="rec-body">{{ lang.isArabic ? r.body : r.bodyEn }}</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">{{ lang.isArabic ? 'خطة التنفيذ المرحلية' : 'Phased Execution Timeline' }}</h3>
+        <div class="timeline-container glass">
+          <div class="timeline-track"></div>
+          <div class="timeline-step">
+            <div class="step-marker active">Q1</div>
+            <div class="step-content">
+              <h4>{{ lang.isArabic ? 'تطوير وتثبيت الهوية' : 'Product & Brand Setup' }}</h4>
+              <p>{{ lang.isArabic ? 'تجهيز حزمة SME وتخصيص قنوات التوزيع والامتثال للقوانين.' : 'Configuring the SME package, mapping distribution nodes, and achieving regulatory compliance.' }}</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-marker">Q2</div>
+            <div class="step-content">
+              <h4>{{ lang.isArabic ? 'التجربة التجريبية والإطلاق' : 'Pilot Program & Launch' }}</h4>
+              <p>{{ lang.isArabic ? 'إطلاق تجريبي في 3 محافظات رئيسية وبدء تسويق تيك توك.' : 'Initiating a pilot in 3 secondary governorates and deploying organic TikTok campaigns.' }}</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-marker">Q3</div>
+            <div class="step-content">
+              <h4>{{ lang.isArabic ? 'التوسع الجغرافي والأنظمة' : 'Full Geographic Rollout' }}</h4>
+              <p>{{ lang.isArabic ? 'التوسع في 10 محافظات وتفعيل شراكات المبيعات غير المباشرة.' : 'Scaling into 10 provinces and activating system integrator/partner programs.' }}</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-marker">Q4</div>
+            <div class="step-content">
+              <h4>{{ lang.isArabic ? 'التحسين والتنبؤ الذكي' : 'AI Optimization & Scaling' }}</h4>
+              <p>{{ lang.isArabic ? 'دمج التوصيات الذكية وتوسيع حصص السوق الرقمية السحابية.' : 'Integrating AI-driven recommendations and optimizing cloud marketplace margins.' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── S12: CONTACT ME ────────────────────────── -->
+      <div id="s12" class="content-section cta-section" appReveal>
+        <div class="cta-card glass interactive-card">
+          <div class="background"></div>
+          <div class="box box1"></div>
+          <div class="box box2"></div>
+          <div class="box box3"></div>
+          <div class="cta-inner">
+            <div class="cta-text-block">
+              <div class="section-badge" style="margin-bottom: 1rem;">{{ lang.isArabic ? 'تواصل معي' : 'Contact Me' }}</div>
+              <h2 class="cta-title">{{ lang.isArabic ? 'هل هذا التحليل ينطبق على مشروعك؟' : 'Does this analysis apply to your project?' }}</h2>
+              <p class="cta-desc">{{ lang.isArabic ? 'لنناقش كيف تُترجم هذه الرؤى إلى خطوات عملية تناسب عملياتك وأهدافك التجارية المحددة. الاستشارة الأولى مجانية.' : 'Let us discuss how to translate these insights into actionable steps tailored to your specific business goals and operations. First consultation is free.' }}</p>
+            </div>
+            <div class="cta-buttons">
+              <a href="https://wa.me/201000969003" target="_blank" class="cta-btn cta-btn--primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                {{ lang.isArabic ? 'واتساب' : 'WhatsApp' }}
+              </a>
+              <a href="mailto:muhammadkordy98@gmail.com" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                {{ lang.isArabic ? 'إيميل' : 'Email' }}
+              </a>
+              <a href="https://linkedin.com/in/mohammed-kordy-" target="_blank" class="cta-btn cta-btn--secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                {{ lang.isArabic ? 'لينكد إن' : 'LinkedIn' }}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="report-footer-note">
+          <p>{{ lang.isArabic ? 'هذا التقرير مُنشأ بشكل ديناميكي. التوقعات مبنية على خوارزميات داخلية ومصادر بيانات خارجية معتمدة.' : 'This report is dynamically generated. Projections are based on internal algorithms and verified external data sources.' }}</p>
+          <p>© {{ currentYear }} {{ lang.isArabic ? 'محمد كردي. جميع الحقوق محفوظة.' : 'Mohammed Kordy. All rights reserved.' }}</p>
+        </div>
+      </div>
+
+    </main>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- رفيقك الذكي، AI COMPANION MODAL -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="ai-modal-overlay" *ngIf="aiExplanationActive">
+  <div class="ai-modal-border"></div>
+  <div class="ai-modal glass" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <div class="ai-icon-glow">
+          <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;">
+            <defs><linearGradient id="mk-gold-ai" x1="0" y1="0" x2="80" y2="64"><stop offset="0" stop-color="#E7CF9E"/><stop offset="1" stop-color="#B8945A"/></linearGradient></defs>
+            <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="url(#mk-gold-ai)"/>
+            <path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="url(#mk-gold-ai)"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="ai-title">{{ lang.isArabic ? 'رفيقك الذكي' : 'AI Companion' }}</h3>
+          <span class="ai-subtitle">{{ lang.isArabic ? 'محلل الدخول للسوق' : 'GTM Strategy Analyst' }}</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" (click)="closeAi()" [attr.aria-label]="lang.isArabic ? 'إغلاق' : 'Close'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="ai-body">
+      <div class="chat-container" #chatContainer>
+        <div class="typing-indicator" *ngIf="isTyping">
+          <span></span><span></span><span></span>
+        </div>
+        <div *ngFor="let msg of chatMessages" class="chat-message" [class.user-msg]="msg.role === 'user'" [class.ai-msg]="msg.role === 'ai'">
+          <div class="msg-avatar">
+            <span *ngIf="msg.role === 'user'">{{ lang.isArabic ? 'أنت' : 'You' }}</span>
+            <svg *ngIf="msg.role === 'ai'" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;">
+              <path d="M 12 48 V 24 L 20 16 L 28 24 L 36 16 L 44 24 V 48 L 36 40 V 28 L 28 36 L 20 28 V 40 Z" fill="currentColor"/><path d="M 50 48 V 16 H 58 V 28 L 68 18 H 76 L 64 30 L 76 48 H 68 L 58 34 V 48 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="msg-content">
+            <div style="white-space: pre-wrap;">{{ msg.content }}</div>
+            <div *ngIf="msg.actions && !isTyping" class="msg-actions">
+              <button *ngFor="let act of msg.actions" class="msg-action-btn" (click)="handleAction(act)">
+                {{ act.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-footer">
+      <div class="chat-input-wrapper">
+        <input type="text" [(ngModel)]="chatInput" (keyup.enter)="sendMessage()" [attr.placeholder]="lang.isArabic ? 'اسأل سؤالاً حول التقرير...' : 'Ask a question about the report...'" [disabled]="isTyping" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+        <button class="chat-send-btn" (click)="sendMessage()" [disabled]="!chatInput.trim() || isTyping" [attr.aria-label]="lang.isArabic ? 'إرسال' : 'Send'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [attr.transform]="lang.isArabic ? 'rotate(180)' : ''"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
