@@ -70,8 +70,13 @@ export class LanguageService {
 
     try {
       // In Angular 14+, inject works if used in constructor or we can just use document for title/meta directly since we already have document
-      const title = lang === 'ar' ? 'محمد الكردي | ذكاء الأعمال واستراتيجيات السوق' : 'Muhammad Kordy | Business & Market Intelligence';
-      const desc = lang === 'ar' ? 'ذكاء الأعمال، أبحاث السوق، والاستراتيجيات التجارية. رؤى تنفيذية للمؤسسات والشركات وفرق القيادة.' : 'Business Intelligence, Market Research, and Commercial Strategy. Executive intelligence for institutions, brands, and leadership teams.';
+      // Both titles start with the name as people search it ("Muhammad Kordy" / "محمد كردي")
+      const title = lang === 'ar'
+        ? 'Muhammad Kordy | محمد كردي، دراسات جدوى وأبحاث سوق في السعودية والخليج'
+        : 'Muhammad Kordy | محمد كردي, Feasibility Studies & Market Research in Saudi Arabia';
+      const desc = lang === 'ar'
+        ? 'محمد كردي (Muhammad Kordy)، رئيس أبحاث السوق وذكاء الأعمال. دراسات جدوى وأبحاث سوق وتحليل منافسين ولوحات Power BI للمشاريع في السعودية والخليج، 347 دراسة في 5 أسواق عربية.'
+        : 'Muhammad Kordy (محمد كردي), Head of Market Research & Business Intelligence. Feasibility studies, market research, competitor analysis and Power BI dashboards for projects in Saudi Arabia and the Gulf, 347 studies across 5 Arab markets.';
       
       document.title = title;
       

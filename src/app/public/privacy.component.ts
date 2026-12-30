@@ -66,7 +66,8 @@ const AR: PolicySection[] = [
   { title: 'البيانات التي نجمعها', body: [
     'نموذج التواصل: الاسم، والشركة أو الجهة، والبريد الإلكتروني، ومجال الاستشارة، وإجاباتك عن أسئلة التشخيص، ورسالتك.',
     'طلب الدليل المجاني: بريدك الإلكتروني فقط.',
-    'تفضيلاتك على جهازك: لغة الموقع وبعض الإعدادات الوظيفية تُحفظ في متصفحك فقط، ولا نستخدم ملفات تعريف ارتباط للتتبع أو للإعلانات.',
+    'تفضيلاتك على جهازك: لغة الموقع وبعض الإعدادات الوظيفية تُحفظ في متصفحك فقط.',
+    'قياس استخدام الموقع: نستخدم أداة Microsoft Clarity لمعرفة الصفحات التي تُزار وأين يضغط الزوار، بصورة مجمّعة، حتى نحسّن الموقع. تضع الأداة ملفات تعريف ارتباط لهذا الغرض، وتُخفي ما تكتبه في الحقول. لا نستخدم ملفات تعريف ارتباط للإعلانات.',
   ] },
   { title: 'لماذا نستخدمها', body: [
     'للرد على طلبك، وإرسال الدليل الذي طلبته، وإعداد عرض مبدئي يناسب احتياجك.',
@@ -99,7 +100,8 @@ const EN: PolicySection[] = [
   { title: 'What we collect', body: [
     'Contact form: name, company or organization, email, area of consultation, your answers to the diagnostic questions, and your message.',
     'Free guide request: your email address only.',
-    'Preferences on your device: the site language and a few functional settings are kept in your browser only. No tracking or advertising cookies are used.',
+    'Preferences on your device: the site language and a few functional settings are kept in your browser only.',
+    'Site analytics: we use Microsoft Clarity to see, in aggregate, which pages are visited and where visitors click, so we can improve the site. It sets cookies for this purpose and masks what you type into form fields. No advertising cookies are used.',
   ] },
   { title: 'Why we use it', body: [
     'To reply to your request, send the guide you asked for, and prepare an initial proposal that fits your needs.',

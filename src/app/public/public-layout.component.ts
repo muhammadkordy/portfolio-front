@@ -1030,6 +1030,11 @@ export class PublicLayoutComponent {
   stickyCtaClosed = signal(false);
   menuOpen = signal(false);
 
+  constructor() {
+    // Microsoft Clarity visitor analytics: public pages only (never the admin area), browser only.
+    if (isPlatformBrowser(this.platformId)) loadClarity('101csyg5utd');
+  }
+
   activeSection = signal<string>('home');
 
   setActive(section: string) {
@@ -1116,4 +1121,16 @@ export class PublicLayoutComponent {
     // Small delay so the overlay closes smoothly before scrolling
     setTimeout(() => this.navigate(id, ev), 350);
   }
+}
+
+/** Loads Microsoft Clarity once. Clarity masks what visitors type into form fields by default. */
+function loadClarity(id: string): void {
+  const w = window as unknown as { clarity?: ((...a: unknown[]) => void) & { q?: unknown[] } };
+  if (w.clarity) return;
+  const fn = ((...a: unknown[]) => { (fn.q = fn.q || []).push(a); }) as ((...a: unknown[]) => void) & { q?: unknown[] };
+  w.clarity = fn;
+  const t = document.createElement('script');
+  t.async = true;
+  t.src = 'https://www.clarity.ms/tag/' + id;
+  document.head.appendChild(t);
 }

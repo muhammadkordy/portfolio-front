@@ -46,6 +46,7 @@
   <div class="hero-stage">
     
     <div class="hero-content">
+      <p class="hero-eyebrow hero-anim">{{ lang.isArabic ? 'دراسات جدوى وأبحاث سوق للمشاريع في السعودية والخليج' : 'Feasibility studies & market research for projects in Saudi Arabia and the Gulf' }}</p>
       <h1 class="hero-title" [class.ar-calligraphy]="lang.isArabic">
         <span class="ht-row"><span class="ht-word ht-word--a" [class.ar-write-reveal]="lang.isArabic">{{ 'hero.name1' | translate }}</span></span>
         <span class="ht-row"><span class="ht-word ht-word--b" [class.ar-write-reveal]="lang.isArabic" [class.ar-write-delay]="lang.isArabic">{{ 'hero.name2' | translate }} {{ 'hero.name3' | translate }}</span></span>
@@ -59,11 +60,11 @@
         <button type="button" class="btn btn--ghost-gold" (click)="scrollTo('reports')">{{ 'hero.ctaWork' | translate }}</button>
         <a class="hero-cv" href="/assets/Muhammad_Kordy_CV.pdf" (click)="downloadCV($event)">{{ 'hero.ctaCv' | translate }}</a>
       </div>
-      <button type="button" class="hero-check hero-anim delay-3" (click)="checkOpen.set(true)">
-        <span class="hc-dot" aria-hidden="true"></span>
-        <span>{{ lang.isArabic ? 'مش متأكد تبدأ بإيه؟' : 'Not sure where to start?' }}</span>
-        <b>{{ lang.isArabic ? 'اعرف خطوتك الأولى في 30 ثانية ←' : 'Find your first step in 30 seconds →' }}</b>
-      </button>
+      <nav class="hero-chips hero-anim delay-3" [attr.aria-label]="lang.isArabic ? 'الخدمات' : 'Services'">
+        <a routerLink="/services/feasibility-study-saudi-arabia">{{ lang.isArabic ? 'دراسة جدوى' : 'Feasibility study' }}</a>
+        <a routerLink="/services/market-research-saudi-arabia">{{ lang.isArabic ? 'بحث سوق' : 'Market research' }}</a>
+        <a routerLink="/services/power-bi-dashboards">{{ lang.isArabic ? 'لوحات Power BI' : 'Power BI dashboards' }}</a>
+      </nav>
 
 
     </div>
@@ -121,6 +122,20 @@
         <span class="tw-role" *ngIf="c.roleAr">{{ lang.isArabic ? c.roleAr : c.roleEn }}</span>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- ============= 30-SECOND CHECK BAND ============= -->
+<section class="qb" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
+  <div class="container">
+    <button type="button" class="qb-card" (click)="checkOpen.set(true)">
+      <span class="qb-timer" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="qb-arc" cx="22" cy="22" r="19"/></svg><b dir="ltr">30</b></span>
+      <span class="qb-text">
+        <small>{{ lang.isArabic ? 'مش متأكد تبدأ منين؟' : 'Not sure where to start?' }}</small>
+        <strong>{{ lang.isArabic ? '3 أسئلة في 30 ثانية تقولك خطوتك الأولى، قبل ما تدفع أي حاجة.' : '3 questions in 30 seconds tell you your first step, before you pay anything.' }}</strong>
+      </span>
+      <span class="qb-go">{{ lang.isArabic ? 'ابدأ الاختبار ←' : 'Start the check →' }}</span>
+    </button>
   </div>
 </section>
 

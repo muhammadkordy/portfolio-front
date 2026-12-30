@@ -1113,11 +1113,37 @@
 }
 @media (prefers-reduced-motion: reduce) { .tw-card { opacity: 1; transform: none; transition: none; } .tw-card::after { animation: none; display: none; } }
 
-/* "Your first step in 30 seconds" prompt under the hero buttons */
-.hero-check { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 22px; padding: 10px 16px; border-radius: 999px;
-  border: 1px dashed rgba(216,185,120,.45); background: rgba(216,185,120,.06); color: rgba(214,226,240,.8); font: inherit; font-size: .95rem; cursor: pointer; transition: border-color .2s, background .2s; text-align: start; }
-.hero-check b { color: #E9D08C; font-weight: 700; }
-.hero-check:hover { border-style: solid; border-color: #D8B978; background: rgba(216,185,120,.12); }
-.hc-dot { width: 8px; height: 8px; border-radius: 50%; background: #19E3C1; box-shadow: 0 0 0 0 rgba(25,227,193,.6); animation: hcPulse 2s infinite; }
-@keyframes hcPulse { 70% { box-shadow: 0 0 0 10px rgba(25,227,193,0); } 100% { box-shadow: 0 0 0 0 rgba(25,227,193,0); } }
-@media (max-width: 640px) { .hero-check { border-radius: 16px; width: 100%; justify-content: center; } }
+/* "Your first step in 30 seconds" band under the logo wall */
+.qb { padding: 0 0 clamp(30px, 4vw, 52px); }
+.qb-card { position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); padding: clamp(18px, 2.6vw, 26px) clamp(18px, 3vw, 34px);
+  border-radius: 22px; border: 1px solid rgba(233,208,140,.35); cursor: pointer; text-align: start; font: inherit; color: inherit;
+  background: radial-gradient(120% 160% at 0% 50%, rgba(233,208,140,.16), transparent 55%), radial-gradient(90% 140% at 100% 50%, rgba(25,227,193,.09), transparent 60%), #0C1220;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35); transition: transform .3s, border-color .3s, box-shadow .3s; }
+.qb-card:hover, .qb-card:focus-visible { transform: translateY(-3px); border-color: #E9D08C; box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 4px rgba(233,208,140,.08); outline: none; }
+.qb-timer { position: relative; flex: none; width: 64px; height: 64px; display: grid; place-items: center; }
+.qb-timer svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.qb-timer circle { fill: none; stroke: rgba(233,208,140,.18); stroke-width: 3; }
+.qb-timer .qb-arc { stroke: #E9D08C; stroke-linecap: round; stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: qbArc 6s linear infinite; }
+@keyframes qbArc { 0% { stroke-dashoffset: 0; } 85%, 100% { stroke-dashoffset: 119.4; } }
+.qb-timer b { color: #F6E3B8; font-size: 1.3rem; font-weight: 700; }
+.qb-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.qb-text small { color: #19E3C1; font-weight: 600; font-size: .9rem; }
+.qb-text strong { color: #fff; font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.25rem); line-height: 1.6; }
+.qb-go { flex: none; display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 800; color: #0A0F1A; background: linear-gradient(135deg, #E9D08C, #C9A25E); }
+@media (max-width: 720px) { .qb-card { flex-wrap: wrap; } .qb-timer { width: 52px; height: 52px; } .qb-text { flex: 1 1 calc(100% - 80px); } .qb-go { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .qb-timer .qb-arc { animation: none; } }
+
+/* Hero: one line saying what I do (above the name) and three service shortcuts (under the buttons) */
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 0 var(--gutter); color: #E9D08C; font-weight: 600; font-size: clamp(.95rem, 1.3vw, 1.12rem); line-height: 1.6; }
+.hero-eyebrow::after { content: ''; flex: none; width: 34px; height: 1.5px; background: linear-gradient(270deg, transparent, #E9D08C); }
+[dir=rtl] .hero-eyebrow::after { background: linear-gradient(90deg, transparent, #E9D08C); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: -1.1rem 0 1.6rem; padding: 0 var(--gutter); }
+.hero-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(233,208,140,.35); background: rgba(233,208,140,.06);
+  color: #F4EEDF; font-size: .92rem; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
+.hero-chips a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #19E3C1; }
+.hero-chips a:hover, .hero-chips a:focus-visible { border-color: #E9D08C; background: rgba(233,208,140,.14); transform: translateY(-2px); outline: none; }
+@media (max-width: 640px) {
+  .hero-eyebrow { display: block; font-size: .92rem; }
+  .hero-eyebrow::after { display: none; }
+  .hero-chips { justify-content: center; }
+}
