@@ -179,7 +179,7 @@ export const en: Record<string, any> = {
     items: [
       { q: 'How do I pay, and can I pay inside Saudi Arabia?', a: 'Yes. You can pay by a local transfer inside the Kingdom to a Saudi account we send you, by international bank transfer, or by InstaPay from Egypt. You receive an invoice for every payment.' },
       { q: 'Is there a written contract?', a: 'Yes. Before we start you receive a written proposal with the scope, deliverables, timeline and price, and nothing starts until you approve it.' },
-      { q: 'How long does a study take?', a: 'Market research reports usually take 7 to 14 days, full feasibility studies 3 to 4 weeks, and Power BI dashboards depend on the data. The timeline is written in the proposal.' },
+      { q: 'How long does a study take?', a: 'It depends on the scope and your decision date. If you are in a hurry, tell me your deadline on the first call and I plan the work around it. The timeline is written in the proposal before you commit.' },
       { q: 'Is my data safe?', a: 'Yes. An NDA can be signed before you share any data, your data is never shared with third parties, and names and figures are altered in any sample shown later.' },
       { q: 'How do we work together if I am in Saudi Arabia?', a: 'Fully remote: video meetings on Riyadh time, day-to-day contact on WhatsApp or email, and reports in Arabic and English.' },
       { q: 'Where do the numbers come from?', a: 'From official sources such as the Saudi Central Bank (SAMA), GASTAT and sector regulators, and from field research and surveys when needed. Every figure in the report is sourced.' },

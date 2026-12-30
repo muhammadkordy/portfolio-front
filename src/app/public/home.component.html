@@ -106,26 +106,21 @@
 <!-- ============= TRUST WALL: organizations I have worked with ============= -->
 <section class="tw" [dir]="lang.isArabic ? 'rtl' : 'ltr'">
   <div class="container">
-    <div class="tw-frame">
-      <span class="tw-c tw-c--tl"></span><span class="tw-c tw-c--tr"></span><span class="tw-c tw-c--bl"></span><span class="tw-c tw-c--br"></span>
-      <div class="tw-label">
-        <b>{{ lang.isArabic ? 'جهات عملت معها' : 'Organizations I have worked with' }}</b>
-        <span>{{ lang.isArabic ? '347 دراسة · 5 أسواق' : '347 studies · 5 markets' }}</span>
-      </div>
-      <div class="tw-viewport">
-        <div class="tw-track">
-          <ng-container *ngFor="let round of [0, 1]">
-            <div class="tw-cell" *ngFor="let c of clientLogos" [attr.aria-hidden]="round === 1" [attr.tabindex]="round === 0 ? 0 : -1" [title]="c.name">
-              <div class="tw-logo">
-                <img *ngIf="c.src && !c.failed" [src]="c.src" [alt]="round === 0 ? c.name : ''" [style.height.px]="c.h" loading="eager" decoding="async" (error)="logoFailed(c)">
-                <span *ngIf="!c.src || c.failed" class="tw-name">{{ lang.isArabic && c.name_ar ? c.name_ar : c.name }}</span>
-              </div>
-              <span class="tw-role" *ngIf="c.roleAr">{{ lang.isArabic ? c.roleAr : c.roleEn }}</span>
-            </div>
-          </ng-container>
-        </div>
-      </div>
+    <div class="tw-head">
+      <span class="tw-line" aria-hidden="true"></span>
+      <p><b>{{ lang.isArabic ? 'جهات وثقت في أرقامي' : 'Organizations that trusted my numbers' }}</b><small>{{ lang.isArabic ? '347 دراسة · 5 أسواق' : '347 studies · 5 markets' }}</small></p>
+      <span class="tw-line" aria-hidden="true"></span>
     </div>
+    <ul class="tw-grid" appReveal>
+      <li class="tw-card" *ngFor="let c of clientLogos; let i = index" [style.--i]="i" tabindex="0" [title]="c.name" (pointermove)="spotLogo($event)">
+        <span class="tw-glow" aria-hidden="true"></span>
+        <div class="tw-logo">
+          <img *ngIf="c.src && !c.failed" [src]="c.src" [alt]="c.name" [style.height.px]="c.h" loading="eager" decoding="async" (error)="logoFailed(c)">
+          <span *ngIf="!c.src || c.failed" class="tw-name">{{ lang.isArabic && c.name_ar ? c.name_ar : c.name }}</span>
+        </div>
+        <span class="tw-role" *ngIf="c.roleAr">{{ lang.isArabic ? c.roleAr : c.roleEn }}</span>
+      </li>
+    </ul>
   </div>
 </section>
 

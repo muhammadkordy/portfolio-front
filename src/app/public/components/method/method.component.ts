@@ -6,7 +6,7 @@ interface Branch { q: string; leaves: string[] }
 /**
  * "How I think": the problem-solving method the big strategy firms use
  * (issue tree, hypothesis-driven work, MECE, answer first), shown on a live issue tree,
- * plus the four-week delivery rhythm. Replaces the old 01–04 process strip.
+ * plus the four delivery stages (no fixed durations: timing follows the client's decision date). Replaces the old 01–04 process strip.
  */
 @Component({
   selector: 'app-method',
@@ -193,15 +193,15 @@ export class MethodComponent implements OnInit, OnDestroy {
 
   weeks() {
     return this.lang.isArabic ? [
-      { when: 'الأسبوع 1', title: 'تحديد السؤال', out: 'شجرة الأسئلة والفرضيات معتمدة منك' },
-      { when: 'الأسبوع 2', title: 'جمع البيانات', out: 'مصادر رسمية + بحث ميداني عند الحاجة' },
-      { when: 'الأسبوع 3', title: 'التحليل والنمذجة', out: 'نموذج مالي وسيناريوهات قابلة للتعديل' },
-      { when: 'الأسبوع 4', title: 'التوصية والعرض', out: 'تقرير + عرض تنفيذي + جلسة نقاش' },
+      { when: 'المرحلة 1', title: 'تحديد السؤال', out: 'شجرة الأسئلة والفرضيات معتمدة منك' },
+      { when: 'المرحلة 2', title: 'جمع البيانات', out: 'مصادر رسمية + بحث ميداني عند الحاجة' },
+      { when: 'المرحلة 3', title: 'التحليل والنمذجة', out: 'نموذج مالي وسيناريوهات قابلة للتعديل' },
+      { when: 'المرحلة 4', title: 'التوصية والعرض', out: 'تقرير + عرض تنفيذي + جلسة نقاش' },
     ] : [
-      { when: 'Week 1', title: 'Frame the question', out: 'Issue tree and hypotheses you sign off' },
-      { when: 'Week 2', title: 'Gather the data', out: 'Official sources + field research if needed' },
-      { when: 'Week 3', title: 'Analyse and model', out: 'Financial model and editable scenarios' },
-      { when: 'Week 4', title: 'Recommend and present', out: 'Report + executive deck + review session' },
+      { when: 'Stage 1', title: 'Frame the question', out: 'Issue tree and hypotheses you sign off' },
+      { when: 'Stage 2', title: 'Gather the data', out: 'Official sources + field research if needed' },
+      { when: 'Stage 3', title: 'Analyse and model', out: 'Financial model and editable scenarios' },
+      { when: 'Stage 4', title: 'Recommend and present', out: 'Report + executive deck + review session' },
     ];
   }
 

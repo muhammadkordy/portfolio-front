@@ -68,7 +68,7 @@ import { QuickCheckComponent } from '../components/quick-check/quick-check.compo
             <li><span dir="ltr">{{ (i + 1).toString().padStart(2, '0') }}</span><p>{{ x }}</p></li>
           }
         </ol>
-        <p class="sp-weeks"><b>{{ lang.isArabic ? 'المدة:' : 'Timeline:' }}</b> {{ lang.isArabic ? s.weeksAr : s.weeksEn }}</p>
+        <p class="sp-weeks"><b>{{ lang.isArabic ? 'المدة:' : 'Timeline:' }}</b> {{ lang.isArabic ? 'نتفق عليها حسب احتياجك وموعد قرارك، ولو مستعجل أقدر أسلّم أسرع. تُكتب بوضوح في العرض.' : 'Set around your need and your decision date; if you are in a hurry I can deliver faster. It is written in the proposal.' }}</p>
         <p class="sp-price">{{ lang.isArabic
           ? 'السعر يتحدد حسب النطاق، وتستلمه في عرض مكتوب بسعر نهائي بالريال أو بعملتك قبل أن تلتزم بشيء.'
           : 'The price depends on the scope. You get it in a written proposal with a fixed price, in riyals or your currency, before you commit to anything.' }}</p>

@@ -52,7 +52,7 @@ interface Step { id: string; ar: string; en: string; opts: Opt[]; }
           <p>{{ lang.isArabic ? r.introAr : r.introEn }}</p>
           <div class="qc-facts">
             <div><small>{{ lang.isArabic ? 'السؤال الذي نجيبه' : 'The question we answer' }}</small><b>{{ lang.isArabic ? r.qAr : r.qEn }}</b></div>
-            <div><small>{{ lang.isArabic ? 'المدة المعتادة' : 'Usual timeline' }}</small><b>{{ lang.isArabic ? r.weeksAr : r.weeksEn }}</b></div>
+            <div><small>{{ lang.isArabic ? 'المدة' : 'Timeline' }}</small><b>{{ lang.isArabic ? 'حسب موعد قرارك، ونسرّع لو مستعجل' : 'Set by your decision date; faster if you are in a hurry' }}</b></div>
             <div><small>{{ lang.isArabic ? 'أرقامك' : 'Your numbers' }}</small><b>{{ dataNote() }}</b></div>
           </div>
           <div class="qc-acts">

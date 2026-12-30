@@ -768,10 +768,18 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     { name: 'Mehalla Home', src: '/assets/clients/mehalla.png', h: 40, roleAr: 'علامة تحت مظلة ECH', roleEn: 'A brand under ECH' },
     { name: 'Mashroo3k (BSS Group)', src: '/assets/clients/mashroo3k.svg', h: 24,
       roleAr: '347 دراسة جدوى وبحث سوق', roleEn: '347 feasibility and market studies' },
-    { name: 'MIX & MATCH', src: '/assets/clients/mix-and-match.png', h: 34 },
+    { name: 'MIX & MATCH', src: '/assets/clients/mix-and-match.png', h: 34, roleAr: 'مشروع مستقل (فريلانس)', roleEn: 'Freelance project' },
   ];
 
   logoFailed(c: { failed?: boolean }): void { c.failed = true; }
+
+  /** Moves the gold spotlight inside a logo plate to follow the cursor. */
+  spotLogo(e: PointerEvent): void {
+    const el = e.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }
 
   certifications: Certification[] = [
     { title: 'Power BI Engineer Track', issuer: 'MCIT · 2025' },

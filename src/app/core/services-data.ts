@@ -15,7 +15,6 @@ export interface ServiceInfo {
   forAr: string[]; forEn: string[];
   getAr: string[]; getEn: string[];
   stepsAr: string[]; stepsEn: string[];
-  weeksAr: string; weeksEn: string;
   faq: ServiceFaq[];
   sample?: string; sampleAr?: string; sampleEn?: string;
 }
@@ -53,8 +52,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['Demand and revenue estimates from real market figures', 'Detailed start-up capital and monthly costs', 'Break-even point and payback period', 'Three scenarios: conservative, expected and optimistic', 'A plain recommendation: go, adjust the plan, or stop'],
     stepsAr: ['مكالمة مجانية نفهم فيها الفكرة والمدينة والميزانية', 'جمع أرقام السوق والأسعار والتكاليف من مصادرها', 'بناء النموذج المالي والسيناريوهات الثلاثة', 'جلسة نراجع فيها النتيجة والتوصية معًا'],
     stepsEn: ['A free call to understand the idea, the city and the budget', 'Collecting market, price and cost figures from their sources', 'Building the financial model and the three scenarios', 'A session to go through the result and recommendation together'],
-    weeksAr: 'من 3 إلى 4 أسابيع عادةً، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 3 to 4 weeks, confirmed in the written proposal',
     faq: [
       { qAr: 'هل تصلح الدراسة للتقديم لجهة تمويل؟', aAr: 'نعم. تستلم الدراسة بصيغة واضحة مع النموذج المالي، ويمكن تجهيز عرض مختصر للممول أو الشريك.', qEn: 'Can I submit the study to a funder?', aEn: 'Yes. You receive the study with the financial model, and a short deck for the funder or partner can be prepared.' },
       { qAr: 'ماذا لو قالت الدراسة إن المشروع لن يربح؟', aAr: 'هذا أفضل ما يمكن أن تعرفه قبل الدفع. أقول لك السبب، وما الذي يجب تعديله ليصبح المشروع مربحًا إن كان ذلك ممكنًا.', qEn: 'What if the study says the project won’t make money?', aEn: 'That is the best thing to learn before you pay. I tell you why, and what would need to change for it to work, if that is possible.' },
@@ -79,8 +76,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['Total and addressable market size', 'Customer segments and what makes them buy', 'Going prices and what customers will accept', 'The most promising cities and channels', 'Opportunities and risks, ranked by priority'],
     stepsAr: ['مكالمة مجانية نحدد فيها السؤال والسوق المستهدف', 'جمع البيانات من ساما والهيئة العامة للإحصاء والمصادر الرسمية', 'حساب حجم السوق وتقسيم الشرائح والتحقق من الأرقام', 'تقرير مختصر بالنتائج وجلسة لمناقشتها'],
     stepsEn: ['A free call to set the question and the target market', 'Collecting data from SAMA, GASTAT and official sources', 'Sizing the market, segmenting it and checking the figures', 'A concise report and a session to discuss it'],
-    weeksAr: 'من أسبوع إلى أسبوعين عادةً، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 1 to 2 weeks, confirmed in the written proposal',
     faq: [
       { qAr: 'من أين تأتي الأرقام؟', aAr: 'من مصادر رسمية مثل البنك المركزي السعودي (ساما) والهيئة العامة للإحصاء، ومن تقارير القطاع والسوق مباشرة. كل رقم مذكور معه مصدره.', qEn: 'Where do the numbers come from?', aEn: 'From official sources such as SAMA and GASTAT, sector reports and the market itself. Every figure comes with its source.' },
       { qAr: 'هل يشمل البحث استبيانًا للعملاء؟', aAr: 'يمكن إضافته حسب الحاجة. نقرر ذلك في المكالمة الأولى بناءً على السؤال الذي تريد إجابته.', qEn: 'Does it include a customer survey?', aEn: 'It can be added if needed. We decide in the first call, based on the question you need answered.' },
@@ -105,8 +100,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['A map of direct and indirect competitors', 'Price, offer and service comparison', 'Strengths and weaknesses of each competitor', 'Gaps in the market you can fill'],
     stepsAr: ['مكالمة مجانية نحدد فيها المنافسين والسؤال', 'جمع الأسعار والعروض والحضور الرقمي لكل منافس', 'مقارنة منظمة وتحديد الفجوات', 'توصيات عملية وجلسة لمناقشتها'],
     stepsEn: ['A free call to set the competitors and the question', 'Collecting prices, offers and digital presence for each competitor', 'A structured comparison and the gaps', 'Practical recommendations and a session to discuss them'],
-    weeksAr: 'من أسبوع إلى 10 أيام عادةً، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 7 to 10 days, confirmed in the written proposal',
     faq: [
       { qAr: 'كم منافسًا يشمل التحليل؟', aAr: 'عادةً من 5 إلى 10 منافسين مباشرين وغير مباشرين، ويتحدد العدد حسب السوق وحجم المشروع.', qEn: 'How many competitors are covered?', aEn: 'Usually 5 to 10 direct and indirect competitors, depending on the market and the project.' },
       ...COMMON_FAQ,
@@ -130,8 +123,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['Which cities and segments to start with', 'The right channels and how to split the budget', 'Marketing messages for each segment', 'A phased plan with measurable targets'],
     stepsAr: ['مكالمة مجانية نفهم فيها المنتج والهدف والميزانية', 'تحليل السوق والعملاء والقنوات', 'بناء الخطة المرحلية والأهداف', 'جلسة تسليم مع فريقك'],
     stepsEn: ['A free call to understand the product, the goal and the budget', 'Analysing the market, customers and channels', 'Building the phased plan and targets', 'A handover session with your team'],
-    weeksAr: 'من أسبوعين إلى 3 أسابيع عادةً، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 2 to 3 weeks, confirmed in the written proposal',
     faq: [
       { qAr: 'هل تنفذ الحملات بنفسك؟', aAr: 'لا. أبني الخطة والأهداف ومؤشرات المتابعة، وفريقك أو وكالتك ينفذان، وأستطيع متابعة النتائج معكم.', qEn: 'Do you run the campaigns yourself?', aEn: 'No. I build the plan, targets and tracking; your team or agency runs it, and I can follow the results with you.' },
       ...COMMON_FAQ,
@@ -155,8 +146,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['A KPI dashboard connected to your data', 'Sales, margins and discounts in one place', 'Comparisons with last month, last year and targets', 'Training for your team'],
     stepsAr: ['مكالمة مجانية نحدد فيها الأسئلة التي يجب أن تجيبها اللوحة', 'مراجعة بياناتك وتنظيفها وكشف أخطائها', 'بناء اللوحة والمؤشرات', 'تسليم وتدريب فريقك'],
     stepsEn: ['A free call to set the questions the dashboard must answer', 'Reviewing and cleaning your data, and flagging its errors', 'Building the dashboard and KPIs', 'Handover and team training'],
-    weeksAr: 'من أسبوعين إلى 4 أسابيع عادةً حسب حالة البيانات، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 2 to 4 weeks depending on the data, confirmed in the written proposal',
     faq: [
       { qAr: 'هل تحتاج بياناتي أن تكون منظمة؟', aAr: 'لا. جزء من العمل هو مراجعة البيانات وتنظيفها، وأرسل لك قائمة بكل مشكلة أجدها فيها.', qEn: 'Does my data need to be clean?', aEn: 'No. Reviewing and cleaning the data is part of the work, and you get a list of every problem I find.' },
       ...COMMON_FAQ,
@@ -180,8 +169,6 @@ export const SERVICES: ServiceInfo[] = [
     getEn: ['A financial model you can open and edit', 'Commercial budget and monthly sales targets', 'The KPIs to track', 'A deck ready for investors or management'],
     stepsAr: ['مكالمة مجانية نفهم فيها الهدف ومن سيقرأ الخطة', 'مراجعة أرقامك الحالية وافتراضات السوق', 'بناء النموذج المالي والميزانية والعرض', 'جلسة نراجع فيها كل رقم معًا'],
     stepsEn: ['A free call to understand the goal and who will read the plan', 'Reviewing your current numbers and market assumptions', 'Building the model, budget and deck', 'A session to go through every number together'],
-    weeksAr: 'من أسبوعين إلى 3 أسابيع عادةً، وتتحدد بدقة في العرض المكتوب',
-    weeksEn: 'Usually 2 to 3 weeks, confirmed in the written proposal',
     faq: [...COMMON_FAQ],
   },
 ];
