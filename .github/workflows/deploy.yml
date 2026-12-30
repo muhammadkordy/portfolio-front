@@ -3,7 +3,7 @@
 # from the Actions tab).
 #
 # One-time setup: GitHub repo, Settings, Secrets and variables, Actions, New repository secret:
-#   FTP_PASSWORD    the FTP password (hosting control panel, Deploy, FTP / SFTP access)
+#   FTPPASSWORD (or FTP_PASSWORD)  the FTP password (hosting control panel, Deploy, FTP / SFTP access)
 # The server, user name and folder below are not secret and come from the same page.
 name: Deploy website
 
@@ -47,7 +47,7 @@ jobs:
         with:
           server: site70119.siteasp.net
           username: site70119
-          password: ${{ secrets.FTP_PASSWORD }}
+          password: ${{ secrets.FTP_PASSWORD || secrets.FTPPASSWORD }}
           protocol: ftps
           local-dir: ./dist/frontend/browser/
           server-dir: /wwwroot/
