@@ -2,11 +2,9 @@
 # every time something is pushed to the main branch (or when started by hand
 # from the Actions tab).
 #
-# One-time setup — GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
-#   FTP_SERVER      e.g. site12345.siteasp.net   (from the hosting control panel → Deploy / FTP)
-#   FTP_USERNAME    the FTP user name
-#   FTP_PASSWORD    the FTP password
-#   FTP_REMOTE_DIR  the website folder on the server, e.g. /wwwroot/   (must end with /)
+# One-time setup: GitHub repo, Settings, Secrets and variables, Actions, New repository secret:
+#   FTP_PASSWORD    the FTP password (hosting control panel, Deploy, FTP / SFTP access)
+# The server, user name and folder below are not secret and come from the same page.
 name: Deploy website
 
 on:
@@ -47,12 +45,12 @@ jobs:
       - name: Upload to the hosting (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: site70119.siteasp.net
+          username: site70119
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/frontend/browser/
-          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          server-dir: /wwwroot/
           # only changed files are uploaded; files the hosting keeps for itself stay untouched
           exclude: |
             **/*.map
