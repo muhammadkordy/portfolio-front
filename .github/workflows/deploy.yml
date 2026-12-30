@@ -1,0 +1,58 @@
+# Builds the Angular site and uploads it to the runasp.net hosting by FTP
+# every time something is pushed to the main branch (or when started by hand
+# from the Actions tab).
+#
+# One-time setup — GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
+#   FTP_SERVER      e.g. site12345.siteasp.net   (from the hosting control panel → Deploy / FTP)
+#   FTP_USERNAME    the FTP user name
+#   FTP_PASSWORD    the FTP password
+#   FTP_REMOTE_DIR  the website folder on the server, e.g. /wwwroot/   (must end with /)
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci --legacy-peer-deps
+
+      - name: Build the production site
+        run: npx ng build --configuration production
+
+      - name: Check the build output
+        run: |
+          test -f dist/frontend/browser/index.csr.html || test -f dist/frontend/browser/index.html
+          test -f dist/frontend/browser/web.config
+          du -sh dist/frontend/browser
+
+      - name: Upload to the hosting (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/frontend/browser/
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          # only changed files are uploaded; files the hosting keeps for itself stay untouched
+          exclude: |
+            **/*.map
