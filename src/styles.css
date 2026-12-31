@@ -92,6 +92,21 @@
   font-display: swap;
 }
 
+/* English letters in headings and labels: Thmanyah Sans Bold */
+@font-face {
+  font-family: 'mkLatin';
+  src: url('/assets/fonts/thmanyah%20typeface/thmanyahsans/woff2/thmanyahsans-Bold.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-007E, U+00A0-00FF, U+2010-2027, U+2030-205E;
+}
+/* Numbers: Thmanyah Serif Display Bold, a different look from the letters */
+@font-face {
+  font-family: 'mkNum';
+  src: url('/assets/fonts/thmanyah%20typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0660-0669, U+06F0-06F9;
+}
+
 :root {
   /* ---- Cosmic base ---- */
   --bg:           #07090F;   /* near-black base */
@@ -135,8 +150,8 @@
 
   /* Typography */
   --font-sans:    'Open Sans', 'Thmanyah Serif Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-head:    'Space Grotesk', 'Thmanyah Serif Text', 'Helvetica Neue', 'Open Sans', sans-serif;
-  --font-mono:    'IBM Plex Mono', 'Thmanyah Serif Text', 'IBM Plex Sans', monospace;
+  --font-head:    'mkNum', 'mkLatin', 'Space Grotesk', 'Thmanyah Serif Text', 'Helvetica Neue', 'Open Sans', sans-serif;
+  --font-mono:    'mkNum', 'mkLatin', 'IBM Plex Mono', 'Thmanyah Serif Text', 'IBM Plex Sans', monospace;
   --font-serif:   'Cormorant Garamond', 'Thmanyah Serif Text', 'Times New Roman', serif;
 
   /* Layout */
@@ -1077,12 +1092,12 @@ p  { margin: 0; color: var(--ink-soft); }
 }
 
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
-  font-family: 'Thmanyah Serif Text', 'Space Grotesk', sans-serif;
+  font-family: 'mkNum', 'mkLatin', 'Thmanyah Serif Text', 'Space Grotesk', sans-serif;
   letter-spacing: 0;
 }
 
 [dir="rtl"] .eyebrow {
-  font-family: 'Thmanyah Serif Text', 'IBM Plex Mono', monospace;
+  font-family: 'mkNum', 'mkLatin', 'Thmanyah Serif Text', 'IBM Plex Mono', monospace;
   letter-spacing: 0.1em;
 }
 
@@ -1140,7 +1155,7 @@ p  { margin: 0; color: var(--ink-soft); }
 
 /* Form fields */
 [dir="rtl"] .field label {
-  font-family: 'Thmanyah Serif Text', 'IBM Plex Mono', monospace;
+  font-family: 'mkNum', 'mkLatin', 'Thmanyah Serif Text', 'IBM Plex Mono', monospace;
 }
 
 /* Scroll progress: anchor to right in RTL */

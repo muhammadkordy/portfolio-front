@@ -12,7 +12,7 @@ import { LanguageService } from '../../../core/language.service';
     <div class="nt" [class.nt--light]="light" [attr.dir]="lang.isArabic ? 'rtl' : 'ltr'">
       <div class="container">
         <button type="button" class="nt-btn" (click)="go()">
-          <span class="nt-k">{{ lang.isArabic ? 'بعد قليل' : 'Coming up' }} · <span dir="ltr">0{{ next }}</span> {{ lang.isArabic ? nextAr : nextEn }}</span>
+          <span class="nt-k">{{ lang.isArabic ? 'التالي:' : 'Next:' }} {{ lang.isArabic ? nextAr : nextEn }}</span>
           <span class="nt-q">{{ lang.isArabic ? qAr : qEn }}</span>
           <span class="nt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
         </button>

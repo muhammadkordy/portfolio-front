@@ -56,6 +56,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://muhammed-kordy.runasp.net/#person",
       "name": "Muhammad Kordy",
       "alternateName": ["محمد كردي", "Mohammed Kordy", "Muhammed Kordy", "Mohamed Kordy", "Muhammad Kordy Moustafa", "محمد كردي مصطفى"],
       "jobTitle": "Head of Market Research & Business Intelligence",
@@ -82,6 +83,7 @@
         "Commercial Strategy", "Go-To-Market Strategy", "Financial Modeling",
         "Executive Reporting", "Consumer Insights", "Performance Analytics"
       ],
+      "knowsLanguage": ["ar", "en"],
       "sameAs": [
         "https://www.linkedin.com/in/mohammed-kordy-/",
         "https://github.com/muhammadkordy"
@@ -90,21 +92,33 @@
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      "name": "Muhammad Kordy, Strategic Business Intelligence",
+      "@id": "https://muhammed-kordy.runasp.net/#service",
+      "name": "Muhammad Kordy | Feasibility Studies & Market Research for Saudi Arabia and the Gulf",
+      "alternateName": "محمد كردي | دراسات جدوى وأبحاث سوق في السعودية والخليج",
       "url": "https://muhammed-kordy.runasp.net",
+      "founder": { "@id": "https://muhammed-kordy.runasp.net/#person" },
       "telephone": "+201000969003",
-      "priceRange": "تنافسي",
-      "description": "خدمات ذكاء الأعمال، أبحاث السوق، دراسات الجدوى، والتحليل التنافسي للمؤسسات في مصر والسعودية والإمارات.",
-      "areaServed": ["Egypt", "Saudi Arabia", "UAE", "Gulf Region"],
+      "email": "muhammadkordy98@gmail.com",
+      "priceRange": "حسب نطاق المشروع",
+      "description": "دراسات جدوى، أبحاث سوق وحجم السوق، تحليل منافسين، خطط دخول السوق، لوحات Power BI، وخطط عمل وميزانيات لأصحاب المشاريع في السعودية والخليج، مبنية على بيانات رسمية مع ذكر مصدر كل رقم.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+      "areaServed": [
+        { "@type": "Country", "name": "Saudi Arabia", "description": "All regions and cities of Saudi Arabia" },
+        { "@type": "Country", "name": "United Arab Emirates" }, { "@type": "Country", "name": "Qatar" },
+        { "@type": "Country", "name": "Kuwait" }, { "@type": "Country", "name": "Bahrain" }, { "@type": "Country", "name": "Oman" },
+        { "@type": "Country", "name": "Egypt" }
+      ],
+      "availableLanguage": ["Arabic", "English"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Business Intelligence Services",
+        "name": "Services",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Intelligence Dashboard", "description": "Power BI dashboards and automated executive reporting" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Market Research", "description": "Comprehensive market research reports and consumer insights" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Feasibility Studies", "description": "Financial and commercial feasibility modeling for expansion decisions" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Competitive Intelligence", "description": "Strategic competitor mapping and market positioning analysis" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial Strategy", "description": "Go-to-market strategies and annual marketing action plans" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "دراسة جدوى في السعودية", "url": "https://muhammed-kordy.runasp.net/services/feasibility-study-saudi-arabia" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "بحث سوق وحجم السوق", "url": "https://muhammed-kordy.runasp.net/services/market-research-saudi-arabia" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "تحليل المنافسين", "url": "https://muhammed-kordy.runasp.net/services/competitor-analysis" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "خطة دخول السوق والتسويق", "url": "https://muhammed-kordy.runasp.net/services/go-to-market-plan" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "لوحات Power BI", "url": "https://muhammed-kordy.runasp.net/services/power-bi-dashboards" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "خطة عمل وميزانية تجارية", "url": "https://muhammed-kordy.runasp.net/services/business-plan-and-budget" } }
         ]
       }
     }

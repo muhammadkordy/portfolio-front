@@ -54,7 +54,6 @@ import { Testimonial } from '../../../core/models';
             </div>
           </div>
         </div>
-        @if (lang.isArabic) { <p class="gd-note">الآراء الأصلية مكتوبة بالإنجليزية، والنص العربي ترجمة لها.</p> }
       } @else {
         <div class="cv-ref">
           <div class="cv-ref-copy">
@@ -115,7 +114,6 @@ import { Testimonial } from '../../../core/models';
     .cv-ini { display: grid; place-items: center; background: linear-gradient(135deg, #F6E3B8, #C9A25E); color: #0A0F1A; font-weight: 700; font-size: .9rem; }
     .cv-who { display: flex; flex-direction: column; gap: 3px; } .cv-who b { color: #fff; } .cv-who small { color: rgba(214,226,240,.72); font-size: .85rem; }
     .gd-svc { display: inline-flex; padding: 5px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; color: #19E3C1; background: rgba(25,227,193,.1); border: 1px solid rgba(25,227,193,.3); }
-    .gd-note { margin: 26px 0 0; color: rgba(214,226,240,.45); font-size: .82rem; }
     @media (max-width: 860px) { .gd-wrap { grid-template-columns: 1fr; } .gd-copy { order: 2; } .gd-deck { height: 420px; margin-bottom: 64px; } }
     @media (prefers-reduced-motion: reduce) { .gd-stage::before, .gd-stage::after, .gd-card::after { animation: none; } }
 

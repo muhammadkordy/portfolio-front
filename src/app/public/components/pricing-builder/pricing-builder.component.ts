@@ -16,7 +16,7 @@ export interface QuoteRequest { service: string; message: string }
     <section class="section pb" id="pricing" [attr.dir]="lang.isArabic ? 'rtl' : 'ltr'">
       <div class="container">
         <div class="pb-head">
-          <span class="pb-eyebrow">{{ lang.isArabic ? 'الفصل 04 · السعر' : 'Chapter 04 · The price' }}</span>
+          <span class="pb-eyebrow">{{ lang.isArabic ? 'التكلفة' : 'Cost' }}</span>
           <h2 class="pb-title">{{ lang.isArabic ? 'سعرك على قدّ سؤالك. لا أكثر.' : 'You pay for the size of your question. Nothing more.' }}</h2>
           <p class="pb-sub">{{ lang.isArabic
             ? 'لا توجد باقات جاهزة تدفع فيها ثمن أشياء لا تحتاجها. ثلاثة أشياء فقط تحدد السعر:'

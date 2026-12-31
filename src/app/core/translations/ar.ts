@@ -259,7 +259,7 @@ export const ar: Record<string, any> = {
     ],
   },
   contact: {
-    eyebrow: 'الفصل 05 · ابدأ',
+    eyebrow: 'تواصل',
     title: 'اكتب سؤالك في سطر واحد.',
     subtitle: 'أرد عليك بخطوة أولى واضحة: ماذا نحتاج أن نعرف، وكم يكلّف، ومتى تستلم.',
     nameLabel: 'الاسم الكريم',

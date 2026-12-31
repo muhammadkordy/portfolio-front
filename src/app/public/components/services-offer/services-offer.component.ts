@@ -25,7 +25,7 @@ interface Offer {
     <section class="section so" id="services" [attr.dir]="lang.isArabic ? 'rtl' : 'ltr'">
       <div class="container">
         <div class="so-head">
-          <span class="so-eyebrow">{{ lang.isArabic ? 'الفصل 02 · الطريقة' : 'Chapter 02 · The method' }}</span>
+          <span class="so-eyebrow">{{ lang.isArabic ? 'كيف أعمل' : 'How I work' }}</span>
           <h2 class="so-title">{{ lang.isArabic ? 'اختر السؤال الذي يقلقك، وأنا أجيبك عنه بالأرقام' : 'Pick the question that keeps you up. I answer it with numbers.' }}</h2>
           <p class="so-sub">
             {{ lang.isArabic

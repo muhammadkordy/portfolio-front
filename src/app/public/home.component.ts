@@ -760,15 +760,15 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   /** Logos load from /assets/clients/. If a file is missing, the name shows as text instead (see logoFailed).
    *  roleAr/roleEn: what I did there, shown when a visitor hovers the logo. Only real facts. */
   clientLogos: { name: string; name_ar?: string; src: string; h: number; roleAr?: string; roleEn?: string; failed?: boolean }[] = [
-    { name: 'Misr University for Science and Technology (MUST)', name_ar: 'جامعة مصر للعلوم والتكنولوجيا', src: '/assets/clients/must.png', h: 40,
+    { name: 'Misr University for Science and Technology (MUST)', name_ar: 'جامعة مصر للعلوم والتكنولوجيا', src: '/assets/clients/must.webp', h: 40,
       roleAr: 'رئيس قسم أبحاث السوق وذكاء الأعمال', roleEn: 'Head of Market Research & BI' },
-    { name: 'Egyptian Cotton Hub (ECH)', src: '/assets/clients/ech.png', h: 36,
+    { name: 'Egyptian Cotton Hub (ECH)', src: '/assets/clients/ech.webp', h: 36,
       roleAr: 'قيادة ذكاء الأعمال ورؤى السوق', roleEn: 'Led BI and market insights' },
-    { name: 'nit Home', src: '/assets/clients/nit.png', h: 22, roleAr: 'علامة تحت مظلة ECH', roleEn: 'A brand under ECH' },
-    { name: 'Mehalla Home', src: '/assets/clients/mehalla.png', h: 40, roleAr: 'علامة تحت مظلة ECH', roleEn: 'A brand under ECH' },
+    { name: 'nit Home', src: '/assets/clients/nit.webp', h: 22, roleAr: 'علامة تحت مظلة ECH', roleEn: 'A brand under ECH' },
+    { name: 'Mehalla Home', src: '/assets/clients/mehalla.webp', h: 40, roleAr: 'علامة تحت مظلة ECH', roleEn: 'A brand under ECH' },
     { name: 'Mashroo3k (BSS Group)', src: '/assets/clients/mashroo3k.svg', h: 24,
       roleAr: '347 دراسة جدوى وبحث سوق', roleEn: '347 feasibility and market studies' },
-    { name: 'MIX & MATCH', src: '/assets/clients/mix-and-match.png', h: 34, roleAr: 'مشروع مستقل (فريلانس)', roleEn: 'Freelance project' },
+    { name: 'MIX & MATCH', src: '/assets/clients/mix-and-match.webp', h: 34, roleAr: 'مشروع مستقل (فريلانس)', roleEn: 'Freelance project' },
   ];
 
   logoFailed(c: { failed?: boolean }): void { c.failed = true; }

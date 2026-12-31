@@ -143,7 +143,7 @@
 <!-- ============= SAUDI MARKET FOCUS ============= -->
 <app-saudi-focus [light]="true" data-ch="1" (bookCall)="scrollTo('contact')"></app-saudi-focus>
 
-<app-next-teaser [next]="2" nextAr="الطريقة" nextEn="The method" qAr="سؤالك موجود هنا؟ إذن كيف أجيب عنه بالأرقام… وليس بالرأي؟" qEn="Found your question? Then how do I answer it with numbers, not opinions?" [light]="true" [attr.data-ch]="1"></app-next-teaser>
+<app-next-teaser [next]="2" nextAr="كيف أعمل" nextEn="How I work" qAr="كيف أصل إلى هذه الإجابات؟" qEn="How do I get to these answers?" [light]="true" [attr.data-ch]="1"></app-next-teaser>
 
 <!-- ============= CHAPTER 02 · THE METHOD ============= -->
 <!-- ============= SERVICES (question → deliverables → sample) ============= -->
@@ -152,7 +152,7 @@
 <!-- ============= PROCESS TIMELINE ============= -->
 <app-method data-ch="2"></app-method>
 
-<app-next-teaser [next]="3" nextAr="الدليل" nextEn="The proof" qAr="منهجية جميلة على الورق. لكن هل جرّبها أحد قبلك… وماذا حدث؟" qEn="A neat method on paper. But has anyone used it before you, and what happened?" [light]="true" [attr.data-ch]="2"></app-next-teaser>
+<app-next-teaser [next]="3" nextAr="أعمالي" nextEn="My work" qAr="وهل نجح هذا مع عملاء قبلك؟" qEn="Has it worked for clients before you?" [light]="true" [attr.data-ch]="2"></app-next-teaser>
 
 <!-- ============= CHAPTER 03 · THE PROOF ============= -->
 <!-- ============= ABOUT ============= -->
@@ -170,7 +170,7 @@
       <div class="about-text">
         <!-- Header -->
         <div class="about-head reveal" appReveal>
-          <div class="eyebrow">{{ lang.isArabic ? 'الفصل 03 · الدليل' : 'Chapter 03 · The proof' }}</div>
+          <div class="eyebrow">{{ lang.isArabic ? 'أعمالي' : 'My work' }}</div>
           <h2 class="about-h2" [innerHTML]="'about.title' | translate"></h2>
           <p class="about-lead">{{ 'about.lead' | translate }}</p>
         </div>
@@ -335,7 +335,7 @@
   </div>
 </section>
 
-<app-next-teaser [next]="4" nextAr="السعر" nextEn="The price" qAr="والآن السؤال الذي تفكر فيه منذ البداية: كم يكلّف هذا؟" qEn="And now the question you have had since the start: what does it cost?" [attr.data-ch]="3"></app-next-teaser>
+<app-next-teaser [next]="4" nextAr="التكلفة" nextEn="Cost" qAr="كم تكلّف الدراسة؟" qEn="What does a study cost?" [attr.data-ch]="3"></app-next-teaser>
 
 <!-- ============= CHAPTER 04 · THE PRICE ============= -->
 <!-- ============= PRICING (equation + request builder) ============= -->
@@ -387,7 +387,7 @@
   </div>
 </section>
 
-<app-next-teaser [next]="5" nextAr="ابدأ" nextEn="Start" qAr="بقيت خطوة واحدة بينك وبين الإجابة." qEn="One step left between you and the answer." [attr.data-ch]="4"></app-next-teaser>
+<app-next-teaser [next]="5" nextAr="تواصل" nextEn="Contact" qAr="جاهز نبدأ؟" qEn="Ready to start?" [attr.data-ch]="4"></app-next-teaser>
 
 <!-- ============= CHAPTER 05 · START ============= -->
 <!-- ============= CONTACT (PREMIUM INQUIRY) ============= -->

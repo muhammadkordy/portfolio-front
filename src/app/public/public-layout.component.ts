@@ -1,5 +1,7 @@
 import { AssistantWidgetComponent } from '../core/assistant/assistant-widget.component';
 import { SERVICES } from '../core/services-data';
+import { INSIGHTS } from '../core/insights';
+import { SITE_CONFIG } from '../core/site-config';
 import { Component, signal, HostListener, inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { LoaderComponent } from '../core/loader.component';
@@ -198,8 +200,20 @@ import { isPlatformBrowser } from '@angular/common';
         </svg>
       </div>
       <div class="footer-glow" aria-hidden="true"></div>
-      <div class="container footer-grid">
-        <div class="footer-col-brand">
+      <div class="container fa">
+        <div class="fa-cta">
+          @if (langService.isArabic) {
+            <h3>عندك قرار استثماري؟ <em>دعنا نختبره بالأرقام</em> قبل أن تدفع.</h3>
+          } @else {
+            <h3>Facing an investment decision? <em>Let's test it with numbers</em> before you pay.</h3>
+          }
+          <div class="fa-btns">
+            <a class="fa-btn" [href]="'https://wa.me/' + whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg> {{ langService.isArabic ? 'كلمني على واتساب' : 'Message me on WhatsApp' }}</a>
+            <a class="fa-btn ghost" href="https://cal.com/muhammad-kordy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {{ langService.isArabic ? 'احجز مكالمة مجانية' : 'Book a free call' }}</a>
+          </div>
+        </div>
+        <div class="fa-grid">
+          <div class="fa-brand">
           <a class="footer-brand" routerLink="/" aria-label="Muhammad Kordy, home">
             <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg nav-logo-svg">
               <defs>
@@ -222,61 +236,85 @@ import { isPlatformBrowser } from '@angular/common';
               </g>
             </svg>
           </a>
-          <p class="lead">{{ 'footer.lead' | translate }}</p>
-        </div>
-        
-        <div class="footer-col">
-          <h4>{{ 'footer.engage' | translate }}</h4>
-          <div class="engage-links">
-            <a href="mailto:muhammadkordy98@gmail.com" class="engage-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <span>muhammadkordy98&#64;gmail.com</span>
-            </a>
-            <a href="tel:+201000969003" class="engage-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              <span>+20 100 096 9003</span>
-            </a>
-            <a href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener" class="engage-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://cal.com/muhammad-kordy" target="_blank" rel="noopener" class="engage-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <span>{{ langService.isArabic ? 'احجز مكالمة' : 'Book a call' }}</span>
-            </a>
+            <p>{{ 'footer.lead' | translate }}</p>
           </div>
-        </div>
-        
-        <div class="footer-col">
-          <h4>{{ 'footer.focus' | translate }}</h4>
-          <div class="focus-links">
-            @for (f of footerServices; track f.slug) {
-              <a class="focus-item" [routerLink]="['/services', f.slug]">
-                <div class="f-dot"></div>
-                <span class="f-text" [attr.data-text]="langService.isArabic ? f.ar : f.en">{{ langService.isArabic ? f.ar : f.en }}</span>
+          <div>
+            <h5>{{ langService.isArabic ? 'الخدمات' : 'Services' }}</h5>
+            <div class="fa-svc">
+              @for (f of footerServices; track f.slug) {
+                <a [routerLink]="['/services', f.slug]">{{ langService.isArabic ? f.ar : f.en }}</a>
+              }
+              <a class="fa-tool" routerLink="/tools/payback-calculator">{{ langService.isArabic ? 'حاسبة استرداد رأس المال (مجانية)' : 'Free payback calculator' }}</a>
+              <a class="fa-tool" routerLink="/guides/choose-feasibility-study-consultant-saudi-arabia">{{ langService.isArabic ? 'دليل اختيار مستشار دراسة الجدوى' : 'Guide: choosing a feasibility consultant' }}</a>
+            </div>
+          </div>
+          <div>
+            <h5>{{ langService.isArabic ? 'تواصل' : 'Contact' }}</h5>
+            <div class="fa-ct">
+              <a href="mailto:muhammadkordy98@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg> <span>muhammadkordy98&#64;gmail.com</span></a>
+              <a href="tel:+201000969003"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> <span dir="ltr">+20 100 096 9003</span></a>
+              <a href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg> <span>LinkedIn</span></a>
+            </div>
+          </div>
+          <div>
+            <h5>{{ langService.isArabic ? 'نبض السوق السعودي' : 'Saudi Market Pulse' }}</h5>
+            @if (latestInsight; as a) {
+              <a class="fa-art" [routerLink]="['/insights', a.slug]">
+                <small>{{ langService.isArabic ? 'آخر مقال · ' + a.dateAr : 'Latest · ' + a.dateEn }}</small>
+                <b>{{ langService.isArabic ? a.titleAr : a.titleEn }}</b>
+                <span>{{ langService.isArabic ? 'اقرأ المقال ←' : 'Read the article →' }}</span>
               </a>
             }
-            <a class="focus-item" routerLink="/insights">
-              <div class="f-dot"></div>
-              <span class="f-text" [attr.data-text]="langService.isArabic ? 'نبض السوق السعودي الشهري' : 'Monthly Saudi Market Pulse'">{{ langService.isArabic ? 'نبض السوق السعودي الشهري' : 'Monthly Saudi Market Pulse' }}</span>
-            </a>
           </div>
         </div>
-      </div>
-      <div class="container footer-base">
-        <span>{{ langService.t('footer.copyright').replace('{year}', year.toString()) }}</span>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a routerLink="/privacy" class="footer-privacy">{{ langService.isArabic ? 'سياسة الخصوصية' : 'Privacy policy' }}</a>
-          <span class="thin">{{ 'footer.crafted' | translate }}</span>
+        <div class="fa-bar">
+          <span>{{ langService.t('footer.copyright').replace('{year}', year.toString()) }}</span>
+          <nav>
+            <a routerLink="/privacy">{{ langService.isArabic ? 'سياسة الخصوصية' : 'Privacy policy' }}</a>
+            <a routerLink="/insights">{{ langService.isArabic ? 'كل المقالات' : 'All articles' }}</a>
+            <a class="fa-ic" href="https://www.linkedin.com/in/mohammed-kordy-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></a>
+          </nav>
         </div>
       </div>
     </footer>
   `,
   styles: [`
     a.focus-item { text-decoration: none; color: inherit; }
+    /* Footer, design A: closing call to action */
+    .fa { position: relative; z-index: 1; color: #D6E2F0; }
+    .fa a { color: inherit; text-decoration: none; }
+    .fa h5 { margin: 0 0 16px; color: #E9D08C; font-size: .9rem; font-weight: 700; letter-spacing: 0; }
+    .fa-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 48px 0 40px; border-bottom: 1px solid rgba(233,208,140,.18); }
+    .fa-cta h3 { margin: 0; color: #fff; font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.4; font-weight: 700; max-width: 22ch; }
+    .fa-cta h3 em { font-style: normal; color: #E9D08C; }
+    .fa-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .fa-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 800; background: linear-gradient(135deg, #E9D08C, #C9A25E); color: #0A0F1A !important; transition: transform .2s, box-shadow .2s; }
+    .fa-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(233,208,140,.25); }
+    .fa-btn.ghost { background: transparent; color: #F4EEDF !important; border: 1px solid rgba(255,255,255,.22); font-weight: 600; }
+    .fa-btn.ghost:hover { border-color: #E9D08C; box-shadow: none; }
+    .fa-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr 1.2fr; gap: 40px; padding: 44px 0; }
+    .fa-brand p { margin: 14px 0 0; line-height: 1.9; color: rgba(214,226,240,.7); }
+    .fa-svc { display: grid; gap: 11px; }
+    .fa-svc a { display: flex; gap: 8px; align-items: center; color: rgba(214,226,240,.82); font-size: .95rem; }
+    .fa-svc a::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #19E3C1; flex: none; }
+    .fa-svc a:hover, .fa-ct a:hover { color: #E9D08C; }
+    .fa-svc a.fa-tool { color: #E9D08C; font-weight: 600; margin-top: 4px; }
+    .fa-svc a.fa-tool::before { background: #E9D08C; }
+    .fa-ct { display: grid; gap: 14px; }
+    .fa-ct a { display: flex; align-items: center; gap: 10px; color: rgba(214,226,240,.85); font-size: .95rem; }
+    .fa-ct svg { color: #E9D08C; flex: none; }
+    .fa-art { display: block; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(233,208,140,.2); transition: border-color .2s; }
+    .fa-art:hover { border-color: #E9D08C; }
+    .fa-art small { color: #19E3C1; font-weight: 600; }
+    .fa-art b { display: block; margin: 6px 0 10px; color: #fff; line-height: 1.6; font-size: .95rem; }
+    .fa-art span { color: #E9D08C; font-size: .88rem; font-weight: 600; }
+    .fa-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: .85rem; color: rgba(214,226,240,.55); }
+    .fa-bar nav { display: flex; align-items: center; gap: 18px; }
+    .fa-bar a:hover { color: #E9D08C; }
+    .fa-ic { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid rgba(233,208,140,.3); color: #E9D08C; }
+    .fa-ic:hover { background: rgba(233,208,140,.12); }
+    @media (max-width: 900px) { .fa-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .fa-grid { grid-template-columns: 1fr; } .fa-btns { width: 100%; flex-direction: column; } .fa-btn { justify-content: center; } }
     .footer-privacy { color: inherit; font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
     .footer-privacy:hover { opacity: 1; color: var(--gold); }
     .scroll-progress {
@@ -680,7 +718,7 @@ import { isPlatformBrowser } from '@angular/common';
     .site-footer {
       position: relative;
       background: linear-gradient(180deg, transparent, rgba(6,10,22,0.5) 20%, #04060D);
-      color: var(--ink-soft); padding: 96px 0 90px;
+      color: var(--ink-soft); padding: 40px 0 90px;
       margin-top: 80px;
       border-top: 1px solid var(--line-soft);
       overflow: hidden;
@@ -1019,6 +1057,8 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class PublicLayoutComponent {
   footerServices = SERVICES;
+  latestInsight = INSIGHTS[0];
+  whatsapp = SITE_CONFIG.whatsapp;
   langService = inject(LanguageService);
   private platformId = inject(PLATFORM_ID);
   scrolled      = signal(false);

@@ -23,6 +23,14 @@ export const routes: Routes = [
         loadComponent: () => import('./public/pages/tool-page.component').then((m) => m.ToolPageComponent),
       },
       {
+        path: 'guides/choose-feasibility-study-consultant-saudi-arabia',
+        loadComponent: () => import('./public/pages/consultant-guide.component').then((m) => m.ConsultantGuideComponent),
+      },
+      {
+        path: 'tools/payback-calculator',
+        loadComponent: () => import('./public/pages/payback-calculator.component').then((m) => m.PaybackCalculatorComponent),
+      },
+      {
         path: 'services/:slug',
         loadComponent: () => import('./public/pages/service-page.component').then((m) => m.ServicePageComponent),
       },

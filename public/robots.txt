@@ -1,7 +1,22 @@
+# Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# ChatGPT search, Perplexity, Claude, Google Gemini, Apple, Bing Copilot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
 Sitemap: https://muhammed-kordy.runasp.net/sitemap.xml
-Crawl-delay: 1

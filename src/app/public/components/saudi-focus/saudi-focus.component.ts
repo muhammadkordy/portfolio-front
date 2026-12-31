@@ -21,7 +21,7 @@ interface Sector {
     <section class="section ksa" id="saudi" [class.ksa--light]="light" [attr.dir]="lang.isArabic ? 'rtl' : 'ltr'">
       <div class="container">
         <div class="ksa-head">
-          <span class="ksa-eyebrow">{{ lang.isArabic ? 'الفصل 01 · المشكلة' : 'Chapter 01 · The problem' }}</span>
+          <span class="ksa-eyebrow">{{ lang.isArabic ? 'التحدي' : 'The challenge' }}</span>
           <h2 class="ksa-title">{{ lang.isArabic ? 'أغلب المشاريع لا تخسر بسبب الفكرة… بل بسبب سؤال لم يُسأل قبل الدفع.' : 'Most projects don’t lose money on the idea. They lose it on a question nobody asked before paying.' }}</h2>
           <p class="ksa-sub">
             {{ lang.isArabic

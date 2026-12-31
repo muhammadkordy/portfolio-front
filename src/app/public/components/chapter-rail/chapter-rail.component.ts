@@ -4,11 +4,11 @@ import { LanguageService } from '../../../core/language.service';
 export interface Chapter { n: number; ar: string; en: string }
 
 export const CHAPTERS: Chapter[] = [
-  { n: 1, ar: 'المشكلة', en: 'The problem' },
-  { n: 2, ar: 'الطريقة', en: 'The method' },
-  { n: 3, ar: 'الدليل', en: 'The proof' },
-  { n: 4, ar: 'السعر', en: 'The price' },
-  { n: 5, ar: 'ابدأ', en: 'Start' },
+  { n: 1, ar: 'التحدي', en: 'The challenge' },
+  { n: 2, ar: 'كيف أعمل', en: 'How I work' },
+  { n: 3, ar: 'أعمالي', en: 'My work' },
+  { n: 4, ar: 'التكلفة', en: 'Cost' },
+  { n: 5, ar: 'تواصل', en: 'Contact' },
 ];
 
 /**
@@ -35,7 +35,7 @@ export const CHAPTERS: Chapter[] = [
       </ol>
     </nav>
     <div class="cr-pill" [class.show]="active() > 0" [attr.dir]="lang.isArabic ? 'rtl' : 'ltr'" aria-hidden="true">
-      <span dir="ltr">0{{ active() }} / 05</span>
+      <span class="cr-pn" dir="ltr">0{{ active() }} / 05</span>
       <b>{{ title() }}</b>
       <i [style.width.%]="overall() * 100"></i>
     </div>
@@ -48,13 +48,15 @@ export const CHAPTERS: Chapter[] = [
     .cr ol { list-style: none; margin: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; border-radius: 16px;
              background: rgba(8,11,19,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(216,185,120,.16); }
     .cr button { position: relative; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 8px; cursor: pointer; color: rgba(214,226,240,.45); font: inherit; }
-    .cr-n { font-family: var(--font-mono, monospace); font-size: .72rem; width: 20px; }
-    .cr-t { font-size: .78rem; white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .35s ease, opacity .25s ease; }
-    .cr:hover .cr-t, .cr li.on .cr-t { max-width: 120px; opacity: 1; }
+    .cr button { padding-inline-start: 14px; }
+    .cr-n { font-family: 'mkNum', var(--font-mono); font-size: .9rem; font-weight: 700; width: 22px; line-height: 1; transition: color .25s; }
+    .cr li.on .cr-n { color: #E9D08C; }
+    .cr-t { font-size: .8rem; white-space: nowrap; transition: color .25s, transform .25s; }
+    .cr li.on .cr-t { color: #E9D08C; font-weight: 700; transform: translateX(var(--nudge, -3px)); }
+    [dir=rtl].cr { --nudge: 3px; }
     .cr-bar { position: absolute; inset-inline-start: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
     .cr-bar i { position: absolute; inset: 0; background: linear-gradient(#E9D08C, #19E3C1); transform-origin: top; transform: scaleY(0); transition: transform .2s linear; }
     .cr li.on button, .cr li.done button { color: #F6E3B8; }
-    .cr li.on .cr-n { color: #E9D08C; }
     .cr button:hover { color: #fff; }
 
     .cr-pill { display: none; }
@@ -65,7 +67,7 @@ export const CHAPTERS: Chapter[] = [
                  background: rgba(8,11,19,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(216,185,120,.25);
                  color: rgba(214,226,240,.7); font-size: .74rem; transition: opacity .35s, transform .35s; }
       .cr-pill.show { opacity: 1; transform: translate(-50%, 0); }
-      .cr-pill span { font-family: var(--font-mono, monospace); }
+      .cr-pill .cr-pn { font-family: 'mkNum', var(--font-mono); font-size: .82rem; font-weight: 700; }
       .cr-pill b { color: #F6E3B8; font-weight: 600; }
       .cr-pill i { position: absolute; bottom: 0; inset-inline-start: 0; height: 2px; background: linear-gradient(90deg, #E9D08C, #19E3C1); }
     }

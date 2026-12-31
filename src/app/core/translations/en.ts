@@ -232,7 +232,7 @@ export const en: Record<string, any> = {
     ],
   },
   contact: {
-    eyebrow: 'Chapter 05 · Start',
+    eyebrow: 'Contact',
     title: 'Write your question in one line.',
     subtitle: 'I reply with a clear first step: what we need to know, what it costs, and when you receive it.',
     nameLabel: 'Name',
