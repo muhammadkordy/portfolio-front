@@ -258,6 +258,7 @@ import { isPlatformBrowser } from '@angular/common';
           </div>
           <div>
             <h5>{{ langService.isArabic ? 'نبض السوق السعودي' : 'Saudi Market Pulse' }}</h5>
+            <a class="fa-pulse" routerLink="/pulse">{{ langService.isArabic ? 'نبض الأسواق العربية: السعودية ومصر وقطر واليمن ←' : 'Arab Markets Pulse →' }}</a>
             @if (latestInsight; as a) {
               <a class="fa-art" [routerLink]="['/insights', a.slug]">
                 <small>{{ langService.isArabic ? 'آخر مقال · ' + a.dateAr : 'Latest · ' + a.dateEn }}</small>
@@ -303,6 +304,8 @@ import { isPlatformBrowser } from '@angular/common';
     .fa-ct { display: grid; gap: 14px; }
     .fa-ct a { display: flex; align-items: center; gap: 10px; color: rgba(214,226,240,.85); font-size: .95rem; }
     .fa-ct svg { color: #E9D08C; flex: none; }
+    .fa-pulse { display: block; margin: -6px 0 12px; color: #19E3C1 !important; font-size: .88rem; font-weight: 600; }
+    .fa-pulse:hover { color: #E9D08C !important; }
     .fa-art { display: block; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(233,208,140,.2); transition: border-color .2s; }
     .fa-art:hover { border-color: #E9D08C; }
     .fa-art small { color: #19E3C1; font-weight: 600; }

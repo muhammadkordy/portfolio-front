@@ -12,6 +12,9 @@ Services are delivered in Arabic and English. Pricing depends on the scope of ea
 - [Power BI dashboards](https://muhammed-kordy.runasp.net/services/power-bi-dashboards)
 - [Business plan and budget](https://muhammed-kordy.runasp.net/services/business-plan-and-budget)
 
+## Data
+- [Arab Markets Pulse (Arabic): monthly official numbers for Saudi Arabia, Egypt, Qatar and Yemen](https://muhammed-kordy.runasp.net/pulse)
+
 ## Free tools
 - [Payback and break-even calculator](https://muhammed-kordy.runasp.net/tools/payback-calculator)
 

@@ -23,6 +23,10 @@ export const routes: Routes = [
         loadComponent: () => import('./public/pages/tool-page.component').then((m) => m.ToolPageComponent),
       },
       {
+        path: 'pulse',
+        loadComponent: () => import('./public/pages/markets-pulse.component').then((m) => m.MarketsPulseComponent),
+      },
+      {
         path: 'guides/choose-feasibility-study-consultant-saudi-arabia',
         loadComponent: () => import('./public/pages/consultant-guide.component').then((m) => m.ConsultantGuideComponent),
       },
