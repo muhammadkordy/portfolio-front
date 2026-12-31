@@ -102,6 +102,7 @@ type Code = PulseCountry['code'];
         <div class="cta-btns">
           <a class="b-gold" [href]="'https://wa.me/' + wa + '?text=' + waText()" target="_blank" rel="noopener">كلمني على واتساب</a>
           <a class="b-line" routerLink="/tools/payback-calculator">جرّب حاسبة استرداد رأس المال</a>
+          <a class="b-line" routerLink="/insights">اقرأ تحليل الشهر للسوق السعودي</a>
         </div>
       </section>
 

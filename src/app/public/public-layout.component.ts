@@ -58,7 +58,7 @@ import { isPlatformBrowser } from '@angular/common';
         <div class="nav-links">
           <a routerLink="/" fragment="reports" class="nav-link">{{ 'nav.reports' | translate }}</a>
           <a routerLink="/" fragment="services" class="nav-link">{{ 'nav.services' | translate }}</a>
-          <a routerLink="/insights" class="nav-link">{{ langService.isArabic ? 'نبض السوق' : 'Market Pulse' }}</a>
+          <a routerLink="/pulse" class="nav-link">{{ langService.isArabic ? 'نبض الأسواق' : 'Market Pulse' }}</a>
           <a routerLink="/" fragment="faq" class="nav-link">{{ langService.isArabic ? 'الأسئلــــة الشائعــــة' : 'FAQ' }}</a>
         </div>
 
@@ -110,20 +110,24 @@ import { isPlatformBrowser } from '@angular/common';
           <span class="menu-link-idx">03</span>
           <span class="ml-text">{{ 'nav.reports' | translate }}</span>
         </a>
-        <a routerLink="/" fragment="pricing" class="menu-link" (click)="toggleMenu()">
+        <a routerLink="/pulse" class="menu-link" (click)="toggleMenu()">
           <span class="menu-link-idx">04</span>
+          <span class="ml-text">{{ langService.isArabic ? 'نبض الأسواق' : 'Market Pulse' }}</span>
+        </a>
+        <a routerLink="/" fragment="pricing" class="menu-link" (click)="toggleMenu()">
+          <span class="menu-link-idx">05</span>
           <span class="ml-text">{{ langService.isArabic ? 'القيمة والسعر' : 'Pricing' }}</span>
         </a>
         <a routerLink="/" fragment="faq" class="menu-link" (click)="toggleMenu()">
-          <span class="menu-link-idx">05</span>
+          <span class="menu-link-idx">06</span>
           <span class="ml-text">{{ langService.isArabic ? 'الأسئلــــة الشائعــــة' : 'FAQ' }}</span>
         </a>
         <a routerLink="/" fragment="experience" class="menu-link" (click)="toggleMenu()">
-          <span class="menu-link-idx">06</span>
+          <span class="menu-link-idx">07</span>
           <span class="ml-text">{{ 'nav.experience' | translate }}</span>
         </a>
         <a routerLink="/" fragment="contact" class="menu-link" (click)="toggleMenu()">
-          <span class="menu-link-idx">07</span>
+          <span class="menu-link-idx">08</span>
           <span class="ml-text">{{ 'nav.contact' | translate }}</span>
         </a>
       </div>

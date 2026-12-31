@@ -10,6 +10,7 @@ import { PhotoDeckComponent } from './components/photo-deck/photo-deck.component
 import { ServicesOfferComponent } from './components/services-offer/services-offer.component';
 import { SITE_CONFIG } from '../core/site-config';
 import { SaudiFocusComponent } from './components/saudi-focus/saudi-focus.component';
+import { PulseTeaserComponent } from './components/pulse-teaser/pulse-teaser.component';
 import { Component, OnInit, AfterViewInit, OnDestroy, inject, signal, computed, HostListener, effect, ViewChild, ElementRef } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NgFor, NgIf, NgClass, NgSwitch, NgSwitchCase, NgSwitchDefault, UpperCasePipe, DecimalPipe } from '@angular/common';
@@ -91,7 +92,7 @@ interface Testimonial {
 
 @Component({
   selector: 'app-home',
-  imports: [QuickCheckComponent, ChapterRailComponent, NextTeaserComponent, ScrambleDirective, MethodComponent, ClientVoicesComponent, PricingBuilderComponent, PhotoDeckComponent, ServicesOfferComponent, SaudiFocusComponent, NgFor, NgIf, NgClass, NgSwitch, NgSwitchCase, RouterModule, FormsModule, CountUpDirective, RevealDirective, IconComponent, GalleryPlaceholderComponent,
+  imports: [PulseTeaserComponent, QuickCheckComponent, ChapterRailComponent, NextTeaserComponent, ScrambleDirective, MethodComponent, ClientVoicesComponent, PricingBuilderComponent, PhotoDeckComponent, ServicesOfferComponent, SaudiFocusComponent, NgFor, NgIf, NgClass, NgSwitch, NgSwitchCase, RouterModule, FormsModule, CountUpDirective, RevealDirective, IconComponent, GalleryPlaceholderComponent,
     TranslatePipe,
     UpperCasePipe,
     DecimalPipe,
