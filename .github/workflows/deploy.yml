@@ -54,3 +54,14 @@ jobs:
           # only changed files are uploaded; files the hosting keeps for itself stay untouched
           exclude: |
             **/*.map
+
+      # Tells Bing (and the other IndexNow search engines) right away which pages exist,
+      # so new and changed pages are read within hours instead of days. A failure here
+      # never stops the deploy.
+      - name: Tell Bing about the pages (IndexNow)
+        continue-on-error: true
+        run: |
+          URLS=$(grep -o '<loc>[^<]*' dist/frontend/browser/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          BODY="{\"host\":\"muhammed-kordy.runasp.net\",\"key\":\"77e94af5f106af161935ea6c7424e89d\",\"keyLocation\":\"https://muhammed-kordy.runasp.net/77e94af5f106af161935ea6c7424e89d.txt\",\"urlList\":$URLS}"
+          curl -s -o /dev/null -w "IndexNow answer: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
